@@ -18,7 +18,7 @@ hand-picked set of quant, AI and tech companies.
 No dependencies beyond Python 3.11+.
 
 ```
-python3 -m jobagg scrape     # fetch postings (a few minutes)
+python3 -m jobagg scrape     # fetch postings (about ten minutes)
 python3 -m jobagg coverage   # how each company is covered, and which need a check by hand
 python3 -m jobagg serve      # dashboard at http://127.0.0.1:8765
 python3 -m jobagg tiers      # print the company tier list

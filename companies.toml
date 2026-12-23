@@ -72,7 +72,7 @@ D = 0              # safety applications
 "Bridgewater"            = { sector = "quant", src = "greenhouse:bridgewater89", aliases = ["Bridgewater Associates"], e = 6, p = 8, r = 9, pay = 8, t = 7, w = 5, swe = 42 }
 "DRW"                    = { sector = "quant", src = "greenhouse:drweng", e = 8, p = 8, r = 8, pay = 9, t = 7, w = 7, swe = 43 }
 "Virtu Financial"        = { sector = "quant", src = "greenhouse:virtu", aliases = ["Virtu"], e = 6, p = 8, r = 8, pay = 8, t = 7, w = 5, swe = 61 }
-"G-Research" = { sector = "quant", src = "workday:gresearch/wd103/G-Research", aliases = ["G Research", "GResearch"], e = 8, p = 8, r = 8, pay = 9, t = 7, w = 7, swe = 68 }
+"G-Research" = { sector = "quant", url = "https://www.gresearch.com/vacancies/", aliases = ["G Research", "GResearch"], e = 8, p = 8, r = 8, pay = 9, t = 7, w = 7, swe = 68 }
 "Millennium Management" = { sector = "quant", src = ["eightfold:mlp.eightfold.ai|mlp.com|campus-site", "eightfold:mlp.eightfold.ai|mlp.com"], aliases = ["Millennium"], e = 8, p = 9, r = 9, pay = 9, t = 7, w = 5, swe = 70 }
 "Aquatic"                = { sector = "quant", src = "greenhouse:aquaticcapitalmanagement", aliases = ["Aquatic Capital", "Aquatic Capital Management"], e = 9, p = 8, r = 7, pay = 10, t = 6, w = 6, swe = 74 }
 "Walleye Capital" = { sector = "quant", src = ["greenhouse:walleyecapital-external-students!campus", "greenhouse:walleyecapital-external-fulltime"], aliases = ["Walleye"], e = 7, p = 7, r = 7, pay = 9, t = 6, w = 5, swe = 76 }
@@ -338,7 +338,7 @@ D = 0              # safety applications
 "Temporal" = { sector = "tech", src = "ashby:temporal", tier = "B", swe = 207 }
 "Lila Sciences" = { sector = "tech", src = "greenhouse:lilasciences", tier = "B", swe = 208 }
 "Salesforce" = { sector = "tech", src = "workday:salesforce/wd12/External_Career_Site", tier = "B", swe = 209 }
-"Brevan Howard" = { sector = "quant", src = "workday:brevanhoward/wd3/BH_ExternalCareers", tier = "B", swe = 210 }
+"Brevan Howard" = { sector = "quant", url = "https://careers.brevanhoward.com/", tier = "B", swe = 210 }
 "TextQL" = { sector = "tech", src = "page:https://textql.com/careers", tier = "B", swe = 213 }
 "Decart" = { sector = "ai", url = "https://decart.ai/", hiring = "none", tier = "B", swe = 214 }
 "Apollo Research" = { sector = "ai", src = "lever:apolloresearch", tier = "B", swe = 215 }

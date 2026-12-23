@@ -348,7 +348,7 @@ function companiesHtml() {
 
 function header() {
   const r = data.last_run;
-  if (!r) { $("#runinfo").textContent = "No postings yet. Press “Refresh postings” to fetch them (a few minutes)."; return; }
+  if (!r) { $("#runinfo").textContent = "No postings yet. Press “Refresh postings” to fetch them (about ten minutes)."; return; }
   const when = new Date(r.at * 1000);
   $("#runinfo").textContent = `${data.jobs.length.toLocaleString()} open postings, updated ${when.toLocaleDateString([], { month: "short", day: "numeric" })} at ${when.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
   const fails = Object.entries(r.errors || {});

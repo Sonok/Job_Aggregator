@@ -7,6 +7,7 @@ to help classify the posting.
 """
 import json
 import re
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -24,7 +25,8 @@ def _request(url, body=None, extra=None, raw=False):
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=data, headers=headers)
     last = None
-    for attempt in range(3):
+    for attempt in range(5):
+        wait = 1.5 * (attempt + 1)
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
                 return resp.read().decode("utf-8", "replace") if raw else json.loads(resp.read())
@@ -32,9 +34,16 @@ def _request(url, body=None, extra=None, raw=False):
             if e.code not in (429, 500, 502, 503, 504):
                 raise
             last = e
+            if e.code == 429:   # asked to slow down: wait properly before trying again
+                if e.headers.get("Cf-Mitigated") and attempt >= 2:
+                    raise           # still refused after two long waits: a bot check, leave it alone
+                after = e.headers.get("Retry-After") or ""
+                wait = min(90, int(after)) if after.isdigit() else 30 * (attempt + 1)
         except (urllib.error.URLError, TimeoutError) as e:
             last = e
-        time.sleep(1.5 * (attempt + 1))
+            if attempt >= 2:
+                break
+        time.sleep(wait)
     raise last
 
 
@@ -97,8 +106,8 @@ def ashby(board):
 
 # Workday has no "list everything cheaply" call, so search for early-career terms.
 WORKDAY_SEARCHES = ["intern", "new grad", "graduate", "university", "co-op", "early career"]
-WORKDAY_MAX_PER_SEARCH = 2000   # Workday itself stops at 2000 results
-WORKDAY_QUIET_PAGES = 6         # stop a search after this many pages in a row with nothing new and early-career
+WORKDAY_MAX_PER_SEARCH = 1200
+WORKDAY_QUIET_PAGES = 4         # stop a search after this many pages in a row with nothing new and early-career
 
 
 def _workday_date(text):
@@ -150,6 +159,7 @@ def workday(spec):
             offset += 20
             if len(posts) < 20:
                 break
+            time.sleep(0.25)   # Workday limits how fast one client may page across its sites
     return out
 
 
@@ -688,6 +698,13 @@ FETCHERS = {
 }
 
 
+# Boards that share one provider are read a few at a time: Workday and Eightfold
+# refuse a client that pages through many of their sites at once.
+_NO_LIMIT = threading.BoundedSemaphore(64)
+_LIMITS = {"workday": threading.BoundedSemaphore(2), "eightfold": threading.BoundedSemaphore(1),
+           "pcsx": threading.BoundedSemaphore(1), "avature": threading.BoundedSemaphore(2)}
+
+
 def split(src):
     """'greenhouse:radixuniversity!campus' -> ('greenhouse', 'radixuniversity', 'campus')."""
     src, _, flag = src.partition("!")
@@ -699,7 +716,8 @@ def fetch(src):
     """src looks like 'greenhouse:janestreet'. A trailing '!campus' marks a board
     that only lists student and graduate roles, so every posting on it is kept."""
     kind, arg, flag = split(src)
-    out = FETCHERS[kind](arg)
+    with _LIMITS.get(kind, _NO_LIMIT):
+        out = FETCHERS[kind](arg)
     if flag == "campus":
         for r in out:
             r["hint"] = (r.get("hint") or "") + " campus"
