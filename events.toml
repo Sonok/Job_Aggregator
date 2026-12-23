@@ -1,0 +1,140 @@
+# Programs, competitions and discovery days that are NOT posted on a job board.
+# (Ones that are, like IMC Launchpad or Optiver FutureFocus, are found automatically.)
+#
+# These are starting points: each links to the organiser's page, where the
+# current dates and application windows live. Add, remove or edit entries, then
+# reload the dashboard. Fields: name, host, url, tier (S/A/B/C), role
+# (quant/swe/ml), and optional `when` and `note`.
+
+[[event]]
+name = "IMC Prosperity (global trading challenge)"
+host = "IMC Trading"
+url = "https://prosperity.imc.com/"
+tier = "S"
+role = "quant"
+when = "Usually spring"
+note = "Team algorithmic + manual trading competition."
+
+[[event]]
+name = "Jane Street programs and events (INSIGHT, FTTP, AMP, Estimathon, ETC)"
+host = "Jane Street"
+url = "https://www.janestreet.com/join-jane-street/programs-and-events/"
+tier = "S"
+role = "quant"
+note = "First-/second-year programs, trading and tech events. Check for open applications."
+
+[[event]]
+name = "Jane Street monthly puzzle"
+host = "Jane Street"
+url = "https://www.janestreet.com/puzzles/"
+tier = "A"
+role = "quant"
+when = "Monthly"
+
+[[event]]
+name = "SIG Discovery Day"
+host = "SIG (Susquehanna)"
+url = "https://sig.com/campus-programs/discovery-day/"
+tier = "A"
+role = "quant"
+note = "On-site intro day for early undergrads."
+
+[[event]]
+name = "SIG campus programs and events"
+host = "SIG (Susquehanna)"
+url = "https://sig.com/campus-programs/"
+tier = "A"
+role = "quant"
+note = "Poker / trading events, competitions and early-ID programs are listed here."
+
+[[event]]
+name = "D. E. Shaw fellowships (Nexus, Connect, Discovery, Latitude)"
+host = "D. E. Shaw"
+url = "https://www.deshaw.com/careers/fellowships"
+tier = "S"
+role = "quant"
+
+[[event]]
+name = "Two Sigma student programs"
+host = "Two Sigma"
+url = "https://www.twosigma.com/careers/students/"
+tier = "S"
+role = "quant"
+
+[[event]]
+name = "Jump Trading campus events and challenges"
+host = "Jump Trading"
+url = "https://www.jumptrading.com/careers/"
+tier = "S"
+role = "quant"
+note = "Jump posts campus programs and competitions on its careers page; no dedicated page was found."
+
+[[event]]
+name = "Citadel / Citadel Securities datathons and trading invitationals"
+host = "Citadel"
+url = "https://www.citadel.com/careers/students/"
+tier = "S"
+role = "quant"
+note = "Link could not be checked automatically (site blocks scripts)."
+
+[[event]]
+name = "DRW campus programs"
+host = "DRW"
+url = "https://www.drw.com/work-at-drw/category/campus"
+tier = "A"
+role = "quant"
+
+[[event]]
+name = "Squarepoint early careers"
+host = "Squarepoint Capital"
+url = "https://www.squarepoint-capital.com/early-careers"
+tier = "B"
+role = "quant"
+
+[[event]]
+name = "WorldQuant International Quant Championship"
+host = "WorldQuant"
+url = "https://www.worldquant.com/brain/iqc/"
+tier = "C"
+role = "quant"
+
+[[event]]
+name = "UChicago Trading Competition"
+host = "UChicago Financial Markets Program"
+url = "https://tradingcompetition.uchicago.edu/"
+tier = "A"
+role = "quant"
+when = "Usually spring, Chicago"
+note = "Sponsored by many of the Chicago prop shops."
+
+[[event]]
+name = "Traders@MIT trading competition"
+host = "Traders@MIT"
+url = "https://traders.mit.edu/"
+tier = "A"
+role = "quant"
+when = "Usually fall"
+
+[[event]]
+name = "Kaggle competitions (quant firms sponsor forecasting challenges)"
+host = "Kaggle"
+url = "https://www.kaggle.com/competitions"
+tier = "B"
+role = "ml"
+note = "Jane Street, Optiver, HRT and others have run market-prediction competitions here."
+
+[[event]]
+name = "OpenAI Residency"
+host = "OpenAI"
+url = "https://openai.com/residency/"
+tier = "S"
+role = "ml"
+note = "Six-month paid research residency; applications open in cycles."
+
+[[event]]
+name = "a16z speedrun"
+host = "a16z"
+url = "https://speedrun.a16z.com/"
+tier = "A"
+role = "swe"
+note = "Startup accelerator; a16z job-board fellowships are picked up automatically."

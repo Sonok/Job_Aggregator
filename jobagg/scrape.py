@@ -1,0 +1,181 @@
+"""Fetch every source, keep early-career postings, and store them in SQLite."""
+import json
+import re
+import sqlite3
+import time
+import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
+
+from . import classify, sources
+from .config import DB_FILE, Config
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS jobs (
+    key TEXT PRIMARY KEY,
+    company TEXT NOT NULL,
+    title TEXT NOT NULL,
+    url TEXT NOT NULL,
+    location TEXT NOT NULL DEFAULT '',
+    level TEXT NOT NULL,          -- intern | new_grad | program
+    role TEXT NOT NULL,           -- quant | ml | swe | hardware | other
+    source TEXT NOT NULL,
+    posted_at INTEGER,
+    first_seen INTEGER NOT NULL,
+    last_seen INTEGER NOT NULL,
+    active INTEGER NOT NULL DEFAULT 1,
+    status TEXT NOT NULL DEFAULT ''   -- '' | saved | applied | hidden
+);
+CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
+"""
+
+DROP_PARAMS = re.compile(r"^(utm_|ref$|source$|src$|gh_src$|lever-source|trk)", re.IGNORECASE)
+
+
+def connect():
+    db = sqlite3.connect(DB_FILE)
+    db.row_factory = sqlite3.Row
+    db.executescript(SCHEMA)
+    have = {r["name"] for r in db.execute("PRAGMA table_info(jobs)")}
+    if "fit" not in have:  # personal fit 0-10 and a one-line reason, written by the rank-roles skill
+        db.execute("ALTER TABLE jobs ADD COLUMN fit REAL")
+        db.execute("ALTER TABLE jobs ADD COLUMN fit_note TEXT")
+    return db
+
+
+def url_key(url):
+    u = urllib.parse.urlsplit(url.strip())
+    query = [(k, v) for k, v in urllib.parse.parse_qsl(u.query) if not DROP_PARAMS.match(k)]
+    host = u.netloc.lower().removeprefix("www.")
+    return f"{host}{u.path.rstrip('/')}" + ("?" + urllib.parse.urlencode(sorted(query)) if query else "")
+
+
+def _title_key(company, title):
+    return company + "|" + re.sub(r"[^a-z0-9]+", "", title.lower())
+
+
+def _fetch_company(item):
+    name, src = item
+    try:
+        return name, src, sources.fetch(src), None
+    except Exception as e:  # one broken board must not stop the run
+        return name, src, [], f"{type(e).__name__}: {e}"
+
+
+def _fetch_community(level):
+    try:
+        return level, sources.community(level), None
+    except Exception as e:
+        return level, [], f"{type(e).__name__}: {e}"
+
+
+def collect(cfg, log=print):
+    """Return (jobs, ok_sources, errors). jobs is a dict keyed by url_key."""
+    jobs, ok, errors = {}, set(), {}
+    titles = set()
+
+    targets = [(n, c["src"]) for n, c in cfg.companies.items() if c.get("src")]
+    with ThreadPoolExecutor(12) as pool:
+        company_results = list(pool.map(_fetch_company, targets))
+        community_results = list(pool.map(_fetch_community, sources.COMMUNITY_LISTS))
+
+    for name, src, raw, err in company_results:
+        if err:
+            errors[f"{name} ({src})"] = err
+            continue
+        ok.add(src)
+        kept = 0
+        for r in raw:
+            if not r.get("url") or not r.get("title"):
+                continue
+            level = classify.level_of(r["title"], r.get("hint", ""))
+            if not level:
+                continue
+            key = url_key(r["url"])
+            jobs[key] = {
+                "key": key, "company": name, "title": r["title"], "url": r["url"],
+                "location": r["location"], "level": level, "role": classify.role_of(r["title"]),
+                "source": src, "posted_at": r.get("posted_at"),
+            }
+            titles.add(_title_key(name, r["title"]))
+            kept += 1
+        log(f"  {name:32s} {src:48s} {len(raw):5d} postings, {kept:3d} early-career")
+
+    for level, raw, err in community_results:
+        src = f"community:{level}"
+        if err:
+            errors[src] = err
+            continue
+        ok.add(src)
+        kept = 0
+        for r in raw:
+            name = cfg.match_company(r["company_name"])
+            if not name or not r["url"]:
+                continue
+            key = url_key(r["url"])
+            if key in jobs or _title_key(name, r["title"]) in titles:
+                continue  # already have it straight from the company's board
+            lvl = "program" if classify.level_of(r["title"]) == "program" else level
+            jobs[key] = {
+                "key": key, "company": name, "title": r["title"], "url": r["url"],
+                "location": r["location"], "level": lvl,
+                "role": classify.role_of(r["title"], fallback=r["role_hint"]),
+                "source": src, "posted_at": r.get("posted_at"),
+            }
+            titles.add(_title_key(name, r["title"]))
+            kept += 1
+        log(f"  community {level:10s} list: {len(raw)} active entries, {kept} new for your companies")
+
+    return jobs, ok, errors
+
+
+def store(db, jobs, ok_sources, errors, cfg):
+    now = int(time.time())
+    known = {row["key"] for row in db.execute("SELECT key FROM jobs")}
+    new = 0
+    for j in jobs.values():
+        if j["key"] in known:
+            db.execute(
+                "UPDATE jobs SET company=?, title=?, url=?, location=?, level=?, role=?, source=?,"
+                " posted_at=COALESCE(?, posted_at), last_seen=?, active=1 WHERE key=?",
+                (j["company"], j["title"], j["url"], j["location"], j["level"], j["role"], j["source"],
+                 j["posted_at"], now, j["key"]),
+            )
+        else:
+            new += 1
+            db.execute(
+                "INSERT INTO jobs (key, company, title, url, location, level, role, source, posted_at,"
+                " first_seen, last_seen) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                (j["key"], j["company"], j["title"], j["url"], j["location"], j["level"], j["role"],
+                 j["source"], j["posted_at"], now, now),
+            )
+    # A posting has closed if its source answered this run but no longer lists it.
+    closed = 0
+    if ok_sources:
+        marks = ",".join("?" * len(ok_sources))
+        cur = db.execute(
+            f"UPDATE jobs SET active=0 WHERE active=1 AND last_seen<? AND source IN ({marks})",
+            (now, *ok_sources),
+        )
+        closed = cur.rowcount
+    # Postings for companies removed from companies.toml go away too.
+    names = list(cfg.companies)
+    db.execute(
+        f"UPDATE jobs SET active=0 WHERE source!='curated' AND company NOT IN ({','.join('?' * len(names))})", names
+    )
+    db.execute("INSERT OR REPLACE INTO meta VALUES ('last_run', ?)", (json.dumps(
+        {"at": now, "found": len(jobs), "new": new, "closed": closed, "errors": errors}),))
+    db.commit()
+    return new, closed
+
+
+def run(log=print):
+    cfg = Config()
+    log(f"Fetching {sum(1 for c in cfg.companies.values() if c.get('src'))} company boards + community lists…")
+    jobs, ok, errors = collect(cfg, log)
+    db = connect()
+    new, closed = store(db, jobs, ok, errors, cfg)
+    db.close()
+    log(f"\n{len(jobs)} early-career postings found: {new} new, {closed} closed since last run.")
+    for src, err in errors.items():
+        log(f"  FAILED {src}: {err}")
+    return {"found": len(jobs), "new": new, "closed": closed, "errors": errors}

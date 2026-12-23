@@ -1,0 +1,7 @@
+jobs.db
+jobs.db-*
+__pycache__/
+*.pyc
+.DS_Store
+*.pdf
+preferences.md

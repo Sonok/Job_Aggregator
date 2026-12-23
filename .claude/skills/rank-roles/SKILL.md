@@ -1,0 +1,73 @@
+---
+name: rank-roles
+description: Score open job postings in this aggregator for personal fit (0-10 with a one-line reason) using the user's resume and preferences.md, and save the scores so the dashboard orders roles by tier and fit. Use when the user asks to rank, re-rank, score, or prioritise postings, asks "what should I apply to", or after a scrape brings in new postings. Optional arguments: tiers to limit to (e.g. "S,A") and/or a maximum number of postings.
+---
+
+# Rank roles for fit
+
+The dashboard already sorts postings into S/A/B/C/D tiers from company ratings in
+`companies.toml`. This skill adds the second half: how well each individual
+posting fits the user. Company quality is not your job here; do not raise a fit
+score because the company is prestigious.
+
+## Steps
+
+1. Read `preferences.md` in the project root. It holds the user's situation,
+   priorities and the fit scale. It is the source of truth; if it conflicts with
+   anything below, follow it.
+2. Read the resume PDF in the project root (the newest `*Resume*.pdf`) for
+   details preferences.md does not cover. If there is none, rely on
+   preferences.md and say so in your summary.
+3. List postings that have no fit score yet:
+
+   ```
+   python3 -m jobagg unranked 150 S,A
+   ```
+
+   The number is the batch size and the tier list is optional (omit it for every
+   tier). Rows come back best-company-first as
+   `id | tier | company | type | field | title | location`.
+   If the user passed arguments, use them. Otherwise work down the tiers: S and A
+   first, then B, then C and D.
+4. Score every row 0-10 using the scale in preferences.md. Judge from the title,
+   type, field and location. Things to read out of a title:
+   - season or year ("Summer 2027", "Fall 2026", "2026 start"),
+   - degree level ("PhD", "MBA", "MS/PhD", "undergraduate"),
+   - the actual work (C++ / low latency / infrastructure / frontend / research),
+   - whether it is a real opening or a talent-community / interest form.
+   When a title is ambiguous and the role is at an S or A tier company, you may
+   open the posting URL to check requirements; look the URL up with
+   `sqlite3 jobs.db "select url from jobs where rowid=<id>"`. Do not do this for
+   every row.
+5. Write the scores to a file in the session scratchpad, one per line:
+
+   ```
+   <id>|<fit>|<reason, 12 words or fewer>
+   ```
+
+   The reason says what drove the score in plain words, for example
+   `Summer 2027 C++ low-latency intern, matches systems background` or
+   `PhD-only research role`. Then save them:
+
+   ```
+   python3 -m jobagg setfit <path to the file>
+   ```
+
+6. Repeat steps 3-5 until the requested tiers have no unranked postings, or
+   the user's limit is reached. `setfit` prints how many remain.
+7. Finish with a short summary: how many were scored, the ten best fits (company,
+   title, fit, reason), and anything surprising, such as a top-tier company with
+   only PhD roles open. Remind the user that the dashboard picks the scores up on
+   reload.
+
+## Rules
+
+- Never change a posting's `status`; saved / applied / hidden belong to the user.
+- Never edit `companies.toml` ratings as part of ranking. If a company's tier
+  looks wrong to you, say so in the summary and let the user decide.
+- Score every row you were given, including bad fits. A low score with a reason
+  is what lets the dashboard hide it.
+- To re-score postings that already have a score (for example after
+  preferences.md changes), clear them first with
+  `sqlite3 jobs.db "update jobs set fit=null, fit_note=null"` only when the user
+  asks for a full re-rank.
