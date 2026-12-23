@@ -10,12 +10,25 @@
 # and only changes the order inside a tier: NYC / Chicago roles float to the top.
 #
 # swe  = rank on swetierlist.com when it was read (2026-12-22), for reference only.
-# src  = where postings are fetched from. Forms:
-#          "greenhouse:<board>"  "lever:<site>"  "ashby:<board>"
-#          "workday:<tenant>/<wdN>/<site>"  "workable:<account>"
-#          "rippling:<board>"  "eightfold:<host>|<domain>"  "amazon:"
-#        No src means the company has a custom careers site; it is covered
-#        only through the community lists (matched by name and aliases).
+# src  = where postings are fetched from: one board, or a list of boards. Forms:
+#          "greenhouse:<board>"  "lever:<site>"  "ashby:<board>"  "ashbypage:<board>"
+#          "workday:<tenant>/<wdN>/<site>[/<host>]"  "workable:<account>"  "gem:<board>"
+#          "rippling:<board>"  "smartrecruiters:<Company>"  "attrax:<host>"
+#          "eightfold:<host>|<domain>[|<microsite>]"  "pcsx:<host>|<domain>"
+#          "oraclehcm:<host>|<site>"  "avature:<host/path>"  "comeet:<uid>|<token>"
+#          "hibob:<company>"  "homerun:<company>"  "pinpoint:<subdomain>"
+#          "paylocity:<guid>"  "peopleforce:<host>"  "talentbrew:<host>"
+#          "page:<careers page whose roles are plain links>"
+#          and one-company readers: "amazon:" "google:" "apple:" "tiktok:<site>"
+#          "janestreet:" "deshaw:" "atlassian:" "quadeye:"
+#        Add "!campus" to a board that only lists student and graduate roles,
+#        so everything on it is kept (e.g. "greenhouse:radixuniversity!campus").
+#        No src means the careers site cannot be read directly; the company is
+#        covered only through the community lists (matched by name and aliases).
+# url  = the careers page, shown in the dashboard's Companies view.
+# hiring = "none" marks a company with no public listings (applications by
+#        email, or no careers page). Every board here was checked on 2026-12-22
+#        by following the link from the company's own site or by its job titles.
 # To drop a company, delete its line.
 
 # The goal is long-run earning power (about $1M a few years out). That is a mix,
@@ -49,66 +62,66 @@ D = 0              # safety applications
 # ---- Quant / trading ----
 "Optiver"                = { sector = "quant", src = "greenhouse:optiverus", e = 9, p = 10, r = 9, pay = 10, t = 7, w = 6, swe = 7 }
 "XTX Markets"            = { sector = "quant", src = "greenhouse:xtxmarketstechnologies", e = 10, p = 10, r = 8, pay = 10, t = 7, w = 7, swe = 17 }
-"Two Sigma"              = { sector = "quant", e = 8, p = 10, r = 10, pay = 9, t = 9, w = 8, swe = 21 }
+"Two Sigma" = { sector = "quant", src = "avature:careers.twosigma.com/careers/OpenRoles", e = 8, p = 10, r = 10, pay = 9, t = 9, w = 8, swe = 21 }
 "Point72 / Cubist"       = { sector = "quant", src = "greenhouse:point72", aliases = ["Point72", "Cubist", "Cubist Systematic Strategies"], e = 8, p = 9, r = 9, pay = 9, t = 7, w = 6, swe = 22 }
-"SIG (Susquehanna)"      = { sector = "quant", aliases = ["SIG", "Susquehanna", "Susquehanna International Group", "Susquehanna International Group (SIG)"], e = 8, p = 9, r = 9, pay = 9, t = 7, w = 7, swe = 24 }
-"Headlands Technology"   = { sector = "quant", aliases = ["Headlands", "Headlands Technologies", "Headlands Tech"], e = 10, p = 9, r = 8, pay = 10, t = 7, w = 6, swe = 25 }
+"SIG (Susquehanna)" = { sector = "quant", url = "https://careers.sig.com/jobs", aliases = ["SIG", "Susquehanna", "Susquehanna International Group", "Susquehanna International Group (SIG)"], e = 8, p = 9, r = 9, pay = 9, t = 7, w = 7, swe = 24 }
+"Headlands Technology" = { sector = "quant", src = "greenhouse:headlandstechnologiesllc", aliases = ["Headlands", "Headlands Technologies", "Headlands Tech", "Headlands Tech Holdings"], e = 10, p = 9, r = 8, pay = 10, t = 7, w = 6, swe = 25 }
 "IMC Trading"            = { sector = "quant", src = "greenhouse:imc", aliases = ["IMC", "IMC Financial Markets"], e = 9, p = 9, r = 9, pay = 10, t = 7, w = 7, swe = 27 }
 "Arrowstreet Capital"    = { sector = "quant", src = "workday:arrowstreetcapital/wd5/Arrowstreet", aliases = ["Arrowstreet"], e = 8, p = 8, r = 7, pay = 10, t = 6, w = 8, swe = 30 }
 "AQR Capital"            = { sector = "quant", src = "greenhouse:aqr", aliases = ["AQR", "AQR Capital Management"], e = 6, p = 8, r = 8, pay = 8, t = 7, w = 7, swe = 41 }
 "Bridgewater"            = { sector = "quant", src = "greenhouse:bridgewater89", aliases = ["Bridgewater Associates"], e = 6, p = 8, r = 9, pay = 8, t = 7, w = 5, swe = 42 }
 "DRW"                    = { sector = "quant", src = "greenhouse:drweng", e = 8, p = 8, r = 8, pay = 9, t = 7, w = 7, swe = 43 }
 "Virtu Financial"        = { sector = "quant", src = "greenhouse:virtu", aliases = ["Virtu"], e = 6, p = 8, r = 8, pay = 8, t = 7, w = 5, swe = 61 }
-"G-Research"             = { sector = "quant", aliases = ["G Research", "GResearch"], e = 8, p = 8, r = 8, pay = 9, t = 7, w = 7, swe = 68 }
-"Millennium Management"  = { sector = "quant", src = "workday:mlp/wd5/mlpcareers", aliases = ["Millennium"], e = 8, p = 9, r = 9, pay = 9, t = 7, w = 5, swe = 70 }
+"G-Research" = { sector = "quant", src = "workday:gresearch/wd103/G-Research", aliases = ["G Research", "GResearch"], e = 8, p = 8, r = 8, pay = 9, t = 7, w = 7, swe = 68 }
+"Millennium Management" = { sector = "quant", src = ["eightfold:mlp.eightfold.ai|mlp.com|campus-site", "eightfold:mlp.eightfold.ai|mlp.com"], aliases = ["Millennium"], e = 8, p = 9, r = 9, pay = 9, t = 7, w = 5, swe = 70 }
 "Aquatic"                = { sector = "quant", src = "greenhouse:aquaticcapitalmanagement", aliases = ["Aquatic Capital", "Aquatic Capital Management"], e = 9, p = 8, r = 7, pay = 10, t = 6, w = 6, swe = 74 }
-"Walleye Capital"        = { sector = "quant", src = "greenhouse:walleyecapital", aliases = ["Walleye"], e = 7, p = 7, r = 7, pay = 9, t = 6, w = 5, swe = 76 }
-"Balyasny Asset Management" = { sector = "quant", aliases = ["Balyasny", "BAM"], e = 8, p = 8, r = 8, pay = 9, t = 7, w = 5, swe = 78 }
+"Walleye Capital" = { sector = "quant", src = ["greenhouse:walleyecapital-external-students!campus", "greenhouse:walleyecapital-external-fulltime"], aliases = ["Walleye"], e = 7, p = 7, r = 7, pay = 9, t = 6, w = 5, swe = 76 }
+"Balyasny Asset Management" = { sector = "quant", url = "https://bambusdev.my.site.com/s/", aliases = ["Balyasny", "BAM"], e = 8, p = 8, r = 8, pay = 9, t = 7, w = 5, swe = 78 }
 "Flow Traders"           = { sector = "quant", src = "greenhouse:flowtraders", e = 6, p = 7, r = 7, pay = 8, t = 6, w = 6, swe = 81 }
-"Akuna Capital"          = { sector = "quant", src = "greenhouse:akunacapital", aliases = ["Akuna"], e = 6, p = 7, r = 7, pay = 8, t = 6, w = 6, swe = 82 }
+"Akuna Capital" = { sector = "quant", src = "greenhouse:akunacapital", aliases = ["Akuna", "Akuna Capital University"], e = 6, p = 7, r = 7, pay = 8, t = 6, w = 6, swe = 82 }
 "Voleon Group"           = { sector = "quant", src = "ashby:voleon", aliases = ["Voleon", "The Voleon Group"], e = 7, p = 8, r = 7, pay = 9, t = 7, w = 7, swe = 84 }
 "Man AHL"                = { sector = "quant", src = "greenhouse:mangroup", aliases = ["Man Group"], e = 6, p = 8, r = 8, pay = 8, t = 7, w = 7, swe = 90 }
-"Old Mission Capital"    = { sector = "quant", aliases = ["Old Mission"], e = 7, p = 7, r = 6, pay = 9, t = 6, w = 6, swe = 92 }
+"Old Mission Capital"    = { sector = "quant", src = "ashby:old-mission-capital", aliases = ["Old Mission"], e = 7, p = 7, r = 6, pay = 9, t = 6, w = 6, swe = 92 }
 "Squarepoint Capital"    = { sector = "quant", src = "greenhouse:squarepointcapital", aliases = ["Squarepoint"], e = 7, p = 7, r = 7, pay = 9, t = 6, w = 5, swe = 99 }
-"Wolverine Trading"      = { sector = "quant", aliases = ["Wolverine"], e = 6, p = 7, r = 6, pay = 8, t = 6, w = 7, swe = 129 }
+"Wolverine Trading" = { sector = "quant", src = "pinpoint:wolve", aliases = ["Wolverine"], e = 6, p = 7, r = 6, pay = 8, t = 6, w = 7, swe = 129 }
 "Belvedere Trading"      = { sector = "quant", src = "lever:belvederetrading", aliases = ["Belvedere"], e = 5, p = 6, r = 6, pay = 7, t = 5, w = 6, swe = 132 }
-"Quantlab"               = { sector = "quant", aliases = ["Quantlab Financial"], e = 6, p = 6, r = 6, pay = 8, t = 5, w = 7, swe = 143 }
-"HAP Capital"            = { sector = "quant", aliases = ["HAP", "HAP Capital Advisors"], e = 6, p = 6, r = 5, pay = 8, t = 5, w = 6, swe = 153 }
+"Quantlab" = { sector = "quant", url = "https://www.quantlab.com/careers.html", aliases = ["Quantlab Financial"], e = 6, p = 6, r = 6, pay = 8, t = 5, w = 7, swe = 143 }
+"HAP Capital" = { sector = "quant", hiring = "none", aliases = ["HAP", "HAP Capital Advisors"], e = 6, p = 6, r = 5, pay = 8, t = 5, w = 6, swe = 153 }
 "WorldQuant"             = { sector = "quant", src = "greenhouse:worldquant", e = 4, p = 6, r = 7, pay = 6, t = 6, w = 6, swe = 162 }
 "3Red Partners"          = { sector = "quant", src = "greenhouse:3redpartners", aliases = ["3Red"], e = 6, p = 6, r = 5, pay = 8, t = 5, w = 6, swe = 200 }
-"XR Trading"             = { sector = "quant", e = 6, p = 6, r = 5, pay = 8, t = 5, w = 6, swe = 211 }
-"Marshall Wace"          = { sector = "quant", src = "greenhouse:marshallwace", e = 7, p = 8, r = 7, pay = 9, t = 6, w = 6, swe = 216 }
-"Maven"                  = { sector = "quant", aliases = ["Maven Securities"], e = 6, p = 6, r = 6, pay = 8, t = 5, w = 6, swe = 246 }
+"XR Trading" = { sector = "quant", src = "paylocity:5c109104-7c4d-415c-9ee4-54e3af55f9e7", e = 6, p = 6, r = 5, pay = 8, t = 5, w = 6, swe = 211 }
+"Marshall Wace" = { sector = "quant", src = ["greenhouse:mwinternshipprogram!campus", "greenhouse:mw-tech-grad!campus", "greenhouse:marshallwace"], e = 7, p = 8, r = 7, pay = 9, t = 6, w = 6, swe = 216 }
+"Maven"                  = { sector = "quant", src = "greenhouse:mavensecuritiesholdingltd", aliases = ["Maven Securities"], e = 6, p = 6, r = 6, pay = 8, t = 5, w = 6, swe = 246 }
 "Da Vinci Trading"       = { sector = "quant", src = "greenhouse:davinciderivatives", aliases = ["Da Vinci", "Da Vinci Derivatives"], e = 7, p = 7, r = 6, pay = 9, t = 5, w = 6, swe = 266 }
-"Tibra"                  = { sector = "quant", aliases = ["Tibra Capital"], e = 5, p = 5, r = 5, pay = 7, t = 5, w = 6, swe = 267 }
-"Verition Fund Management" = { sector = "quant", aliases = ["Verition"], e = 7, p = 7, r = 6, pay = 8, t = 6, w = 5, swe = 283 }
-"Trexquant"              = { sector = "quant", aliases = ["Trexquant Investment"], e = 4, p = 5, r = 5, pay = 6, t = 5, w = 6, swe = 293 }
+"Tibra" = { sector = "quant", src = "workable:tibra-capital-1", aliases = ["Tibra Capital"], e = 5, p = 5, r = 5, pay = 7, t = 5, w = 6, swe = 267 }
+"Verition Fund Management" = { sector = "quant", src = "greenhouse:veritiongroupllc", aliases = ["Verition"], e = 7, p = 7, r = 6, pay = 8, t = 6, w = 5, swe = 283 }
+"Trexquant"              = { sector = "quant", src = "workable:trexquant", aliases = ["Trexquant Investment"], e = 4, p = 5, r = 5, pay = 6, t = 5, w = 6, swe = 293 }
 "GSR"                    = { sector = "quant", src = "greenhouse:gsrmarkets", aliases = ["GSR Markets"], e = 5, p = 5, r = 5, pay = 7, t = 5, w = 5, swe = 310 }
 "DV Trading"             = { sector = "quant", src = "greenhouse:dvtrading", aliases = ["DV"], e = 7, p = 6, r = 6, pay = 8, t = 5, w = 6, swe = 344 }
 "Amber Group"            = { sector = "quant", src = "lever:ambergroup", e = 4, p = 4, r = 4, pay = 6, t = 4, w = 5, swe = 377 }
 "Transmarket Group"      = { sector = "quant", src = "greenhouse:transmarketgroup", aliases = ["TransMarket Group", "TMG"], e = 5, p = 5, r = 5, pay = 7, t = 4, w = 6, swe = 400 }
 "Geneva Trading"         = { sector = "quant", src = "greenhouse:genevatrading", e = 5, p = 5, r = 5, pay = 7, t = 5, w = 6, swe = 487 }
-"Chicago Trading Company" = { sector = "quant", src = "greenhouse:chicagotrading", aliases = ["CTC"], e = 7, p = 7, r = 6, pay = 8, t = 6, w = 7, swe = 526 }
+"Chicago Trading Company" = { sector = "quant", src = ["greenhouse:chicagotradingcampus!campus", "greenhouse:chicagotrading"], aliases = ["CTC"], e = 7, p = 7, r = 6, pay = 8, t = 6, w = 7, swe = 526 }
 "Qube Research"          = { sector = "quant", src = "greenhouse:quberesearchandtechnologies", aliases = ["Qube Research & Technologies", "QRT"], e = 8, p = 8, r = 7, pay = 9, t = 6, w = 5, swe = 527 }
-"PEAK6"                  = { sector = "quant", aliases = ["PEAK6 Investments"], e = 5, p = 6, r = 6, pay = 7, t = 6, w = 6, swe = 670 }
+"PEAK6"                  = { sector = "quant", src = "workday:peak6group/wd1/CapMan", aliases = ["PEAK6 Investments"], e = 5, p = 6, r = 6, pay = 7, t = 6, w = 6, swe = 670 }
 "Goldman Sachs"          = { sector = "quant", e = 5, p = 8, r = 9, pay = 6, t = 9, w = 3, swe = 887 }
 "Vatic Labs"             = { sector = "quant", src = "greenhouse:vaticlabs", aliases = ["Vatic", "Vatic Investments"], e = 9, p = 7, r = 6, pay = 10, t = 5, w = 5 }
 "Ansatz Capital"         = { sector = "quant", src = "lever:ansatzcapital", aliases = ["Ansatz"], e = 7, p = 6, r = 5, pay = 9, t = 5, w = 6 }
 "Graviton Research Capital" = { sector = "quant", src = "greenhouse:gravitonresearchcapital", aliases = ["Graviton"], e = 6, p = 6, r = 5, pay = 8, t = 5, w = 4 }
-"Allston Trading"        = { sector = "quant", aliases = ["Allston"], e = 4, p = 5, r = 4, pay = 7, t = 4, w = 6 }
-"Castleton Commodities"  = { sector = "quant", aliases = ["Castleton Commodities International", "CCI"], e = 5, p = 5, r = 5, pay = 7, t = 5, w = 6 }
+"Allston Trading" = { sector = "quant", hiring = "none", aliases = ["Allston"], e = 4, p = 5, r = 4, pay = 7, t = 4, w = 6 }
+"Castleton Commodities" = { sector = "quant", src = "workday:osv_cci/wd1/CCICareers/osv-cci", aliases = ["Castleton Commodities International", "CCI"], e = 5, p = 5, r = 5, pay = 7, t = 5, w = 6 }
 "Clear Street"           = { sector = "quant", src = "greenhouse:clearstreet", e = 5, p = 6, r = 6, pay = 7, t = 7, w = 6 }
-"Consolidated Trading"   = { sector = "quant", e = 4, p = 4, r = 4, pay = 6, t = 4, w = 6 }
+"Consolidated Trading" = { sector = "quant", url = "https://www.consolidatedtrading.com/", hiring = "none", e = 4, p = 4, r = 4, pay = 6, t = 4, w = 6 }
 "Eclipse Trading"        = { sector = "quant", src = "greenhouse:eclipsetrading", e = 5, p = 5, r = 5, pay = 7, t = 5, w = 6 }
 "Epoch Capital"          = { sector = "quant", src = "greenhouse:epochcapital", e = 5, p = 5, r = 4, pay = 8, t = 4, w = 6 }
 "Gelber Group"           = { sector = "quant", src = "greenhouse:gelbergroup", aliases = ["Gelber"], e = 5, p = 5, r = 5, pay = 7, t = 5, w = 7 }
-"Kershner Trading Group" = { sector = "quant", aliases = ["Kershner Trading"], e = 3, p = 3, r = 3, pay = 5, t = 3, w = 6 }
-"Kronos Research"        = { sector = "quant", e = 5, p = 4, r = 4, pay = 7, t = 4, w = 5 }
+"Kershner Trading Group" = { sector = "quant", url = "https://kershnertrading.applicantstack.com/x/openings", aliases = ["Kershner Trading"], e = 3, p = 3, r = 3, pay = 5, t = 3, w = 6 }
+"Kronos Research" = { sector = "quant", url = "https://kronosresearch.com/", hiring = "none", e = 5, p = 4, r = 4, pay = 7, t = 4, w = 5 }
 "Mako Trading"           = { sector = "quant", src = "greenhouse:mako", aliases = ["Mako"], e = 5, p = 6, r = 5, pay = 7, t = 5, w = 6 }
-"Quadeye"                = { sector = "quant", e = 6, p = 5, r = 4, pay = 8, t = 4, w = 4 }
+"Quadeye" = { sector = "quant", src = "quadeye:", e = 6, p = 5, r = 4, pay = 8, t = 4, w = 4 }
 "VivCourt Trading"       = { sector = "quant", src = "greenhouse:vivcourt", aliases = ["VivCourt"], e = 5, p = 5, r = 4, pay = 7, t = 4, w = 6 }
 "Voloridge Investment Management" = { sector = "quant", src = "greenhouse:voloridgeinvestmentmanagement", aliases = ["Voloridge"], e = 6, p = 6, r = 5, pay = 8, t = 5, w = 6 }
-"WH Trading"             = { sector = "quant", e = 4, p = 4, r = 4, pay = 7, t = 4, w = 6 }
+"WH Trading" = { sector = "quant", url = "https://whtrading.com/contact-us/", hiring = "none", e = 4, p = 4, r = 4, pay = 7, t = 4, w = 6 }
 "Xantium"                = { sector = "quant", src = "greenhouse:xantium", e = 5, p = 5, r = 4, pay = 8, t = 4, w = 6 }
 "Ellipsis Labs"          = { sector = "quant", src = "ashby:ellipsislabs", e = 6, p = 6, r = 5, pay = 8, t = 5, w = 5, swe = 276 }
 "Polymarket"             = { sector = "fintech", src = "ashby:polymarket", e = 7, p = 8, r = 7, pay = 8, t = 6, w = 4, swe = 35 }
@@ -131,13 +144,13 @@ D = 0              # safety applications
 "Perplexity AI"          = { sector = "ai", src = "ashby:perplexity", aliases = ["Perplexity"], e = 8, p = 8, r = 8, pay = 9, t = 8, w = 4, swe = 111 }
 "Scale AI"               = { sector = "ai", src = "greenhouse:scaleai", aliases = ["Scale"], e = 6, p = 7, r = 8, pay = 8, t = 8, w = 3, swe = 112 }
 "Midjourney"             = { sector = "ai", src = "ashby:midjourney", e = 7, p = 8, r = 7, pay = 9, t = 7, w = 6, swe = 125 }
-"Groq"                   = { sector = "ai", e = 6, p = 7, r = 7, pay = 7, t = 7, w = 5, swe = 134 }
+"Groq" = { sector = "ai", src = "gem:groq", e = 6, p = 7, r = 7, pay = 7, t = 7, w = 5, swe = 134 }
 "Cerebras"               = { sector = "ai", src = "ashby:cerebras", aliases = ["Cerebras Systems"], e = 7, p = 7, r = 7, pay = 7, t = 7, w = 5, swe = 139 }
-"Runway"                 = { sector = "ai", src = "ashby:runway", aliases = ["Runway ML", "RunwayML"], e = 6, p = 7, r = 7, pay = 8, t = 7, w = 6, swe = 145 }
-"Microsoft Research"     = { sector = "ai", aliases = ["Microsoft"], e = 6, p = 9, r = 10, pay = 7, t = 9, w = 9, swe = 149 }
+"Runway" = { sector = "ai", src = "ashby:runway-ml", aliases = ["Runway ML", "RunwayML"], e = 6, p = 7, r = 7, pay = 8, t = 7, w = 6, swe = 145 }
+"Microsoft Research" = { sector = "ai", src = "pcsx:apply.careers.microsoft.com|microsoft.com", aliases = ["Microsoft"], e = 6, p = 9, r = 10, pay = 7, t = 9, w = 9, swe = 149 }
 "Reflection AI"          = { sector = "ai", src = "ashby:reflectionai", aliases = ["Reflection"], e = 8, p = 8, r = 7, pay = 9, t = 7, w = 4, swe = 155 }
 "Liquid AI"              = { sector = "ai", src = "ashby:liquid-ai", e = 5, p = 6, r = 6, pay = 7, t = 6, w = 5, swe = 161 }
-"Mistral AI"             = { sector = "ai", aliases = ["Mistral"], e = 7, p = 8, r = 8, pay = 6, t = 8, w = 5, swe = 166 }
+"Mistral AI"             = { sector = "ai", src = "ashby:mistral.ai", aliases = ["Mistral"], e = 7, p = 8, r = 8, pay = 6, t = 8, w = 5, swe = 166 }
 "Anyscale"               = { sector = "ai", src = "ashby:anyscale", e = 6, p = 7, r = 7, pay = 8, t = 8, w = 6, swe = 281 }
 "Character.ai"           = { sector = "ai", src = "ashby:character", aliases = ["Character AI", "Character.AI", "Character"], e = 5, p = 6, r = 6, pay = 8, t = 7, w = 5, swe = 343 }
 "Glean"                  = { sector = "ai", src = "greenhouse:gleanwork", e = 7, p = 7, r = 7, pay = 8, t = 8, w = 6, swe = 352 }
@@ -145,9 +158,9 @@ D = 0              # safety applications
 "Cohere"                 = { sector = "ai", src = "ashby:cohere", e = 6, p = 7, r = 7, pay = 7, t = 8, w = 6, swe = 440 }
 "Poolside"               = { sector = "ai", src = "ashby:poolside", aliases = ["Poolside AI"], e = 5, p = 6, r = 5, pay = 7, t = 6, w = 5, swe = 482 }
 "Lambda Labs"            = { sector = "ai", src = "ashby:lambda", aliases = ["Lambda"], e = 6, p = 6, r = 6, pay = 7, t = 7, w = 6, swe = 1228 }
-"Cursor"                 = { sector = "ai", aliases = ["Anysphere", "Cursor (Anysphere)"], e = 10, p = 10, r = 9, pay = 9, t = 9, w = 3 }
-"xAI"                    = { sector = "ai", e = 9, p = 9, r = 9, pay = 9, t = 8, w = 1 }
-"Weights & Biases"       = { sector = "ai", aliases = ["Weights and Biases", "W&B"], e = 5, p = 6, r = 7, pay = 7, t = 8, w = 7 }
+"Cursor" = { sector = "ai", url = "https://cursor.com/careers", aliases = ["Anysphere", "Cursor (Anysphere)"], e = 10, p = 10, r = 9, pay = 9, t = 9, w = 3 }
+"xAI" = { sector = "ai", url = "https://x.ai/careers", e = 9, p = 9, r = 9, pay = 9, t = 8, w = 1 }
+"Weights & Biases" = { sector = "ai", url = "https://wandb.ai/site/careers", aliases = ["Weights and Biases", "W&B"], e = 5, p = 6, r = 7, pay = 7, t = 8, w = 7 }
 
 # ---- Robotics / autonomy / hard tech ----
 "SpaceX"                 = { sector = "hardtech", src = "greenhouse:spacex", e = 7, p = 9, r = 9, pay = 6, t = 8, w = 1, swe = 32 }
@@ -158,21 +171,21 @@ D = 0              # safety applications
 "Nuro"                   = { sector = "hardtech", src = "greenhouse:nuro", e = 5, p = 7, r = 7, pay = 8, t = 7, w = 6, swe = 115 }
 "Neuralink"              = { sector = "hardtech", src = "greenhouse:neuralink", e = 6, p = 8, r = 8, pay = 6, t = 6, w = 1, swe = 119 }
 "Figure AI"              = { sector = "hardtech", src = "greenhouse:figureai", aliases = ["Figure"], e = 6, p = 7, r = 7, pay = 7, t = 6, w = 2, swe = 159 }
-"Tesla Autopilot"        = { sector = "hardtech", aliases = ["Tesla"], e = 6, p = 8, r = 9, pay = 6, t = 8, w = 2, swe = 212 }
+"Tesla Autopilot" = { sector = "hardtech", url = "https://www.tesla.com/careers/search/", aliases = ["Tesla"], e = 6, p = 8, r = 9, pay = 6, t = 8, w = 2, swe = 212 }
 "Boston Dynamics"        = { sector = "hardtech", src = "workday:bostondynamics/wd1/Boston_Dynamics", e = 4, p = 8, r = 8, pay = 6, t = 6, w = 7, swe = 270 }
-"Shield AI"              = { sector = "hardtech", src = "lever:shieldai", e = 5, p = 6, r = 6, pay = 7, t = 6, w = 4, swe = 311 }
+"Shield AI" = { sector = "hardtech", src = "ashby:shield", e = 5, p = 6, r = 6, pay = 7, t = 6, w = 4, swe = 311 }
 
 # ---- Tech / fintech ----
 "Amazon / AWS"           = { sector = "tech", src = "amazon:", aliases = ["Amazon", "AWS", "Amazon Web Services", "Amazon Web Services (AWS)"], tier = "B", e = 6, p = 7, r = 8, pay = 8, t = 9, w = 4 }
-"Shopify"                = { sector = "tech", tier = "B", e = 5, p = 7, r = 7, pay = 7, t = 8, w = 7 }
+"Shopify" = { sector = "tech", url = "https://www.shopify.com/careers", tier = "B", e = 5, p = 7, r = 7, pay = 7, t = 8, w = 7 }
 "Databricks"             = { sector = "tech", src = "greenhouse:databricks", e = 9, p = 9, r = 9, pay = 10, t = 9, w = 5, swe = 36 }
 "Ramp"                   = { sector = "fintech", src = "ashby:ramp", e = 8, p = 9, r = 9, pay = 9, t = 8, w = 3, swe = 37 }
 "Snowflake"              = { sector = "tech", src = "ashby:snowflake", e = 7, p = 8, r = 8, pay = 9, t = 9, w = 5, swe = 40 }
 "Vercel"                 = { sector = "tech", src = "greenhouse:vercel", e = 7, p = 8, r = 8, pay = 8, t = 8, w = 6, swe = 46 }
 "Palantir"               = { sector = "tech", src = "lever:palantir", aliases = ["Palantir Technologies"], e = 8, p = 9, r = 9, pay = 8, t = 8, w = 4, swe = 51 }
 "Stripe"                 = { sector = "fintech", src = "greenhouse:stripe", e = 8, p = 9, r = 10, pay = 9, t = 9, w = 5, swe = 59 }
-"Meta"                   = { sector = "tech", e = 9, p = 9, r = 10, pay = 10, t = 10, w = 5, swe = 60 }
-"Google"                 = { sector = "tech", e = 8, p = 9, r = 10, pay = 9, t = 10, w = 9, swe = 62 }
+"Meta" = { sector = "tech", url = "https://www.metacareers.com/jobs", e = 9, p = 9, r = 10, pay = 10, t = 10, w = 5, swe = 60 }
+"Google" = { sector = "tech", src = "google:", e = 8, p = 9, r = 10, pay = 9, t = 10, w = 9, swe = 62 }
 "Nvidia"                 = { sector = "tech", src = "workday:nvidia/wd5/NVIDIAExternalCareerSite", e = 9, p = 10, r = 10, pay = 9, t = 9, w = 5, swe = 63 }
 "Datadog"                = { sector = "tech", src = "greenhouse:datadog", e = 7, p = 8, r = 8, pay = 8, t = 9, w = 7, swe = 64 }
 "Netflix"                = { sector = "tech", src = "eightfold:explore.jobs.netflix.net|netflix.com", e = 9, p = 9, r = 10, pay = 10, t = 9, w = 6, swe = 67 }
@@ -184,18 +197,427 @@ D = 0              # safety applications
 "Figma"                  = { sector = "tech", src = "greenhouse:figma", e = 7, p = 8, r = 9, pay = 9, t = 9, w = 7, swe = 109 }
 "Linear"                 = { sector = "tech", src = "ashby:linear", e = 7, p = 8, r = 7, pay = 8, t = 8, w = 7, swe = 110 }
 "Robinhood"              = { sector = "fintech", src = "greenhouse:robinhood", e = 7, p = 7, r = 8, pay = 9, t = 8, w = 6, swe = 113 }
-"LinkedIn"               = { sector = "tech", e = 6, p = 7, r = 8, pay = 9, t = 9, w = 9, swe = 114 }
+"LinkedIn"               = { sector = "tech", src = "smartrecruiters:LinkedIn3", e = 6, p = 7, r = 8, pay = 9, t = 9, w = 9, swe = 114 }
 "Replit"                 = { sector = "tech", src = "ashby:replit", e = 7, p = 7, r = 7, pay = 8, t = 8, w = 5, swe = 116 }
 "Plaid"                  = { sector = "fintech", src = "ashby:plaid", e = 6, p = 7, r = 8, pay = 9, t = 8, w = 7, swe = 122 }
 "Block (Square)"         = { sector = "fintech", src = "greenhouse:block", aliases = ["Block", "Square", "Cash App"], e = 5, p = 6, r = 7, pay = 7, t = 8, w = 7, swe = 184 }
-"Bloomberg"              = { sector = "tech", e = 5, p = 7, r = 8, pay = 8, t = 8, w = 8, swe = 195 }
+"Bloomberg" = { sector = "tech", src = ["avature:bloomberg.avature.net/careers/SearchJobs/intern", "avature:bloomberg.avature.net/careers/SearchJobs/2027"], e = 5, p = 7, r = 8, pay = 8, t = 8, w = 8, swe = 195 }
 "Rippling"               = { sector = "tech", src = "rippling:rippling", e = 7, p = 7, r = 8, pay = 8, t = 8, w = 2, swe = 201 }
 "Sigma Computing"        = { sector = "tech", src = "greenhouse:sigmacomputing", aliases = ["Sigma"], e = 5, p = 5, r = 6, pay = 8, t = 7, w = 7, swe = 234 }
-"ByteDance / TikTok"     = { sector = "tech", aliases = ["ByteDance", "TikTok"], e = 7, p = 7, r = 8, pay = 9, t = 8, w = 2, swe = 272 }
-"Revolut"                = { sector = "fintech", e = 5, p = 5, r = 6, pay = 5, t = 7, w = 2, swe = 351 }
+"ByteDance / TikTok" = { sector = "tech", src = ["tiktok:tiktok", "tiktok:en"], aliases = ["ByteDance", "TikTok"], e = 7, p = 7, r = 8, pay = 9, t = 8, w = 2, swe = 272 }
+"Revolut" = { sector = "fintech", url = "https://www.revolut.com/careers/", e = 5, p = 5, r = 6, pay = 5, t = 7, w = 2, swe = 351 }
 "AppLovin"               = { sector = "tech", src = "greenhouse:applovin", e = 8, p = 6, r = 6, pay = 9, t = 7, w = 3, swe = 388 }
 "Pinterest"              = { sector = "tech", src = "greenhouse:pinterest", e = 6, p = 6, r = 7, pay = 9, t = 8, w = 9, swe = 418 }
 "Brex"                   = { sector = "fintech", src = "greenhouse:brex", e = 6, p = 6, r = 7, pay = 8, t = 8, w = 5, swe = 512 }
 "Nubank"                 = { sector = "fintech", src = "ashby:nubank", e = 5, p = 6, r = 6, pay = 6, t = 7, w = 7, swe = 592 }
 "Chime"                  = { sector = "fintech", src = "greenhouse:chime", e = 5, p = 5, r = 6, pay = 8, t = 7, w = 7, swe = 692 }
 "Gemini"                 = { sector = "fintech", src = "greenhouse:gemini", e = 4, p = 4, r = 5, pay = 7, t = 6, w = 5, swe = 983 }
+
+# ---- Added from swetierlist.com (top 520, read 2026-12-22) ----
+# Not individually rated: the tier is the site's own tier, and the order inside
+# a tier follows the site's rank. Give a line e/p/r/pay/t/w ratings (and drop
+# `tier`) to rate it yourself. Boards were verified by fetching them once.
+"Jane Street" = { sector = "quant", src = "janestreet:", tier = "S", swe = 3 }
+"Google DeepMind" = { sector = "ai", src = "google:DeepMind", aliases = ["DeepMind"], tier = "S", swe = 4 }
+"Hudson River Trading" = { sector = "quant", src = "greenhouse:wehrtyou", tier = "S", swe = 5 }
+"Renaissance Technologies" = { sector = "quant", url = "https://www.rentec.com/Careers.action?jobs=true", tier = "S", swe = 6 }
+"Citadel Securities" = { sector = "quant", url = "https://www.citadelsecurities.com/careers/open-opportunities/", tier = "S", swe = 9 }
+"Safe Superintelligence" = { sector = "ai", src = "ashby:ssi", url = "https://ssi.inc", tier = "S", swe = 10 }
+"Citadel" = { sector = "quant", url = "https://www.citadel.com/careers/open-opportunities/", tier = "S", swe = 11 }
+"Flapping Airplanes" = { sector = "ai", url = "https://flappingairplanes.com", hiring = "none", tier = "S", swe = 12 }
+"Jump Trading" = { sector = "quant", src = "greenhouse:jumptrading", tier = "S", swe = 16 }
+"Radix Trading" = { sector = "quant", src = ["greenhouse:radixuniversity!campus", "greenhouse:radixexperienced"], tier = "S", swe = 18 }
+"Hyperliquid" = { sector = "fintech", src = "ashby:Hyperliquid%20Labs", tier = "S", swe = 19 }
+"Five Rings" = { sector = "quant", src = "greenhouse:fiveringsllc", aliases = ["Five Rings Capital"], tier = "S", swe = 23 }
+"DeepSeek" = { sector = "ai", url = "https://talent.deepseek.com/", tier = "A", swe = 26 }
+"TGS Management" = { sector = "quant", src = "lever:tgsmc", url = "https://www.tgsmc.com/join-our-team", tier = "A", swe = 28 }
+"PDT Partners" = { sector = "quant", src = "greenhouse:pdtpartners", tier = "A", swe = 29 }
+"D. E. Shaw" = { sector = "quant", src = "deshaw:", tier = "A", swe = 31 }
+"Moonshot AI" = { sector = "ai", url = "https://careers.kimi.ai/", tier = "A", swe = 33 }
+"Tower Research Capital" = { sector = "quant", src = "greenhouse:towerresearchcapital", aliases = ["Tower Research", "Capital de Recherche Tower"], tier = "A", swe = 34 }
+"General Intuition" = { sector = "ai", src = "ashby:generalintuition-medal", tier = "A", swe = 39 }
+"Quadrature Capital" = { sector = "quant", src = "greenhouse:quadraturecapital", tier = "A", swe = 44 }
+"Inferact" = { sector = "tech", src = "ashby:inferact", tier = "A", swe = 47 }
+"Thrive Holdings" = { sector = "ai", url = "https://www.thriveholdings.com/", hiring = "none", tier = "A", swe = 48 }
+"Mercor" = { sector = "ai", src = "ashby:mercor", tier = "A", swe = 49 }
+"Sequence Holdings" = { sector = "ai", src = "ashby:seqholdings", tier = "A", swe = 52 }
+"Recursive" = { sector = "ai", src = "ashby:recursive-superintelligence", tier = "A", swe = 53 }
+"Baseten" = { sector = "tech", src = "ashby:baseten", tier = "A", swe = 54 }
+"Whop" = { sector = "tech", src = "ashby:whop", tier = "A", swe = 55 }
+"Harmonic" = { sector = "ai", src = "ashby:harmonic", tier = "A", swe = 57 }
+"Long Lake" = { sector = "ai", src = "ashby:long-lake", tier = "A", swe = 58 }
+"Periodic Labs" = { sector = "ai", src = "ashby:periodic-labs", tier = "A", swe = 65 }
+"Apple" = { sector = "tech", src = "apple:", tier = "A", swe = 66 }
+"Prime Intellect" = { sector = "ai", src = "ashby:primeintellect", tier = "A", swe = 69 }
+"AMI Labs" = { sector = "ai", src = "ashby:ami", tier = "A", swe = 71 }
+"Surge AI" = { sector = "ai", src = "ashby:surge-ai", tier = "A", swe = 72 }
+"Ineffable Intelligence" = { sector = "ai", src = "ashby:ineffable", tier = "A", swe = 73 }
+"Fireworks AI" = { sector = "tech", src = "ashby:fireworks", tier = "A", swe = 75 }
+"MatX" = { sector = "hardtech", src = "ashby:matx", tier = "A", swe = 77 }
+"humans&" = { sector = "ai", src = "ashby:humans-and", tier = "A", swe = 80 }
+"Exa" = { sector = "tech", src = "ashby:exa", tier = "A", swe = 83 }
+"Instinct" = { sector = "ai", src = "ashby:instinct", tier = "A", swe = 86 }
+"Trajectory" = { sector = "ai", src = "ashby:trajectory", tier = "A", swe = 88 }
+"Browserbase" = { sector = "tech", src = "greenhouse:browserbaseinc", tier = "A", swe = 89 }
+"Andera" = { sector = "tech", src = "ashby:andera", tier = "A", swe = 94 }
+"Uber" = { sector = "tech", src = "oraclehcm:iaziqy.fa.ocs.oraclecloud.com|UberCareers", tier = "A", swe = 97 }
+"Anomaly" = { sector = "tech", url = "https://anoma.ly", hiring = "none", tier = "A", swe = 101 }
+"Unconventional AI" = { sector = "hardtech", src = "greenhouse:unconventionalinc", tier = "A", swe = 103 }
+"Factory" = { sector = "ai", src = "ashby:factory", tier = "B", swe = 106 }
+"Suno" = { sector = "ai", src = "ashby:suno", tier = "B", swe = 108 }
+"DoorDash" = { sector = "tech", src = "greenhouse:doordashusa", tier = "B", swe = 117 }
+"Conway Research" = { sector = "ai", url = "https://loyal.ai/lab", hiring = "none", tier = "B", swe = 118 }
+"Nous Research" = { sector = "ai", src = "ashby:nousresearch", tier = "B", swe = 120 }
+"Lovable" = { sector = "ai", src = "ashby:lovable", tier = "B", swe = 121 }
+"Waabi" = { sector = "ai", src = "lever:waabi", tier = "B", swe = 123 }
+"Abridge" = { sector = "ai", src = "ashby:abridge", tier = "B", swe = 124 }
+"Jain Global" = { sector = "quant", src = "workday:jainglobal/wd5/ExternalSite", tier = "B", swe = 126 }
+"OpenEvidence" = { sector = "ai", src = "ashby:openevidence", tier = "B", swe = 127 }
+"Tencent" = { sector = "tech", src = "workday:tencent/wd1/Tencent_Careers", tier = "B", swe = 128 }
+"Conduit" = { sector = "ai", src = "ashby:conduitai", tier = "B", swe = 130 }
+"AfterQuery" = { sector = "ai", src = "ashby:AfterQuery", tier = "B", swe = 131 }
+"Sesame" = { sector = "ai", src = "ashby:sesame", tier = "B", swe = 133 }
+"Sakana AI" = { sector = "ai", src = "workable:sakana-ai", tier = "B", swe = 135 }
+"Generalist" = { sector = "ai", src = "ashby:generalist", tier = "B", swe = 136 }
+"Clay" = { sector = "tech", src = "ashby:claylabs", tier = "B", swe = 137 }
+"Zipline" = { sector = "hardtech", src = "greenhouse:flyzipline", tier = "B", swe = 138 }
+"Rox" = { sector = "ai", src = "ashby:Rox-Data-Corp", tier = "B", swe = 140 }
+"Replicate" = { sector = "tech", url = "https://replicate.com/about", tier = "B", swe = 141 }
+"Mintlify" = { sector = "tech", src = "ashby:Mintlify", tier = "B", swe = 142 }
+"fal" = { sector = "tech", src = "ashby:fal-ai", tier = "B", swe = 144 }
+"Black Forest Labs" = { sector = "ai", src = "ashby:black-forest-labs", tier = "B", swe = 146 }
+"Inception" = { sector = "ai", src = "gem:inception", tier = "B", swe = 147 }
+"TigerBeetle" = { sector = "tech", url = "https://tigerbeetle.com/company", hiring = "none", tier = "B", swe = 148 }
+"Goodfire" = { sector = "ai", src = "greenhouse:goodfire", tier = "B", swe = 150 }
+"MiniMax" = { sector = "ai", url = "https://www.minimax.io/careers", tier = "B", swe = 151 }
+"Supabase" = { sector = "tech", src = "ashby:supabase", tier = "B", swe = 152 }
+"Valve" = { sector = "tech", url = "https://www.valvesoftware.com/en/jobs", tier = "B", swe = 154 }
+"Wafer" = { sector = "ai", src = "ashby:wafer", tier = "B", swe = 156 }
+"Essential AI" = { sector = "ai", url = "https://www.essential.ai/careers", hiring = "none", tier = "B", swe = 157 }
+"Turbopuffer" = { sector = "tech", src = "ashby:turbopuffer", tier = "B", swe = 158 }
+"Rubrik" = { sector = "tech", src = "greenhouse:rubrik", tier = "B", swe = 160 }
+"Spotify" = { sector = "tech", url = "https://www.lifeatspotify.com/jobs", tier = "B", swe = 163 }
+"METR" = { sector = "ai", src = "lever:metr", tier = "B", swe = 164 }
+"Antithesis" = { sector = "tech", src = "ashby:antithesis", tier = "B", swe = 165 }
+"Z.ai" = { sector = "ai", url = "https://www.zhipuai.cn/", hiring = "none", tier = "B", swe = 167 }
+"Hex" = { sector = "tech", src = "ashby:hex", tier = "B", swe = 168 }
+"Chai Discovery" = { sector = "tech", src = "ashby:chaidiscovery", tier = "B", swe = 169 }
+"Genesis AI" = { sector = "ai", src = "ashby:genesis", tier = "B", swe = 170 }
+"GSA Capital" = { sector = "quant", src = "greenhouse:gsacapital", tier = "B", swe = 171 }
+"Genspark" = { sector = "ai", src = "ashby:genspark", tier = "B", swe = 172 }
+"Greptile" = { sector = "tech", src = "ashby:greptile", tier = "B", swe = 173 }
+"Graphite" = { sector = "tech", url = "https://graphite.com/careers", hiring = "none", tier = "B", swe = 174 }
+"Cloudflare" = { sector = "tech", src = "greenhouse:cloudflare", tier = "B", swe = 175 }
+"CodeRabbit" = { sector = "tech", src = "ashby:coderabbit", tier = "B", swe = 176 }
+"Attio" = { sector = "tech", src = "ashby:attio", tier = "B", swe = 177 }
+"Luma AI" = { sector = "ai", src = "ashby:lumaai", tier = "B", swe = 178 }
+"Redwood Research" = { sector = "ai", src = "ashby:redwoodresearch", tier = "B", swe = 179 }
+"Wintermute" = { sector = "quant", src = "lever:wintermute-trading", tier = "B", swe = 180 }
+"Resend" = { sector = "tech", src = "ashby:resend", tier = "B", swe = 181 }
+"HeyGen" = { sector = "ai", src = "greenhouse:heygen", tier = "B", swe = 182 }
+"Cockroach Labs" = { sector = "tech", src = "greenhouse:cockroachlabs", tier = "B", swe = 183 }
+"Convex" = { sector = "tech", src = "ashby:convex-dev", tier = "B", swe = 185 }
+"Warp" = { sector = "tech", src = "greenhouse:warp", tier = "B", swe = 186 }
+"Engineers Gate" = { sector = "quant", src = "greenhouse:engineersgate", tier = "B", swe = 187 }
+"Eagle Seven" = { sector = "quant", src = "workable:eagle-seven", tier = "B", swe = 188 }
+"Rokos Capital Management" = { sector = "quant", url = "https://www.rokoscapital.com/careers", hiring = "none", tier = "B", swe = 189 }
+"ThirdLayer" = { sector = "ai", src = "page:https://www.thirdlayer.inc/careers", tier = "B", swe = 190 }
+"Ideogram" = { sector = "ai", src = "ashby:ideogram", tier = "B", swe = 191 }
+"Grafana" = { sector = "tech", src = "greenhouse:grafanalabs", tier = "B", swe = 192 }
+"Reka AI" = { sector = "ai", src = "ashby:Reka", tier = "B", swe = 193 }
+"Transluce" = { sector = "ai", src = "gem:transluce", tier = "B", swe = 194 }
+"Mercury" = { sector = "fintech", src = "greenhouse:mercury", tier = "B", swe = 196 }
+"Adobe" = { sector = "tech", src = "workday:adobe/wd5/external_experienced", tier = "B", swe = 197 }
+"Paradigm" = { sector = "fintech", src = "ashby:paradigm", tier = "B", swe = 198 }
+"Vannevar Labs" = { sector = "hardtech", src = "greenhouse:vannevarlabs", tier = "B", swe = 199 }
+"Latent Labs" = { sector = "tech", src = "ashby:latentlabs", tier = "B", swe = 202 }
+"StepFun" = { sector = "ai", url = "https://app.mokahr.com/campus-recruitment/step/94905", tier = "B", swe = 203 }
+"Element Capital" = { sector = "quant", url = "https://www.elementcapital.com/contact", hiring = "none", tier = "B", swe = 204 }
+"Duolingo" = { sector = "tech", src = "greenhouse:duolingounirecruitment!campus", tier = "B", swe = 205 }
+"Instacart" = { sector = "tech", src = "greenhouse:instacart", tier = "B", swe = 206 }
+"Temporal" = { sector = "tech", src = "ashby:temporal", tier = "B", swe = 207 }
+"Lila Sciences" = { sector = "tech", src = "greenhouse:lilasciences", tier = "B", swe = 208 }
+"Salesforce" = { sector = "tech", src = "workday:salesforce/wd12/External_Career_Site", tier = "B", swe = 209 }
+"Brevan Howard" = { sector = "quant", src = "workday:brevanhoward/wd3/BH_ExternalCareers", tier = "B", swe = 210 }
+"TextQL" = { sector = "tech", src = "page:https://textql.com/careers", tier = "B", swe = 213 }
+"Decart" = { sector = "ai", url = "https://decart.ai/", hiring = "none", tier = "B", swe = 214 }
+"Apollo Research" = { sector = "ai", src = "lever:apolloresearch", tier = "B", swe = 215 }
+"Oracle" = { sector = "tech", src = "oraclehcm:eeho.fa.us2.oraclecloud.com|CX_45001", tier = "B", swe = 217 }
+"Qualcomm" = { sector = "hardtech", src = "pcsx:careers.qualcomm.com|qualcomm.com", tier = "B", swe = 218 }
+"Wise" = { sector = "fintech", src = "smartrecruiters:Wise", tier = "B", swe = 219 }
+"Melius" = { sector = "ai", src = "ashby:melius", tier = "B", swe = 220 }
+"The Trade Desk" = { sector = "tech", src = "greenhouse:thetradedesk", tier = "B", swe = 221 }
+"Gensyn" = { sector = "ai", src = "greenhouse:gensyn", tier = "B", swe = 222 }
+"Axiom" = { sector = "tech", src = "ashby:axiommath", aliases = ["Axiom Math"], tier = "B", swe = 223 }
+"Skild AI" = { sector = "ai", src = "greenhouse:skildai-careers", tier = "B", swe = 224 }
+"Hudson Bay Capital" = { sector = "quant", url = "https://www.hudsonbaycapital.com/careers", hiring = "none", tier = "B", swe = 225 }
+"1X" = { sector = "hardtech", src = "ashby:1x", tier = "B", swe = 226 }
+"Winton" = { sector = "quant", src = "greenhouse:winton", tier = "B", swe = 227 }
+"Discord" = { sector = "tech", src = "greenhouse:discord", tier = "B", swe = 228 }
+"H Company" = { sector = "ai", src = "ashby:hcompany", tier = "B", swe = 229 }
+"Profluent" = { sector = "tech", src = "greenhouse:profluent", tier = "B", swe = 230 }
+"Nintendo" = { sector = "tech", src = "greenhouse:nintendo", tier = "B", swe = 231 }
+"Cyera" = { sector = "tech", src = "comeet:17.008|7182A90154871823783FD838C031A802378", tier = "B", swe = 232 }
+"Biohub" = { sector = "tech", src = "greenhouse:biohub", tier = "B", swe = 233 }
+"Schonfeld" = { sector = "quant", src = "greenhouse:schonfeld", tier = "B", swe = 235 }
+"OpenMind" = { sector = "ai", src = "ashby:openmind", tier = "B", swe = 236 }
+"Dymon Asia" = { sector = "quant", src = ["greenhouse:dymonasiacapitalsingaporepteltd", "hibob:dymon"], aliases = ["Dymon Asia Capital"], tier = "B", swe = 237 }
+"ServiceNow" = { sector = "tech", src = "attrax:careers.servicenow.com", tier = "B", swe = 238 }
+"Okta" = { sector = "tech", src = "greenhouse:okta", tier = "B", swe = 239 }
+"Kernel" = { sector = "tech", src = "ashby:usekernel", tier = "B", swe = 240 }
+"Tessl" = { sector = "tech", src = "ashby:tesslcareers", tier = "B", swe = 241 }
+"Intuit" = { sector = "tech", src = "talentbrew:jobs.intuit.com", tier = "B", swe = 242 }
+"Kyutai" = { sector = "ai", src = "homerun:kyutai", tier = "B", swe = 243 }
+"Dropbox" = { sector = "tech", src = "greenhouse:dropbox", tier = "B", swe = 244 }
+"The Bot Company" = { sector = "hardtech", src = "ashby:thebotcompany", tier = "B", swe = 245 }
+"Composio" = { sector = "tech", src = "ashby:composio", tier = "B", swe = 247 }
+"Tudor Investment Corporation" = { sector = "quant", src = "greenhouse:tudorgroup", tier = "B", swe = 248 }
+"Capital One" = { sector = "tech", src = "workday:capitalone/wd12/Capital_One", tier = "B", swe = 249 }
+"Flashbots" = { sector = "fintech", url = "https://www.flashbots.net/jobs", hiring = "none", tier = "B", swe = 250 }
+"LiveKit" = { sector = "tech", src = "ashby:livekit", tier = "B", swe = 251 }
+"Field AI" = { sector = "ai", src = "lever:field-ai", tier = "B", swe = 252 }
+"Electronic Arts" = { sector = "tech", src = "avature:jobs.ea.com/en_US/careers/SearchJobs/intern", tier = "B", swe = 253 }
+"ExodusPoint" = { sector = "quant", src = "greenhouse:exoduspoint", tier = "B", swe = 254 }
+"RevenueCat" = { sector = "tech", src = "ashby:revenuecat", tier = "B", swe = 255 }
+"OpenHands" = { sector = "tech", src = "ashby:OpenHands", tier = "B", swe = 256 }
+"LM Studio" = { sector = "tech", src = "ashby:lm-studio", tier = "B", swe = 257 }
+"Inworld AI" = { sector = "ai", src = "ashby:inworld-ai", tier = "B", swe = 258 }
+"Airtable" = { sector = "tech", src = "greenhouse:airtable", tier = "B", swe = 259 }
+"Solana Labs" = { sector = "fintech", src = "ashby:solanalabs", tier = "B", swe = 260 }
+"ClickHouse" = { sector = "tech", src = "ashby:clickhouse", tier = "B", swe = 261 }
+"Caxton Associates" = { sector = "quant", src = "workable:caxton", tier = "B", swe = 262 }
+"Kraken" = { sector = "fintech", src = ["ashby:kraken.com", "ashby:Payward"], tier = "B", swe = 263 }
+"Helion" = { sector = "tech", src = "ashby:helion", tier = "B", swe = 264 }
+"VAST Data" = { sector = "tech", src = "comeet:43.001|34110453411D4968234168209C31D49", tier = "B", swe = 265 }
+"Huawei" = { sector = "hardtech", url = "https://career.huawei.com/reccampportal/portal5/index.html", tier = "B", swe = 268 }
+"Gradium" = { sector = "ai", src = "homerun:gradium", tier = "B", swe = 269 }
+"Qdrant" = { sector = "tech", src = "ashby:qdrant.tech", tier = "B", swe = 271 }
+"Mux" = { sector = "tech", src = "ashby:mux", tier = "B", swe = 273 }
+"EleutherAI" = { sector = "ai", url = "https://www.eleuther.ai/", hiring = "none", tier = "B", swe = 274 }
+"Sunday" = { sector = "hardtech", src = "ashby:sunday", aliases = ["Sunday Robotics"], tier = "B", swe = 275 }
+"Aspect Capital" = { sector = "quant", src = "hibob:aspectcapital-94a5ce", tier = "B", swe = 277 }
+"Rebellion Defense" = { sector = "hardtech", src = "greenhouse:rebelliondefense", tier = "B", swe = 278 }
+"Wiz" = { sector = "tech", src = "greenhouse:wizinc", tier = "B", swe = 279 }
+"General Agents" = { sector = "ai", url = "https://generalagents.com/", hiring = "none", tier = "B", swe = 280 }
+"Dyna Robotics" = { sector = "hardtech", src = "ashby:dyna-robotics", tier = "B", swe = 282 }
+"Contextual AI" = { sector = "ai", url = "https://contextual.ai/careers", hiring = "none", tier = "B", swe = 284 }
+"Succinct" = { sector = "fintech", src = "ashby:succinct", tier = "B", swe = 285 }
+"Moloco" = { sector = "ai", src = "greenhouse:moloco", tier = "C", swe = 286 }
+"Zip" = { sector = "tech", src = "ashby:zip", tier = "C", swe = 287 }
+"Epic Games" = { sector = "tech", src = "greenhouse:epicgames", tier = "C", swe = 288 }
+"Superwall" = { sector = "tech", url = "https://superwall.com/", hiring = "none", tier = "C", swe = 289 }
+"Commonwealth Fusion Systems" = { sector = "tech", src = "lever:cfsenergy", tier = "C", swe = 290 }
+"GitHub" = { sector = "tech", url = "https://www.github.careers/careers-home/jobs", tier = "C", swe = 291 }
+"AMD" = { sector = "hardtech", url = "https://careers.amd.com/careers-home/jobs", tier = "C", swe = 292 }
+"Riot Games" = { sector = "tech", src = ["greenhouse:riotgamesup!campus", "greenhouse:riotgames"], tier = "C", swe = 294 }
+"Perceptual Labs" = { sector = "ai", url = "https://www.perceptuallabs.com/", hiring = "none", tier = "C", swe = 295 }
+"Cisco" = { sector = "hardtech", src = "workday:cisco/wd5/cisco_careers", tier = "C", swe = 296 }
+"Higgsfield" = { sector = "ai", src = "ashby:higgsfieldai", tier = "C", swe = 297 }
+"Acyclic Labs" = { sector = "ai", url = "https://acyclic.dev/careers", hiring = "none", tier = "C", swe = 298 }
+"Crusoe" = { sector = "tech", src = "ashby:Crusoe", tier = "C", swe = 299 }
+"Prisma" = { sector = "tech", src = "rippling:prisma-careers", tier = "C", swe = 300 }
+"Broadcom" = { sector = "hardtech", src = "workday:broadcom/wd1/external_career", tier = "C", swe = 301 }
+"Offchain Labs" = { sector = "fintech", src = "lever:offchainlabs", tier = "C", swe = 302 }
+"OpenRouter" = { sector = "tech", src = "ashby:openrouter", tier = "C", swe = 303 }
+"Monad" = { sector = "fintech", src = "ashby:monad.foundation", tier = "C", swe = 304 }
+"Samsung" = { sector = "tech", src = "greenhouse:samsungsemiconductor", aliases = ["Samsung Research America", "Samsung Semiconductor"], tier = "C", swe = 305 }
+"Arcee AI" = { sector = "ai", src = "greenhouse:arceeai", tier = "C", swe = 306 }
+"Autoresearch" = { sector = "ai", url = "https://autoresearch.inc/careers/", hiring = "none", tier = "C", swe = 307 }
+"Deepgram" = { sector = "ai", src = "ashby:deepgram", tier = "C", swe = 308 }
+"Sentient" = { sector = "ai", src = "ashby:sentient-foundation", tier = "C", swe = 309 }
+"Tinybird" = { sector = "tech", src = "lever:tinybird", tier = "C", swe = 312 }
+"Twelve Labs" = { sector = "ai", src = "ashby:twelve-labs", tier = "C", swe = 313 }
+"Dagger" = { sector = "tech", src = "greenhouse:dagger", tier = "C", swe = 314 }
+"PayPal" = { sector = "fintech", src = "workday:paypal/wd1/jobs", tier = "C", swe = 315 }
+"Keyrock" = { sector = "quant", src = "ashby:keyrock", tier = "C", swe = 316 }
+"Workday" = { sector = "tech", src = "workday:workday/wd5/Workday_Early_Career", tier = "C", swe = 317 }
+"Visa" = { sector = "fintech", src = "workday:visa/wd5/Visa", tier = "C", swe = 318 }
+"Apptronik" = { sector = "hardtech", src = "greenhouse:apptronik", tier = "C", swe = 319 }
+"Monte Carlo" = { sector = "tech", src = "ashby:montecarlodata", tier = "C", swe = 320 }
+"Braintrust" = { sector = "tech", src = "ashby:braintrust", tier = "C", swe = 321 }
+"Emergent" = { sector = "tech", src = "greenhouse:emergentlabsinc", tier = "C", swe = 322 }
+"Faire" = { sector = "tech", src = "greenhouse:faire", tier = "C", swe = 323 }
+"Cato Networks" = { sector = "tech", src = "greenhouse:catonetworks", tier = "C", swe = 324 }
+"QCP" = { sector = "quant", src = "workable:qcp-group", tier = "C", swe = 325 }
+"Arista Networks" = { sector = "hardtech", src = "smartrecruiters:AristaNetworks", tier = "C", swe = 326 }
+"Mastercard" = { sector = "fintech", src = "workday:mastercard/wd1/Campus", tier = "C", swe = 327 }
+"Stream" = { sector = "tech", src = "ashby:stream", tier = "C", swe = 328 }
+"Pigment" = { sector = "tech", src = "lever:pigment", tier = "C", swe = 329 }
+"Metabase" = { sector = "tech", src = "lever:metabase", tier = "C", swe = 330 }
+"Hedra" = { sector = "ai", src = "ashby:hedra", tier = "C", swe = 331 }
+"Snorkel AI" = { sector = "ai", src = "greenhouse:snorkelai", tier = "C", swe = 332 }
+"Verkada" = { sector = "tech", src = "greenhouse:verkada", tier = "C", swe = 333 }
+"Capula" = { sector = "quant", src = "workable:capula-investment-management-ltd", tier = "C", swe = 334 }
+"Hasura" = { sector = "tech", src = "gem:promptql", aliases = ["PromptQL"], tier = "C", swe = 335 }
+"Baichuan AI" = { sector = "ai", url = "https://www.baichuan-ai.com/", hiring = "none", tier = "C", swe = 336 }
+"Atlan" = { sector = "tech", src = "ashby:atlan", tier = "C", swe = 337 }
+"B2C2" = { sector = "quant", src = "greenhouse:b2c2", tier = "C", swe = 338 }
+"Kagi" = { sector = "tech", src = "peopleforce:kagi.peopleforce.io", tier = "C", swe = 339 }
+"Atlassian" = { sector = "tech", src = "atlassian:", tier = "C", swe = 340 }
+"Honeycomb" = { sector = "tech", src = "greenhouse:honeycomb", tier = "C", swe = 341 }
+"Riften" = { sector = "ai", url = "https://riften.ai/careers/", hiring = "none", tier = "C", swe = 342 }
+"Hebbia" = { sector = "ai", src = "ashby:hebbia-ai", tier = "C", swe = 345 }
+"Canva" = { sector = "tech", src = "smartrecruiters:Canva", tier = "C", swe = 346 }
+"Code Metal" = { sector = "tech", src = "ashby:code-metal", tier = "C", swe = 347 }
+"Auros" = { sector = "quant", src = "greenhouse:aurosglobal", tier = "C", swe = 348 }
+"Affirm" = { sector = "fintech", src = "greenhouse:affirm", tier = "C", swe = 349 }
+"Reddit" = { sector = "tech", src = "greenhouse:reddit", tier = "C", swe = 350 }
+"Anrok" = { sector = "fintech", src = "ashby:anrok", tier = "C", swe = 353 }
+"Cua" = { sector = "tech", url = "https://www.ycombinator.com/companies/cua/jobs", tier = "C", swe = 354 }
+"Sony" = { sector = "hardtech", src = "workday:sonyglobal/wd1/SonyGlobalCareers", tier = "C", swe = 355 }
+"Firecrawl" = { sector = "tech", src = "ashby:firecrawl", tier = "C", swe = 356 }
+"Larian Studios" = { sector = "tech", src = "lever:larian", tier = "C", swe = 357 }
+"CrowdStrike" = { sector = "tech", src = "workday:crowdstrike/wd5/crowdstrikecareers", tier = "C", swe = 358 }
+"Saronic" = { sector = "hardtech", src = "ashby:saronic", tier = "C", swe = 359 }
+"Duet Machines" = { sector = "ai", url = "https://duetmachines.com/careers", hiring = "none", tier = "C", swe = 360 }
+"Chainlink Labs" = { sector = "fintech", src = "ashbypage:chainlink-labs", tier = "C", swe = 361 }
+"Intel" = { sector = "hardtech", src = "workday:intel/wd1/External", tier = "C", swe = 362 }
+"Nomic AI" = { sector = "ai", src = "ashby:nomic.ai", tier = "C", swe = 363 }
+"Omnea" = { sector = "tech", src = "ashby:omnea", tier = "C", swe = 364 }
+"Tavus" = { sector = "ai", src = "ashby:tavus", tier = "C", swe = 365 }
+"Censys" = { sector = "tech", src = "greenhouse:censys", tier = "C", swe = 366 }
+"Wispr Flow" = { sector = "ai", src = "ashby:wispr-flow", tier = "C", swe = 367 }
+"Scrapybara" = { sector = "tech", src = "ashby:capy", aliases = ["Capy"], tier = "C", swe = 368 }
+"Netskope" = { sector = "tech", src = "greenhouse:netskope", tier = "C", swe = 369 }
+"Artie" = { sector = "tech", src = "ashby:artie", tier = "C", swe = 370 }
+"Alibaba" = { sector = "tech", url = "https://talent.alibaba.com/off-campus/position-list?lang=en", tier = "C", swe = 371 }
+"Palo Alto Networks" = { sector = "tech", src = "workday:paloaltonetworks/wd5/panwexternalcareers", tier = "C", swe = 372 }
+"Ably" = { sector = "tech", src = "greenhouse:ably30", tier = "C", swe = 373 }
+"dYdX" = { sector = "fintech", src = "gem:arcus", aliases = ["Arcus"], tier = "C", swe = 374 }
+"Datacurve" = { sector = "ai", url = "https://datacurve.ai/careers", hiring = "none", tier = "C", swe = 375 }
+"HappyRobot" = { sector = "ai", src = "ashby:happyrobot.ai", tier = "C", swe = 376 }
+"Merge" = { sector = "tech", src = "ashby:merge", tier = "C", swe = 378 }
+"QuestDB" = { sector = "tech", src = "gem:questdb-com", tier = "C", swe = 379 }
+"Coalition" = { sector = "tech", src = "greenhouse:coalition", tier = "C", swe = 380 }
+"Nscale" = { sector = "tech", src = "greenhouse:nscaleoperationsukltd", tier = "C", swe = 381 }
+"OneTriangle" = { sector = "tech", url = "https://onetriangle.ai/careers", hiring = "none", tier = "C", swe = 382 }
+"AssemblyAI" = { sector = "ai", src = "greenhouse:assemblyai", tier = "C", swe = 383 }
+"Reific" = { sector = "ai", url = "https://reific.co/careers", hiring = "none", tier = "C", swe = 385 }
+"Pure Storage" = { sector = "tech", src = "greenhouse:purestorage", tier = "C", swe = 386 }
+"Rill Data" = { sector = "tech", url = "https://www.rilldata.com/careers", hiring = "none", tier = "C", swe = 387 }
+"Mysten Labs" = { sector = "fintech", src = "ashby:mystenlabs", tier = "C", swe = 389 }
+"DualEntry" = { sector = "tech", src = "ashby:dualentry", tier = "C", swe = 390 }
+"Avatar Securities" = { sector = "quant", url = "https://www.avatarsecurities.com/careers/", hiring = "none", tier = "C", swe = 391 }
+"MinIO" = { sector = "tech", src = "greenhouse:minio", tier = "C", swe = 392 }
+"Superserve" = { sector = "tech", src = "greenhouse:superserve", tier = "C", swe = 393 }
+"Unitree Robotics" = { sector = "hardtech", url = "https://unitree.zhiye.com/", tier = "C", swe = 394 }
+"FalconX" = { sector = "fintech", src = "greenhouse:falconx", tier = "C", swe = 395 }
+"Ashby" = { sector = "tech", src = "ashby:ashby", tier = "C", swe = 396 }
+"Autodesk" = { sector = "tech", src = "pcsx:autodesk.eightfold.ai|autodesk.com", tier = "C", swe = 397 }
+"Postman" = { sector = "tech", src = "workday:postman/wd108/careers", tier = "C", swe = 398 }
+"Experiential Labs" = { sector = "ai", url = "https://www.ycombinator.com/companies/experiential-labs/jobs", tier = "C", swe = 399 }
+"Tokenless" = { sector = "ai", tier = "C", swe = 401 }
+"Hyperbrowser" = { sector = "tech", tier = "C", swe = 402 }
+"IBM" = { sector = "tech", tier = "C", swe = 403 }
+"Corgi" = { sector = "fintech", tier = "C", swe = 404 }
+"Castelion" = { sector = "hardtech", src = "greenhouse:castelioncorporation", tier = "C", swe = 405 }
+"Estuary" = { sector = "tech", tier = "C", swe = 406 }
+"Nango" = { sector = "tech", src = "ashby:nango", tier = "C", swe = 407 }
+"Twilio" = { sector = "tech", tier = "C", swe = 408 }
+"Terse" = { sector = "tech", tier = "C", swe = 409 }
+"Steel" = { sector = "tech", src = "ashby:steel", tier = "C", swe = 410 }
+"Vinted" = { sector = "tech", tier = "C", swe = 411 }
+"Zoom" = { sector = "tech", src = "workday:zoom/wd5/zoom", tier = "C", swe = 412 }
+"Numeral" = { sector = "fintech", src = "ashby:numeral", tier = "C", swe = 413 }
+"HubSpot" = { sector = "tech", tier = "C", swe = 414 }
+"Proximal" = { sector = "ai", tier = "C", swe = 415 }
+"Whatnot" = { sector = "tech", tier = "C", swe = 416 }
+"Twitch" = { sector = "tech", src = "greenhouse:twitch", tier = "C", swe = 417 }
+"RISC Zero" = { sector = "fintech", tier = "C", swe = 419 }
+"Hightouch" = { sector = "tech", src = "ashby:hightouch", tier = "C", swe = 420 }
+"Retool" = { sector = "tech", tier = "C", swe = 421 }
+"Dub" = { sector = "tech", tier = "C", swe = 422 }
+"CoreWeave" = { sector = "tech", src = "greenhouse:coreweave", tier = "C", swe = 423 }
+"Recraft" = { sector = "ai", src = "ashby:recraft", tier = "C", swe = 424 }
+"Dust" = { sector = "ai", src = "ashby:dust", tier = "C", swe = 425 }
+"Agility Robotics" = { sector = "hardtech", src = "greenhouse:agilityrobotics", tier = "C", swe = 426 }
+"Synopsys" = { sector = "hardtech", tier = "C", swe = 427 }
+"GreyNoise" = { sector = "tech", src = "greenhouse:greynoiseintelligence", tier = "C", swe = 428 }
+"Anchor Browser" = { sector = "tech", tier = "C", swe = 429 }
+"SeatGeek" = { sector = "tech", tier = "C", swe = 430 }
+"Radiant" = { sector = "tech", src = "ashby:radiant-industries", tier = "C", swe = 431 }
+"Moonvalley" = { sector = "ai", tier = "C", swe = 432 }
+"Cadence" = { sector = "hardtech", src = "workday:cadence/wd1/External_Careers", aliases = ["Cadence Design Systems"], tier = "C", swe = 433 }
+"Lightdash" = { sector = "tech", src = "ashby:lightdash", tier = "C", swe = 434 }
+"Unity" = { sector = "tech", src = "workday:unitytech/wd1/Unity", tier = "C", swe = 435 }
+"Silverfort" = { sector = "tech", tier = "C", swe = 436 }
+"GitLab" = { sector = "tech", src = "greenhouse:gitlab", tier = "C", swe = 437 }
+"Optimism" = { sector = "fintech", src = "ashby:oplabs", tier = "C", swe = 438 }
+"Windmill" = { sector = "tech", tier = "C", swe = 439 }
+"SAP" = { sector = "tech", tier = "C", swe = 441 }
+"Levelpath" = { sector = "tech", src = "ashby:levelpath", tier = "C", swe = 442 }
+"Celestia Labs" = { sector = "fintech", tier = "C", swe = 443 }
+"HiddenLayer" = { sector = "tech", tier = "C", swe = 444 }
+"miHoYo" = { sector = "tech", tier = "C", swe = 445 }
+"Fleet" = { sector = "ai", tier = "C", swe = 446 }
+"Activision Blizzard" = { sector = "tech", aliases = ["Blizzard Entertainment", "Activision"], tier = "C", swe = 447 }
+"Retell AI" = { sector = "ai", src = "ashby:retell-ai", tier = "C", swe = 448 }
+"Evidence" = { sector = "tech", tier = "C", swe = 449 }
+"eBay" = { sector = "tech", src = "workday:ebay/wd5/apply", tier = "C", swe = 450 }
+"StackAdapt" = { sector = "tech", src = "greenhouse:stackadapt", tier = "C", swe = 451 }
+"Tanium" = { sector = "tech", src = "greenhouse:tanium", tier = "C", swe = 452 }
+"Orgo" = { sector = "tech", tier = "C", swe = 453 }
+"Ava Labs" = { sector = "fintech", src = "ashby:ava-labs", tier = "C", swe = 454 }
+"Maritime" = { sector = "tech", tier = "C", swe = 455 }
+"Expedia" = { sector = "tech", src = "workday:expedia/wd108/search", aliases = ["Expedia Group"], tier = "C", swe = 456 }
+"Elastic" = { sector = "tech", tier = "C", swe = 457 }
+"GrowthBook" = { sector = "tech", tier = "C", swe = 458 }
+"Kestra" = { sector = "tech", src = "ashby:kestra", tier = "C", swe = 459 }
+"Fluidstack" = { sector = "tech", src = "ashby:fluidstack", tier = "C", swe = 460 }
+"Giga" = { sector = "ai", src = "ashby:gigaml", tier = "C", swe = 461 }
+"Insitro" = { sector = "tech", src = "ashby:insitro", tier = "C", swe = 462 }
+"Wealthsimple" = { sector = "fintech", src = "ashby:wealthsimple", tier = "C", swe = 463 }
+"Aleph" = { sector = "tech", src = "ashby:aleph", tier = "C", swe = 464 }
+"Second Front" = { sector = "hardtech", src = "ashby:Second-Front-Systems", tier = "C", swe = 465 }
+"Micron" = { sector = "hardtech", src = "workday:micron/wd1/External", aliases = ["Micron Technology"], tier = "C", swe = 466 }
+"GetYourGuide" = { sector = "tech", src = "ashby:getyourguide", tier = "C", swe = 467 }
+"Ambience Healthcare" = { sector = "tech", src = "ashby:ambiencehealthcare", tier = "C", swe = 468 }
+"Cal.com" = { sector = "tech", tier = "C", swe = 469 }
+"At-Bay" = { sector = "tech", tier = "C", swe = 470 }
+"Persona" = { sector = "tech", src = "ashby:persona", tier = "C", swe = 471 }
+"Oklo" = { sector = "tech", src = "greenhouse:oklo", tier = "C", swe = 472 }
+"Toss" = { sector = "fintech", tier = "C", swe = 473 }
+"Base" = { sector = "tech", tier = "C", swe = 474 }
+"Mirage (Captions)" = { sector = "ai", src = "ashby:mirage", tier = "C", swe = 475 }
+"SentinelOne" = { sector = "tech", tier = "C", swe = 476 }
+"0x" = { sector = "fintech", src = "ashby:0x", tier = "C", swe = 477 }
+"Context.dev" = { sector = "tech", tier = "C", swe = 478 }
+"Rillet" = { sector = "tech", src = "ashby:rillet", tier = "C", swe = 479 }
+"Generate Biomedicines" = { sector = "tech", src = "greenhouse:generatebiomedicines", tier = "C", swe = 480 }
+"Twenty" = { sector = "tech", src = "ashby:twenty", tier = "C", swe = 481 }
+"Activepieces" = { sector = "tech", tier = "C", swe = 483 }
+"Zillow" = { sector = "tech", src = "workday:zillow/wd5/Zillow_Group_External", tier = "C", swe = 484 }
+"Primer" = { sector = "ai", tier = "C", swe = 485 }
+"LanceDB" = { sector = "tech", src = "ashby:lancedb", tier = "C", swe = 486 }
+"Bespoke Labs" = { sector = "ai", src = "ashby:bespokelabs", tier = "C", swe = 488 }
+"Etsy" = { sector = "tech", src = "workday:etsy/wd5/Etsy_Careers", tier = "C", swe = 489 }
+"Workato" = { sector = "tech", tier = "C", swe = 490 }
+"Orca Security" = { sector = "tech", tier = "C", swe = 491 }
+"Resilience" = { sector = "tech", src = "greenhouse:resilience", tier = "C", swe = 492 }
+"Applied Materials" = { sector = "hardtech", src = "workday:amat/wd1/External", tier = "C", swe = 493 }
+"Aptos Labs" = { sector = "fintech", src = "greenhouse:aptoslabs", tier = "C", swe = 494 }
+"Depot" = { sector = "tech", src = "ashby:depot", tier = "C", swe = 495 }
+"Thought Machine" = { sector = "fintech", src = "ashby:thought-machine", tier = "C", swe = 496 }
+"Booking.com" = { sector = "tech", tier = "C", swe = 497 }
+"Espresso Systems" = { sector = "fintech", tier = "C", swe = 498 }
+"LaunchDarkly" = { sector = "tech", src = "greenhouse:launchdarkly", tier = "C", swe = 499 }
+"Index Exchange" = { sector = "tech", tier = "C", swe = 500 }
+"Lightning AI" = { sector = "tech", src = "greenhouse:lightningai", tier = "C", swe = 501 }
+"Loops" = { sector = "tech", tier = "C", swe = 502 }
+"Increase" = { sector = "fintech", tier = "C", swe = 503 }
+"ObsessionDB" = { sector = "tech", tier = "C", swe = 504 }
+"Digits" = { sector = "tech", tier = "C", swe = 505 }
+"Photoroom" = { sector = "ai", src = "ashby:photoroom", tier = "C", swe = 506 }
+"Ant Group" = { sector = "fintech", tier = "C", swe = 507 }
+"AppsFlyer" = { sector = "tech", tier = "C", swe = 508 }
+"Abacum" = { sector = "tech", src = "ashby:abacum", tier = "C", swe = 509 }
+"Nutanix" = { sector = "tech", tier = "C", swe = 510 }
+"Semperis" = { sector = "tech", src = "ashby:semperis", tier = "C", swe = 511 }
+"TensorWave" = { sector = "tech", src = "ashby:tensorwave", tier = "C", swe = 513 }
+"Restate" = { sector = "tech", src = "ashby:restate", tier = "C", swe = 514 }
+"Paxos" = { sector = "fintech", src = "ashby:paxos", tier = "C", swe = 515 }
+"Dream Games" = { sector = "tech", src = "lever:dreamgames", tier = "C", swe = 516 }
+"Knock" = { sector = "tech", src = "ashby:knock", tier = "C", swe = 517 }
+"Fonoa" = { sector = "fintech", src = "ashby:fonoa", tier = "C", swe = 518 }
+"Dell" = { sector = "hardtech", aliases = ["Dell Technologies"], tier = "C", swe = 519 }
+"VMware" = { sector = "tech", tier = "C", swe = 520 }

@@ -56,12 +56,19 @@ def payload():
     last = db.execute("SELECT v FROM meta WHERE k='last_run'").fetchone()
     db.close()
     covered = {name: bool(c.get("src")) for name, c in cfg.companies.items()}
+    # Every tracked company, with or without an open posting, for the Companies view.
+    company_list = [{
+        "name": name, "tier": cfg.tier(c), "swe": c.get("swe"), "sector": c.get("sector", ""),
+        "how": "board" if c.get("src") else "none" if c.get("hiring") == "none" else "lists",
+        "url": c.get("url", ""),
+    } for name, c in cfg.companies.items()]
     tier_of = {name: cfg.tier(c) for name, c in cfg.companies.items()}
     return {
         "jobs": jobs,
         "last_run": json.loads(last["v"]) if last else None,
         "weights": cfg.weights,
         "companies": covered,
+        "companyList": company_list,
         "tierOf": tier_of,
         "refreshing": _refresh["running"],
     }

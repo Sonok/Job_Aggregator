@@ -16,8 +16,8 @@ UA = "job-aggregator/0.1"
 TIMEOUT = 45
 
 
-def _request(url, body=None):
-    headers = {"User-Agent": UA, "Accept": "application/json"}
+def _request(url, body=None, extra=None, raw=False):
+    headers = {"User-Agent": UA, "Accept": "application/json", **(extra or {})}
     data = None
     if body is not None:
         data = json.dumps(body).encode()
@@ -27,7 +27,7 @@ def _request(url, body=None):
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
-                return json.loads(resp.read())
+                return resp.read().decode("utf-8", "replace") if raw else json.loads(resp.read())
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503, 504):
                 raise
@@ -97,7 +97,8 @@ def ashby(board):
 
 # Workday has no "list everything cheaply" call, so search for early-career terms.
 WORKDAY_SEARCHES = ["intern", "new grad", "graduate", "university", "co-op", "early career"]
-WORKDAY_MAX_PER_SEARCH = 400
+WORKDAY_MAX_PER_SEARCH = 2000   # Workday itself stops at 2000 results
+WORKDAY_QUIET_PAGES = 6         # stop a search after this many pages in a row with nothing new and early-career
 
 
 def _workday_date(text):
@@ -117,15 +118,23 @@ def _workday_date(text):
 
 
 def workday(spec):
-    tenant, wd, site = spec.split("/")
-    base = f"https://{tenant}.{wd}.myworkdayjobs.com"
+    tenant, wd, site, *host = spec.split("/")   # a 4th part is the host name when it differs from the tenant
+    base = f"https://{host[0] if host else tenant}.{wd}.myworkdayjobs.com"
     api = f"{base}/wday/cxs/{tenant}/{site}/jobs"
+    from . import classify
     seen, out = set(), []
-    for term in WORKDAY_SEARCHES:
-        offset = 0
-        while offset < WORKDAY_MAX_PER_SEARCH:
+    # A small site is read whole; a large one is searched. Search results come
+    # most-relevant first and the match is loose ("intern" also finds "internal"),
+    # so each search runs until the early-career titles have clearly run out.
+    first = _request(api, {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""})
+    terms = [""] if (first.get("total") or 0) <= 300 else WORKDAY_SEARCHES
+    for term in terms:
+        offset = quiet = 0
+        while offset < WORKDAY_MAX_PER_SEARCH and quiet < WORKDAY_QUIET_PAGES:
             data = _request(api, {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": term})
             posts = data.get("jobPostings") or []
+            fresh = any(j.get("externalPath") not in seen and classify.level_of(j.get("title") or "") for j in posts)
+            quiet = 0 if fresh or not term else quiet + 1
             for j in posts:
                 path = j.get("externalPath")
                 if not path or path in seen:
@@ -185,12 +194,13 @@ EIGHTFOLD_SEARCHES = ["intern", "new grad", "graduate"]
 
 
 def eightfold(spec):
-    host, domain = spec.split("|")
+    host, domain, *micro = spec.split("|")   # a 3rd part names a microsite (e.g. a campus site), read whole
     seen, out = set(), []
-    for term in EIGHTFOLD_SEARCHES:
+    for term in [""] if micro else EIGHTFOLD_SEARCHES:
         start = 0
         while start < 300:
-            q = urllib.parse.urlencode({"domain": domain, "query": term, "start": start, "num": 10})
+            q = urllib.parse.urlencode({"domain": domain, "query": term, "start": start, "num": 10,
+                                        **({"microsite": micro[0]} if micro else {})})
             data = _request(f"https://{host}/api/apply/v2/jobs?{q}")
             posts = data.get("positions") or []
             for j in posts:
@@ -245,7 +255,428 @@ def amazon(_unused=""):
     return out
 
 
+def smartrecruiters(company):
+    out, offset = [], 0
+    while offset < 2000:
+        data = _request(f"https://api.smartrecruiters.com/v1/companies/{company}/postings?limit=100&offset={offset}")
+        posts = data.get("content") or []
+        for j in posts:
+            loc = j.get("location") or {}
+            place = ", ".join(x for x in [loc.get("city"), loc.get("region"), (loc.get("country") or "").upper()] if x)
+            out.append({
+                "title": (j.get("name") or "").strip(),
+                "url": f"https://jobs.smartrecruiters.com/{company}/{j['id']}",
+                "location": place + (" (Remote)" if loc.get("remote") else ""),
+                "posted_at": _iso(j.get("releasedDate")),
+                "hint": " ".join(filter(None, [(j.get("typeOfEmployment") or {}).get("label"),
+                                               (j.get("experienceLevel") or {}).get("label"),
+                                               (j.get("department") or {}).get("label")])),
+            })
+        offset += 100
+        if len(posts) < 100:
+            break
+    return out
+
+
+JANE_STREET_CITIES = {"NYC": "New York, NY", "LDN": "London, UK", "HKG": "Hong Kong", "SGP": "Singapore",
+                      "AMS": "Amsterdam, Netherlands", "CHI": "Chicago, IL"}
+
+
+def janestreet(_unused=""):
+    out = []
+    for j in _request("https://www.janestreet.com/jobs/main.json"):
+        out.append({
+            "title": (j.get("position") or "").strip(),
+            "url": f"https://www.janestreet.com/join-jane-street/position/{j['id']}/",
+            "location": JANE_STREET_CITIES.get(j.get("city"), j.get("city") or ""),
+            "posted_at": None,
+            "hint": " ".join(filter(None, [j.get("availability"), j.get("category")])),
+        })
+    return out
+
+
+def gem(board):
+    out = []
+    for j in _request(f"https://api.gem.com/job_board/v0/{board}/job_posts/"):
+        out.append({
+            "title": (j.get("title") or "").strip(),
+            "url": j.get("absolute_url"),
+            "location": (j.get("location") or {}).get("name") or "",
+            "posted_at": _iso(j.get("first_published_at")),
+            "hint": " ".join(filter(None, [j.get("employment_type")] + [d.get("name") for d in j.get("departments") or []])),
+        })
+    return out
+
+
+ASHBY_PAGE_QUERY = (
+    "query ApiJobBoardWithTeams($organizationHostedJobsPageName: String!) { jobBoard: jobBoardWithTeams("
+    "organizationHostedJobsPageName: $organizationHostedJobsPageName) { jobPostings { id title locationName"
+    " employmentType secondaryLocations { locationName } } } }")
+
+
+def ashbypage(board):
+    """Ashby boards whose posting API is switched off: read what the hosted page reads."""
+    data = _request("https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiJobBoardWithTeams", {
+        "operationName": "ApiJobBoardWithTeams", "variables": {"organizationHostedJobsPageName": board},
+        "query": ASHBY_PAGE_QUERY})
+    out = []
+    for j in ((data.get("data") or {}).get("jobBoard") or {}).get("jobPostings") or []:
+        locs = [j.get("locationName") or ""] + [s.get("locationName", "") for s in j.get("secondaryLocations") or []]
+        out.append({
+            "title": (j.get("title") or "").strip(),
+            "url": f"https://jobs.ashbyhq.com/{board}/{j['id']}",
+            "location": "; ".join(x for x in locs if x),
+            "posted_at": None,
+            "hint": j.get("employmentType") or "",
+        })
+    return out
+
+
+def peopleforce(host):
+    out = []
+    for j in _request(f"https://{host}/careers.json"):
+        out.append({
+            "title": (j.get("title") or "").strip(),
+            "url": j.get("vacancy_url"),
+            "location": (j.get("location") or {}).get("name") or "",
+            "posted_at": int(j["created_at"] / 1000) if isinstance(j.get("created_at"), (int, float)) else None,
+            "hint": " ".join(filter(None, [(j.get("work_type") or {}).get("name"), (j.get("department") or {}).get("name")])),
+        })
+    return out
+
+
+def comeet(spec):
+    uid, token = spec.split("|")
+    out = []
+    for j in _request(f"https://www.comeet.co/careers-api/2.0/company/{uid}/positions?token={token}"):
+        loc = j.get("location") or {}
+        out.append({
+            "title": (j.get("name") or "").strip(),
+            "url": j.get("url_active_page") or j.get("url_comeet_hosted_page"),
+            "location": (loc.get("name") or "") + (" (Remote)" if loc.get("is_remote") else ""),
+            "posted_at": _iso(j.get("time_updated")),
+            "hint": " ".join(filter(None, [j.get("employment_type"), j.get("department")])),
+        })
+    return out
+
+
+def hibob(company):
+    base = f"https://{company}.careers.hibob.com"
+    out = []
+    for j in _request(f"{base}/api/job-ad", extra={"companyidentifier": company}).get("jobAdDetails") or []:
+        out.append({
+            "title": (j.get("title") or "").strip(),
+            "url": f"{base}/jobs/{j['id']}",
+            "location": ", ".join(x for x in [j.get("site"), j.get("country")] if x),
+            "posted_at": _iso(j.get("publishedAt")),
+            "hint": " ".join(filter(None, [j.get("employmentType"), j.get("department")])),
+        })
+    return out
+
+
+def homerun(company):
+    import html as _html
+    feed = _request(f"https://feed.homerun.co/{company}", raw=True)
+    out = []
+    for entry in re.findall(r"(?s)<entry>(.*?)</entry>", feed):
+        def tag(name):
+            m = re.search(rf"(?s)<{name}[^>]*>(.*?)</{name}>", entry)
+            return _html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", m.group(1))).strip() if m else ""
+        link = re.search(r'<link[^>]*href="([^"]+)"', entry)
+        out.append({"title": tag("title"), "url": link.group(1) if link else "", "location": tag("location"),
+                    "posted_at": _iso(tag("updated")), "hint": tag("department")})
+    return out
+
+
+def quadeye(_unused=""):
+    out = []
+    for j in _request("https://www.quadeye.com/api/zoho-recruit/job-openings").get("data") or []:
+        title = (j.get("Posting_Title") or "").strip()
+        slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+        out.append({"title": title, "url": f"https://www.quadeye.com/jobs/{j['id']}/{slug}",
+                    "location": j.get("City") or j.get("Job_Location") or "", "posted_at": None,
+                    "hint": ("campus " if j.get("Fresher") else "") + (j.get("Job_Type") or "")})
+    return out
+
+
+def page(url):
+    """A careers page that lists its roles as plain links below its own address
+    (e.g. /careers/<role>): the link text gives title, place and level."""
+    import html as _html
+    u = urllib.parse.urlsplit(url)
+    text = _request(url, raw=True)
+    out, seen = [], set()
+    for m in re.finditer(r'(?s)<a[^>]*href="(%s/[^"#?]+)"[^>]*>(.*?)</a>' % re.escape(u.path.rstrip("/")), text):
+        parts = [x.strip() for x in _html.unescape(re.sub(r"<[^>]+>", "\n", m.group(2))).split("\n")]
+        parts = [x for x in parts if x and x != "·" and "apply" not in x.lower()]
+        if len(parts) < 2 or m.group(1) in seen:
+            continue
+        seen.add(m.group(1))
+        tags = [x for x in parts[1:] if x.startswith("[")]
+        rest = [x for x in parts[1:] if not x.startswith("[")]
+        out.append({"title": " ".join([parts[0], *tags]), "url": f"{u.scheme}://{u.netloc}{m.group(1)}",
+                    "location": rest[0] if rest else "", "posted_at": None, "hint": " ".join(rest[1:])})
+    return out
+
+
+def avature(base):
+    """Avature career sites (Two Sigma, Bloomberg, EA): HTML list pages. `base`
+    is the list or search address without the scheme."""
+    import html as _html
+
+    def clean(x):
+        return re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
+
+    out, seen, offset = [], set(), 0
+    while offset < 1000:
+        text = _request(f"https://{base}?jobRecordsPerPage=10&jobOffset={offset}", raw=True)
+        found = 0
+        for art in re.findall(r"(?s)<article.*?</article>", text):
+            m = re.search(r'(?s)<a[^>]*href="(https://[^"]*/JobDetail/[^"]+/(\d+))"[^>]*>(.*?)</a>', art)
+            if not m or m.group(2) in seen:
+                continue
+            seen.add(m.group(2)); found += 1
+            spans = [clean(x) for x in re.findall(r'(?s)<span class="(?:paragraph_inner-span|list-item-[a-zA-Z]+)"[^>]*>(.*?)</span>', art)]
+            out.append({"title": clean(m.group(3)), "url": m.group(1), "location": spans[0] if spans else "",
+                        "posted_at": None, "hint": " ".join(spans[1:])})
+        if not found:
+            break
+        offset += 10
+    return out
+
+
+def pinpoint(sub):
+    out = []
+    for j in _request(f"https://{sub}.pinpointhq.com/postings.json").get("data") or []:
+        out.append({"title": (j.get("title") or "").strip(), "url": j.get("url"),
+                    "location": (j.get("location") or {}).get("name") or "", "posted_at": None,
+                    "hint": ((j.get("job") or {}).get("department") or {}).get("name") or ""})
+    return out
+
+
+def paylocity(guid):
+    text = _request(f"https://recruiting.paylocity.com/recruiting/jobs/All/{guid}", raw=True)
+    m = re.search(r"(?s)window\.pageData\s*=\s*(\{.*?\});\s*</script>", text)
+    out = []
+    for j in (json.loads(m.group(1)).get("Jobs") or []) if m else []:
+        out.append({"title": (j.get("JobTitle") or "").strip(),
+                    "url": f"https://recruiting.paylocity.com/Recruiting/Jobs/Details/{j['JobId']}",
+                    "location": j.get("LocationName") or "", "posted_at": _iso(j.get("PublishedDate")), "hint": ""})
+    return out
+
+
+def deshaw(_unused=""):
+    text = _request("https://www.deshaw.com/careers", raw=True)
+    m = re.search(r'(?s)<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', text)
+    props = json.loads(m.group(1))["props"]["pageProps"]
+    out = []
+    for kind in ("internships", "regularJobs"):
+        for j in props.get(kind) or []:
+            path = ((j.get("data") or {}).get("jobUrl") or "").lower().strip("/")
+            out.append({"title": (j.get("displayName") or "").strip(),
+                        "url": "https://www.deshaw.com/careers/" + path.removeprefix("careers/"),
+                        "location": "; ".join(o.get("name", "") for o in j.get("office") or [] if isinstance(o, dict)),
+                        "posted_at": None, "hint": "intern" if kind == "internships" else ""})
+    return out
+
+
+PCSX_SEARCHES = ["intern", "graduate", "university"]
+
+
+def pcsx(spec):
+    """Eightfold's newer search (Microsoft, Qualcomm, Autodesk): ten results a page."""
+    host, domain = spec.split("|")
+    seen, out = set(), []
+    for term in PCSX_SEARCHES:
+        start = 0
+        while start < 400:
+            q = urllib.parse.urlencode({"domain": domain, "query": term, "start": start})
+            data = (_request(f"https://{host}/api/pcsx/search?{q}").get("data") or {})
+            posts = data.get("positions") or []
+            for j in posts:
+                if j["id"] in seen:
+                    continue
+                seen.add(j["id"])
+                out.append({"title": (j.get("name") or "").strip(), "url": f"https://{host}{j.get('positionUrl') or ''}",
+                            "location": "; ".join(j.get("locations") or []), "posted_at": j.get("postedTs"),
+                            "hint": j.get("department") or ""})
+            start += 10
+            if len(posts) < 10 or start >= (data.get("count") or 0):
+                break
+            time.sleep(0.4)   # this API throttles quick bursts
+    return out
+
+
+GOOGLE_JOBS = "https://www.google.com/about/careers/applications/jobs/results/"
+
+
+def google(company=""):
+    """Google's careers site embeds its results as JSON in the page. With no
+    argument: Google's intern and early-career roles. With 'DeepMind': all of DeepMind's."""
+    queries = ["company=DeepMind"] if company else ["employment_type=INTERN", "target_level=INTERN_AND_APPRENTICE", "target_level=EARLY"]
+    seen, out = set(), []
+    for query in queries:
+        for page_no in range(1, 30):
+            text = _request(f"{GOOGLE_JOBS}?{query}&page={page_no}", raw=True)
+            m = re.search(r"(?s)AF_initDataCallback\(\{key: 'ds:1'.*?data:(.*?), sideChannel:", text)
+            rows = (json.loads(m.group(1))[0] or []) if m else []
+            for j in rows:
+                if j[0] in seen or (j[7] == "DeepMind") != bool(company):
+                    continue
+                seen.add(j[0])
+                out.append({"title": j[1], "url": f"{GOOGLE_JOBS}{j[0]}",
+                            "location": "; ".join(x[0] for x in j[9] or [] if x and x[0]),
+                            "posted_at": (j[12] or [None])[0], "hint": "" if company else "campus " + query})
+            if len(rows) < 20:
+                break
+    return out
+
+
+def apple(_unused=""):
+    out = []
+    for page_no in range(1, 40):
+        data = _request("https://jobs.apple.com/api/v1/search", {
+            "query": "", "filters": {"teams": [{"team": "teamsAndSubTeams-STDNT", "subTeam": "subTeam-INTRN"}]},
+            "page": page_no, "locale": "en-us", "sort": "newest",
+            "format": {"longDate": "MMMM D, YYYY", "mediumDate": "MMM D, YYYY"}})
+        rows = (data.get("res") or data).get("searchResults") or []
+        for j in rows:
+            out.append({"title": (j.get("postingTitle") or "").strip(),
+                        "url": f"https://jobs.apple.com/en-us/details/{j.get('positionId')}/{j.get('transformedPostingTitle')}",
+                        "location": "; ".join(x.get("name", "") for x in j.get("locations") or []),
+                        "posted_at": _iso(j.get("postDateInGMT")), "hint": "intern"})
+        if len(rows) < 20:
+            break
+    return out
+
+
+def tiktok(site):
+    """TikTok ('tiktok') and ByteDance ('en') share one careers API. 202 = intern, 201 = graduate."""
+    web = "https://lifeattiktok.com/search/" if site == "tiktok" else "https://joinbytedance.com/search/"
+    seen, out = set(), []
+    for kind, hint in (("202", "intern"), ("201", "new grad")):
+        offset = 0
+        while offset < 3000:
+            data = _request(
+                f"https://api.lifeattiktok.com/api/v1/public/supplier/search/job/posts?keyword=&limit=100&offset={offset}",
+                {"recruitment_id_list": [kind], "job_category_id_list": [], "subject_id_list": [],
+                 "location_code_list": [], "keyword": "", "limit": 100, "offset": offset},
+                extra={"website-path": site}).get("data") or {}
+            rows = data.get("job_post_list") or []
+            for j in rows:
+                if j["id"] in seen:
+                    continue
+                seen.add(j["id"])
+                city, places = j.get("city_info") or {}, []
+                while city:
+                    places.append(city.get("en_name") or ""); city = city.get("parent")
+                out.append({"title": (j.get("title") or "").strip(), "url": web + str(j["id"]),
+                            "location": ", ".join(x for x in places if x), "posted_at": None, "hint": hint})
+            offset += 100
+            if len(rows) < 100:
+                break
+    return out
+
+
+def oraclehcm(spec):
+    """Oracle Recruiting Cloud (Oracle, Uber). Its keyword search is loose, so read everything."""
+    host, site = spec.split("|")
+    out, offset = [], 0
+    while offset < 6000:
+        data = _request(
+            f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true"
+            f"&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber={site},limit=200,offset={offset},"
+            "sortBy=POSTING_DATES_DESC")
+        item = (data.get("items") or [{}])[0]
+        rows = item.get("requisitionList") or []
+        for j in rows:
+            locs = [j.get("PrimaryLocation") or ""] + [x.get("Name", "") for x in j.get("secondaryLocations") or []]
+            out.append({"title": (j.get("Title") or "").strip(),
+                        "url": f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{j['Id']}",
+                        "location": "; ".join(x for x in locs if x), "posted_at": _iso(j.get("PostedDate")),
+                        "hint": " ".join(filter(None, [j.get("WorkerType"), j.get("StudyLevel")]))})
+        offset += 200
+        if not rows or offset >= (item.get("TotalJobsCount") or 0):
+            break
+    return out
+
+
+def attrax(host):
+    """SmartRecruiters 'Attrax' career sites (ServiceNow): one XML feed with every job."""
+    import html as _html
+    feed = _request(f"https://{host}/jobs/xml/?rss=true", raw=True)
+    out = []
+    for job in re.findall(r"(?s)<job>(.*?)</job>", feed):
+        def tag(name):
+            m = re.search(rf"(?s)<{name}>(.*?)</{name}>", job)
+            return _html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", m.group(1))).strip() if m else ""
+        out.append({"title": tag("title"), "url": tag("url"),
+                    "location": ", ".join(x for x in [tag("city"), tag("state"), tag("country")] if x),
+                    "posted_at": _iso(tag("date")), "hint": " ".join([tag("jobtype"), tag("category")])})
+    return out
+
+
+def talentbrew(host):
+    """Radancy TalentBrew sites (Intuit): search results come back as HTML inside JSON."""
+    import html as _html
+    seen, out = set(), []
+    for term in ["intern", "new grad", "graduate", "university"]:
+        for page_no in range(1, 10):
+            q = urllib.parse.urlencode({"ActiveFacetID": 0, "CurrentPage": page_no, "RecordsPerPage": 100, "Keywords": term,
+                                        "SearchResultsModuleName": "Search Results",
+                                        "SearchFiltersModuleName": "Search Filters", "SearchType": 5})
+            text = _request(f"https://{host}/search-jobs/results?{q}").get("results") or ""
+            rows = re.findall(r'(?s)<a[^>]*href="(/job/[^"]+)"[^>]*>(.*?)</a>', text)
+            for href, inner in rows:
+                if href in seen:
+                    continue
+                seen.add(href)
+                title = re.search(r"(?s)<h2[^>]*>(.*?)</h2>", inner)
+                loc = re.search(r'(?s)class="job-location"[^>]*>(.*?)<', inner)
+                out.append({"title": _html.unescape(re.sub(r"<[^>]+>", "", title.group(1) if title else inner)).strip(),
+                            "url": f"https://{host}{href}", "location": _html.unescape(loc.group(1)).strip() if loc else "",
+                            "posted_at": None, "hint": ""})
+            if len(rows) < 100:
+                break
+    return out
+
+
+def atlassian(_unused=""):
+    text = _request("https://www.atlassian.com/company/careers/all-jobs", raw=True)
+    m = re.search(r'"type":"careersGallery","parameters":\{"data":\{"type":"json","value":', text)
+    rows = json.JSONDecoder().raw_decode(text[m.end():])[0] if m else []
+    out = []
+    for j in rows:
+        f = j.get("fields") or j
+        out.append({"title": (f.get("title") or "").strip(),
+                    "url": f"https://www.atlassian.com/company/careers/details/{f.get('id')}",
+                    "location": "; ".join(f.get("locations") or []), "posted_at": None, "hint": f.get("category") or ""})
+    return out
+
+
 FETCHERS = {
+    "pcsx": pcsx,
+    "google": google,
+    "apple": apple,
+    "tiktok": tiktok,
+    "oraclehcm": oraclehcm,
+    "attrax": attrax,
+    "talentbrew": talentbrew,
+    "atlassian": atlassian,
+    "avature": avature,
+    "pinpoint": pinpoint,
+    "paylocity": paylocity,
+    "deshaw": deshaw,
+    "page": page,
+    "comeet": comeet,
+    "hibob": hibob,
+    "homerun": homerun,
+    "quadeye": quadeye,
+    "gem": gem,
+    "ashbypage": ashbypage,
+    "peopleforce": peopleforce,
+    "smartrecruiters": smartrecruiters,
+    "janestreet": janestreet,
     "amazon": amazon,
     "greenhouse": greenhouse,
     "lever": lever,
@@ -257,10 +688,22 @@ FETCHERS = {
 }
 
 
-def fetch(src):
-    """src looks like 'greenhouse:janestreet'."""
+def split(src):
+    """'greenhouse:radixuniversity!campus' -> ('greenhouse', 'radixuniversity', 'campus')."""
+    src, _, flag = src.partition("!")
     kind, _, arg = src.partition(":")
-    return FETCHERS[kind](arg)
+    return kind, arg, flag
+
+
+def fetch(src):
+    """src looks like 'greenhouse:janestreet'. A trailing '!campus' marks a board
+    that only lists student and graduate roles, so every posting on it is kept."""
+    kind, arg, flag = split(src)
+    out = FETCHERS[kind](arg)
+    if flag == "campus":
+        for r in out:
+            r["hint"] = (r.get("hint") or "") + " campus"
+    return out
 
 
 def _strip_html(html):
@@ -274,7 +717,7 @@ def _strip_html(html):
 def describe(src, url):
     """Full text of one posting, for reading requirements and eligibility."""
     import html as _html
-    kind, _, arg = src.partition(":")
+    kind, arg, _ = split(src)
     if kind == "greenhouse":
         m = re.search(r"(?:gh_jid=|/jobs/)(\d+)", url)
         if m:

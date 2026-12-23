@@ -2,6 +2,7 @@
   python3 -m jobagg scrape                 fetch postings from every source
   python3 -m jobagg serve [port]           open the dashboard (default port 8765)
   python3 -m jobagg tiers                  print the company tier list
+  python3 -m jobagg coverage               show how each company is covered, and which are not
   python3 -m jobagg unranked [N] [TIERS]   list up to N postings with no fit score, e.g. unranked 150 S,A
   python3 -m jobagg setfit FILE            save fit scores; one "id|fit 0-10|short reason" per line
   python3 -m jobagg enrich [N]             read posting descriptions: requirement lines + who is ruled out
@@ -19,7 +20,8 @@ def tiers():
     cfg = Config()
     rows = []
     for name, c in cfg.companies.items():
-        rows.append((cfg.tier(c), cfg.company_score(c), name, c.get("swe"), "pinned" if c.get("tier") else ""))
+        rows.append((cfg.tier(c), cfg.score(c, "us")[0] or 0, name, c.get("swe"),
+                     "from swetierlist" if "p" not in c else "pinned" if c.get("tier") else ""))
     for tier, score, name, swe, pinned in sorted(rows, key=lambda r: (r[0], -r[1])):
         print(f"{tier}  {score:5.1f}  {name:34s} swetierlist #{swe or '—':<5} {pinned}")
 
@@ -110,6 +112,50 @@ def programs():
         print(f"{r['rowid']} | {r['company']} | {r['title']} | {r['location'][:40]} | fit={r['fit']}")
 
 
+def coverage():
+    """How each company's postings are obtained, and how many are open."""
+    cfg = Config()
+    db = scrape.connect()
+    counts, via_list = {}, {}
+    for r in db.execute("SELECT company, source, COUNT(*) n FROM jobs WHERE active=1 AND source!='curated' GROUP BY 1,2"):
+        counts[r["company"]] = counts.get(r["company"], 0) + r["n"]
+        if r["source"].startswith("community"):
+            via_list[r["company"]] = via_list.get(r["company"], 0) + r["n"]
+    last = db.execute("SELECT v FROM meta WHERE k='last_run'").fetchone()
+    failed = set()
+    if last:
+        import json
+        failed = {k.split(" (")[0] for k in json.loads(last["v"]).get("errors", {})}
+    groups = {"board": [], "board_failed": [], "lists": [], "closed": [], "none": []}
+    for name, c in cfg.companies.items():
+        if name in failed:
+            groups["board_failed"].append(name)
+        elif c.get("src"):
+            groups["board"].append(name)
+        elif c.get("hiring") == "none":
+            groups["closed"].append(name)
+        elif via_list.get(name):
+            groups["lists"].append(name)
+        else:
+            groups["none"].append(name)
+    total = len(cfg.companies)
+    order = {t: i for i, (t, _) in enumerate(cfg.tiers)}
+
+    def show(names):
+        for name in sorted(names, key=lambda n: (order.get(cfg.tier(cfg.companies[n]), 9), cfg.companies[n].get("swe") or 9999)):
+            c = cfg.companies[name]
+            print(f"      {cfg.tier(c)}  #{c.get('swe') or '-':<5} {name:30s} {c.get('url', '')}")
+
+    print(f"{total} companies tracked; {sum(1 for n in cfg.companies if counts.get(n))} have an open early-career posting.")
+    print(f"  {len(groups['board'])} read directly from their own job board")
+    print(f"  {len(groups['board_failed'])} have a board that failed on the last run: {', '.join(groups['board_failed']) or '-'}")
+    print(f"  {len(groups['lists'])} have a careers site that cannot be read directly; found through the community lists")
+    print(f"  {len(groups['none'])} have a careers site that cannot be read directly and nothing on the lists right now (check by hand):")
+    show(groups["none"])
+    print(f"  {len(groups['closed'])} have no public listings at all (applications by email, or no careers page):")
+    show(groups["closed"])
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "serve"
     if cmd == "scrape":
@@ -127,6 +173,8 @@ def main():
         describe([int(a) for a in sys.argv[2:] if a.isdigit()])
     elif cmd == "programs":
         programs()
+    elif cmd == "coverage":
+        coverage()
     elif cmd == "enrich":
         enrich.run(int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else None)
     elif cmd == "export":

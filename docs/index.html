@@ -86,6 +86,11 @@
   .closed { color: var(--warn); }
   .showmore { border: 0; border-top: 1px solid var(--line); background: transparent; width: 100%; text-align: left;
               padding: 8px 14px 9px 68px; color: var(--pick); font-size: 13px; }
+  .corow { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 14px; border-top: 1px solid var(--line); }
+  .corow:first-child { border-top: 0; }
+  .corow button { border: 1px solid var(--line); background: var(--sheet); border-radius: 6px; padding: 4px 10px; font-size: 13px; white-space: nowrap; color: var(--pick); }
+  .corow a { color: var(--pick); }
+  [hidden] { display: none !important; }
   .empty { background: var(--sheet); border: 1px dashed var(--line); border-radius: 10px; padding: 28px; text-align: center; color: var(--muted); }
   .empty b { color: var(--ink); display: block; margin-bottom: 4px; }
 
@@ -153,7 +158,7 @@
 <script>
 const LEVELS = [["intern", "Internships"], ["new_grad", "New grad"], ["program", "Programs & competitions"]];
 const ROLES = [["quant", "Quant"], ["swe", "SWE"], ["ml", "ML / research"], ["hardware", "Hardware"], ["other", "Other"]];
-const VIEWS = [["open", "Browse"], ["saved", "Saved"], ["applied", "Applied"], ["hidden", "Hidden"]];
+const VIEWS = [["open", "Browse"], ["saved", "Saved"], ["applied", "Applied"], ["hidden", "Hidden"], ["cos", "Companies"]];
 const TIERS = ["S", "A", "B", "C", "D", "L", "?"];
 const TIER_NAME = { L: "long shots", "?": "unrated" };
 const WEEK = 7 * 86400, PER_CO = 4;
@@ -264,11 +269,14 @@ function render() {
   buttons($("#roles"), ROLES, state.roles, null,
     (v) => (state.roles = state.roles.includes(v) ? state.roles.filter((x) => x !== v) : [...state.roles, v]), "chip");
   $("#roles").style.visibility = state.level === "program" ? "hidden" : "visible";
-  buttons($("#view"), VIEWS, state.view, (val) => (val === "open" ? null : data.jobs.filter((j) => j.status === val).length),
+  buttons($("#view"), VIEWS, state.view,
+    (val) => (val === "open" ? null : val === "cos" ? (data.companyList || []).length : data.jobs.filter((j) => j.status === val).length),
     (v) => (state.view = v));
   $("#where").value = state.where; $("#sort").value = state.sort;
   $("#showall").setAttribute("aria-pressed", state.showAll);
   $("#showall").hidden = state.view !== "open";
+  for (const id of ["#level", "#roles", "#where", "#sort"]) $(id).hidden = state.view === "cos";
+  if (state.view === "cos") { $("#tiers").innerHTML = companiesHtml(); return; }
 
   const visible = data.jobs.filter((j) => passes(j));
   const byNew = (a, b) => age(b) - age(a);
@@ -307,9 +315,40 @@ function render() {
   $("#tiers").innerHTML = html.join("");
 }
 
+// Every tracked company, whether or not it has anything open right now.
+function companiesHtml() {
+  const open = {};
+  for (const j of data.jobs) {
+    if (j.source === "curated" || ruledOut(j)) continue;
+    const o = (open[j.company] ||= { intern: 0, new_grad: 0, program: 0 });
+    o[j.level]++;
+  }
+  const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = (data.companyList || []).filter((c) => words.every((w) => c.name.toLowerCase().includes(w)));
+  const HOW = { board: "Own job board, read in full", lists: "Custom careers site, read through the community lists", none: "No public listings" };
+  const html = [];
+  for (const t of TIERS) {
+    const cos = list.filter((c) => (c.tier || "?") === t).sort((a, b) => (a.swe || 9999) - (b.swe || 9999) || a.name.localeCompare(b.name));
+    if (!cos.length) continue;
+    const rows = cos.map((c) => {
+      const o = open[c.name];
+      const n = o ? [[o.intern, "intern"], [o.new_grad, "new grad"], [o.program, "program"]].filter((x) => x[0]).map((x) => x[0] + " " + x[1]).join(" · ") : "";
+      return `<div class="corow">
+        <div><b>${esc(c.name)}</b> <span class="meta">${c.swe ? "#" + c.swe : ""}</span>
+          <div class="meta">${HOW[c.how]}${c.url ? ` · <a href="${esc(c.url)}" target="_blank" rel="noopener">careers page</a>` : ""}</div></div>
+        ${n ? `<button data-show="${esc(c.name)}">${n}</button>` : `<span class="meta">Nothing open for students right now</span>`}
+      </div>`;
+    });
+    html.push(`<section class="tier" data-t="${t}">
+      <div class="rail"><b>${t === "?" ? "–" : t}</b><span>${cos.length} co.</span></div>
+      <div class="body"><section class="co">${rows.join("")}</section></div></section>`);
+  }
+  return html.join("") || `<div class="empty"><b>No company matches.</b>Clear the search to see all of them.</div>`;
+}
+
 function header() {
   const r = data.last_run;
-  if (!r) { $("#runinfo").textContent = "No postings yet. Press “Refresh postings” to fetch them (about a minute)."; return; }
+  if (!r) { $("#runinfo").textContent = "No postings yet. Press “Refresh postings” to fetch them (a few minutes)."; return; }
   const when = new Date(r.at * 1000);
   $("#runinfo").textContent = `${data.jobs.length.toLocaleString()} open postings, updated ${when.toLocaleDateString([], { month: "short", day: "numeric" })} at ${when.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
   const fails = Object.entries(r.errors || {});
@@ -379,6 +418,12 @@ $("#tiers").onclick = async (e) => {
   const b = e.target.closest("button");
   if (!b) return;
   if (b.dataset.co) { openCo.add(b.dataset.co); render(); return; }
+  if (b.dataset.show) {
+    Object.assign(state, { q: b.dataset.show, view: "open" });
+    if (!data.jobs.some((j) => j.company === state.q && passes(j))) Object.assign(state, { where: "all", roles: ROLES.map((r) => r[0]) });
+    if (!data.jobs.some((j) => j.company === state.q && passes(j))) state.level = LEVELS.map((l) => l[0]).find((l) => data.jobs.some((j) => j.company === state.q && j.level === l && passes(j, "level"))) || state.level;
+    $("#q").value = state.q; persist(); render(); return;
+  }
   if (b.dataset.detail) {
     openJob.has(b.dataset.detail) ? openJob.delete(b.dataset.detail) : openJob.add(b.dataset.detail);
     render(); return;

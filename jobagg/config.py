@@ -35,6 +35,10 @@ US_CODES = re.compile(  # case-sensitive: state codes and country codes
 )
 
 
+# swetierlist rank range of each tier, and the score that tier starts at here.
+SWE_BANDS = {"S": (1, 23, 88), "A": (24, 103, 78), "B": (104, 285, 68), "C": (286, 682, 58), "D": (683, 1159, 45)}
+
+
 def norm_name(name):
     return re.sub(r"[^a-z0-9]+", "", name.lower())
 
@@ -57,6 +61,12 @@ class Config:
             for a in [name, *c.get("aliases", [])]:
                 self.alias[norm_name(a)] = name
         self._total = sum(self.weights.values())
+
+    @staticmethod
+    def sources(company):
+        """A company's `src` as a list: it may be one board or several."""
+        src = (company or {}).get("src") or []
+        return [src] if isinstance(src, str) else list(src)
 
     def match_company(self, raw_name):
         return self.alias.get(norm_name(raw_name))
@@ -91,8 +101,18 @@ class Config:
     def score(self, ratings, region):
         """Posting score 0-100 including location, used to order postings inside
         a tier. Returns (score, tier); score is None for unrated hosts."""
-        if not ratings or "p" not in ratings:
-            return None, self.tier(ratings)
+        if not ratings:
+            return None, None
+        if "p" not in ratings:
+            # Unrated company: its tier comes straight from swetierlist; place it
+            # inside that tier's score band by its rank there.
+            tier = self.tier(ratings)
+            band = SWE_BANDS.get(tier)
+            if not band or not ratings.get("swe"):
+                return None, tier
+            lo, hi, floor = band
+            frac = min(1.0, max(0.0, (ratings["swe"] - lo) / max(1, hi - lo)))
+            return round(floor + 9 * (1 - frac) + (0.3 if region == "pref" else 0), 1), tier
         loc = self.loc["preferred_score"] if region == "pref" else self.loc["other_score"]
         total = self.weights["location"] * loc
         for key, short in RATING_KEYS.items():

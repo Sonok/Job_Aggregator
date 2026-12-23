@@ -11,20 +11,28 @@ PROGRAM = re.compile(
     r"|boot ?camp|\bcamp\b|symposium|scholarship|spring week|estimathon|puzzle|winter (school|workshop)"
     r"|summit|women in|\bwomxn\b|first[- ]year|freshm[ae]n|sophomore|explore program|immersion"
     r"|trading experience|tech(nology)? experience|experience program|experience day|workshop"
-    r"|\bdiscover\b|kickstarter|futurefocus|coffee chat|\bday in the life\b|mentorship program|campus (event|ambassador)|interest form|info(rmation)? session",
+    r"|\bdiscover\b|kickstarter|futurefocus|coffee chat|\bday in the life\b|mentorship program|campus (event|ambassador)|interest form|info(rmation)? session"
+    r"|(digital|student|university|global) competition|career days?|early engagement|\b(research|ai|ml|swe|stem|machine learning) (fellow|resident|scholar)s?\b",
     _I,
 )
-INTERN = re.compile(r"\bintern(ship)?s?\b|\bco-?op\b|summer (analyst|associate)|\bplacement\b|off-?cycle|\bstudent\b", _I)
+INTERN = re.compile(
+    r"\bintern(ship)?s?\b|\bco-?op\b|summer (analyst|associate)|\bplacement\b|off-?cycle|\bstudent\b|\bextern\b"
+    r"|\bthesis\b|werkstudent|praktik(um|ant)|stagiaire", _I)
+SUMMER_YEAR = re.compile(r"\bsummer\b.*\b20(26|27|28)\b|\b20(26|27|28)\b.*\bsummer\b", _I)
 NEW_GRAD = re.compile(
     r"new[- ]?grad|\bgraduates?\b|university grad|\bcampus\b|entry[- ]level|early[- ]career|recent grad|\bgrad\b"
-    r"|\bjunior\b|associate software engineer|engineer,? (i|1)\b|\b(20(26|27|28)) (start|full[- ]?time)"
-    r"|full[- ]?time[,:]? .*20(26|27|28)|\bnew college\b|\buniversity\b|\bphd graduate\b|\bemerging talent\b",
+    r"|\bjunior\b|associate software engineer|\b(20(26|27|28)) (start|full[- ]?time)"
+    r"|full[- ]?time[,:]? .*20(26|27|28)|\bnew college\b|\buniversity\b|\bphd graduate\b|\bemerging talent\b"
+    r"|early[- ]in[- ]career|\bgrads\b|rotational (leadership |development )?program|\bjr\.?(?=\s)|\b(i|1) \(full[- ]time\)"
+    r"|^\W*20(26|27|28)\b|[-–—,] ?20(27|28)\W*$|(researcher|scientist|strategist|engineer|trader)\s*[-,(–]\s*ph\.?d\b"
+    r"|(engineer|scientist|developer)[ ,-]*(i|1)\b",
     _I,
 )
 SENIOR = re.compile(
     r"\b(senior|sr\.?|staff|principal|lead|manager|director|head of|vp|vice president|experienced|architect|chief)\b",
     _I,
 )
+NOT_SENIOR = re.compile(r"member of (the )?[\w ]{0,25}staff|(technical|research) staff", _I)  # a title, not a rank
 STAFF_OF_PROGRAM = re.compile(r"recruiter|instructor|coordinator|program manager|product manager", _I)
 # Hints from ATS metadata (department, team, employment type).
 HINT_INTERN = re.compile(r"\bintern", _I)
@@ -61,10 +69,12 @@ def level_of(title, hint=""):
         return "program"
     if INTERN.search(title) or HINT_INTERN.search(hint):
         return "intern"
-    if SENIOR.search(title):
+    if SENIOR.search(NOT_SENIOR.sub("", title)):
         return None
     if NEW_GRAD.search(title) or HINT_CAMPUS.search(hint):
         return "new_grad"
+    if SUMMER_YEAR.search(title):
+        return "intern"
     return None
 
 

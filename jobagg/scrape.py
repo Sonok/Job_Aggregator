@@ -76,7 +76,7 @@ def collect(cfg, log=print):
     jobs, ok, errors = {}, set(), {}
     titles = set()
 
-    targets = [(n, c["src"]) for n, c in cfg.companies.items() if c.get("src")]
+    targets = [(n, src) for n, c in cfg.companies.items() for src in cfg.sources(c)]
     with ThreadPoolExecutor(12) as pool:
         company_results = list(pool.map(_fetch_company, targets))
         community_results = list(pool.map(_fetch_community, sources.COMMUNITY_LISTS))
@@ -94,6 +94,8 @@ def collect(cfg, log=print):
             if not level:
                 continue
             key = url_key(r["url"])
+            if key in jobs and jobs[key]["company"] != name:
+                continue  # two companies share a board; the first one listed keeps the posting
             jobs[key] = {
                 "key": key, "company": name, "title": r["title"], "url": r["url"],
                 "location": r["location"], "level": level, "role": classify.role_of(r["title"]),
@@ -193,7 +195,7 @@ def load_fits(db):
 
 def run(log=print):
     cfg = Config()
-    log(f"Fetching {sum(1 for c in cfg.companies.values() if c.get('src'))} company boards + community lists…")
+    log(f"Fetching {sum(len(cfg.sources(c)) for c in cfg.companies.values())} company boards + community lists…")
     jobs, ok, errors = collect(cfg, log)
     db = connect()
     new, closed = store(db, jobs, ok, errors, cfg)

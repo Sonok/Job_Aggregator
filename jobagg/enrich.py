@@ -108,7 +108,7 @@ def check(lines, title, grad):
 
 def _describe(row, ashby_cache):
     src = _api_source(row["source"], row["url"])
-    kind, _, arg = src.partition(":")
+    kind, arg, _ = sources.split(src)
     if kind == "ashby":
         if arg not in ashby_cache:
             data = sources._request(f"https://api.ashbyhq.com/posting-api/job-board/{arg}")
