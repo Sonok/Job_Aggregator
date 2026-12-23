@@ -20,11 +20,14 @@ def _sync_events(db, cfg):
         key = "curated:" + scrape.url_key(e["url"]) + "|" + e["name"]
         keys.append(key)
         db.execute(
-            "INSERT INTO jobs (key, company, title, url, location, level, role, source, first_seen, last_seen)"
-            " VALUES (?,?,?,?,?,'program',?,'curated',?,?)"
+            "INSERT INTO jobs (key, company, title, url, location, level, role, source, first_seen, last_seen,"
+            " fit, fit_note, elig)"
+            " VALUES (?,?,?,?,?,'program',?,'curated',?,?,?,'',?)"
             " ON CONFLICT(key) DO UPDATE SET company=excluded.company, title=excluded.title, url=excluded.url,"
-            " location=excluded.location, role=excluded.role, last_seen=excluded.last_seen, active=1",
-            (key, e["host"], e["name"], e["url"], e.get("when", ""), e.get("role", "quant"), now, now),
+            " location=excluded.location, role=excluded.role, last_seen=excluded.last_seen, active=1,"
+            " fit=excluded.fit, fit_note='', elig=excluded.elig",
+            (key, e["host"], e["name"], e["url"], e.get("when", ""), e.get("role", "quant"), now, now,
+             e.get("fit"), e.get("closed", "")),
         )
     marks = ",".join("?" * len(keys)) or "''"
     db.execute(f"UPDATE jobs SET active=0 WHERE source='curated' AND key NOT IN ({marks})", keys)

@@ -1,95 +1,139 @@
-# Programs, competitions and discovery days that are NOT posted on a job board.
-# (Ones that are, like IMC Launchpad or Optiver FutureFocus, are found automatically.)
+# Competitions, hackathons and programs that are NOT posted on a job board.
+# (Ones that are, like Optiver QuantFocus or the Anthropic Fellows Program, are
+# found automatically.)
 #
-# These are starting points: each links to the organiser's page, where the
-# current dates and application windows live. Add, remove or edit entries, then
-# reload the dashboard. Fields: name, host, url, tier (S/A/B/C), role
-# (quant/swe/ml), and optional `when` and `note`.
+# Researched 2026-12-22 from each organiser's page. "Expected" dates are inferred
+# from the previous edition and are not announced yet. Fields:
+#   name, host, url, tier (S/A/B/C/D), role (quant/swe/ml)
+#   when    dates and deadlines
+#   note    eligibility and why it is worth doing
+#   fit     0-10 for the user (optional)
+#   closed  set when the user cannot enter; the reason is shown and the entry is
+#           hidden unless "Show ruled-out" is on
+
+# ---- Open, with dates ----
+
+[[event]]
+name = "PennApps 2027 (hackathon)"
+host = "PennApps"
+url = "https://pennapps.com"
+tier = "A"
+role = "swe"
+when = "Apply by Jan 6, 2027 · Feb 5–7, Philadelphia"
+note = "Open to undergraduate and graduate students. Sponsors include HRT, Jane Street, Citadel, D. E. Shaw and SIG."
+fit = 8
+
+[[event]]
+name = "The Retro Open, season 1 (paper trading competition)"
+host = "Retro"
+url = "https://retrotrading.app/open/"
+tier = "B"
+role = "quant"
+when = "Feb 1 – Mar 1, 2027 · online"
+note = "Open to anyone, free, individual entry. Sponsored by Susquehanna and Jane Street; cash prizes, no stated interview link."
+fit = 8
+
+[[event]]
+name = "TreeHacks 2027 (hackathon)"
+host = "TreeHacks (Stanford)"
+url = "https://www.treehacks.com"
+tier = "A"
+role = "swe"
+when = "Feb 12–14, 2027 · Stanford · deadline not posted"
+note = "Open to any enrolled undergraduate or graduate student; flights partly covered."
+fit = 8
+
+[[event]]
+name = "Stevens High Frequency Trading Competition 2027"
+host = "Stevens Institute of Technology"
+url = "https://fsc.stevens.edu/hftc/"
+tier = "C"
+role = "quant"
+when = "Apply by Feb 15, 2027 · competition days in April"
+note = "Undergraduate and graduate teams of 1–4, Python. $250 team fee if selected; no prop-shop sponsors."
+fit = 7
+
+[[event]]
+name = "Rotman International Trading Competition 2027"
+host = "University of Toronto (Rotman)"
+url = "https://www.rotman.utoronto.ca/faculty-and-research/education-labs/bmo-financial-group-finance-research-and-trading-lab/rotman-international-trading-competition/"
+tier = "B"
+role = "quant"
+when = "Feb 18–20, 2027 · Toronto · registration around Jan 17"
+note = "Entry is through a university team, so it depends on whether your school sends one."
+fit = 5
+
+# ---- Open, dates expected from past editions ----
 
 [[event]]
 name = "IMC Prosperity (global trading challenge)"
 host = "IMC Trading"
-url = "https://prosperity.imc.com/"
+url = "https://prosperity.imc.com"
 tier = "S"
 role = "quant"
-when = "Usually spring"
-note = "Team algorithmic + manual trading competition."
+when = "Expected spring 2027 (last ran Apr 14–30, 2026)"
+note = "Any university student, teams up to 5, no class-year limit. IMC treats it as a hiring channel; top teams have received internships and graduate roles."
+fit = 10
 
 [[event]]
-name = "Jane Street programs and events (INSIGHT, FTTP, AMP, Estimathon, ETC)"
-host = "Jane Street"
-url = "https://www.janestreet.com/join-jane-street/programs-and-events/"
-tier = "S"
-role = "quant"
-note = "First-/second-year programs, trading and tech events. Check for open applications."
-
-[[event]]
-name = "Jane Street monthly puzzle"
-host = "Jane Street"
-url = "https://www.janestreet.com/puzzles/"
+name = "Bridgewater x Metaculus forecasting contest"
+host = "Bridgewater"
+url = "https://www.bridgewater.com/bridgewater-x-metaculus-2026-competition"
 tier = "A"
 role = "quant"
-when = "Monthly"
+when = "Expected Jan – Mar 2027 (2027 edition not announced yet)"
+note = "Open to anyone. Top forecasters may be considered for career or internship opportunities at Bridgewater."
+fit = 9
 
 [[event]]
-name = "SIG Discovery Day"
-host = "SIG (Susquehanna)"
-url = "https://sig.com/campus-programs/discovery-day/"
+name = "Akuna Capital Virtual Quant Trading Challenge"
+host = "Akuna Capital"
+url = "https://akunacapital.com/careers"
+tier = "B"
+role = "quant"
+when = "Expected summer 2027 (2026: apply Jun 11 – Aug 10, compete Aug 17–21)"
+note = "2026 rules: BS/MS/PhD graduating Dec 2026 – Aug 2028, GPA 3.5+. Top performers are expedited to final-round interviews. The 2027 window is not published yet."
+fit = 9
+
+[[event]]
+name = "Cornell Trading Competition"
+host = "Cornell Quant Fund"
+url = "https://cornellquantfund.org/competition"
 tier = "A"
 role = "quant"
-note = "On-site intro day for early undergrads."
+when = "Expected Oct 2027, NYC (2026: Oct 24, applications closed Sept 20)"
+note = "Undergraduate and master's students from US universities, teams of 4. Sponsor career fair; SIG and Jump have sponsored."
+fit = 9
 
 [[event]]
-name = "SIG campus programs and events"
+name = "Susquehanna Predictions Cup"
 host = "SIG (Susquehanna)"
 url = "https://sig.com/campus-programs/"
 tier = "A"
 role = "quant"
-note = "Poker / trading events, competitions and early-ID programs are listed here."
+when = "First ran Oct 1 – Nov 4, 2026; more editions expected, no 2027 dates yet"
+note = "Free simulated prediction-market trading for university students, $30,000 prize pool. Exact rules could not be read; the link is SIG's campus page."
+fit = 7
 
 [[event]]
-name = "D. E. Shaw fellowships (Nexus, Connect, Discovery, Latitude)"
-host = "D. E. Shaw"
-url = "https://www.deshaw.com/careers/fellowships"
-tier = "S"
-role = "quant"
-
-[[event]]
-name = "Two Sigma student programs"
-host = "Two Sigma"
-url = "https://www.twosigma.com/careers/students/"
-tier = "S"
-role = "quant"
-
-[[event]]
-name = "Jump Trading campus events and challenges"
-host = "Jump Trading"
-url = "https://www.jumptrading.com/careers/"
-tier = "S"
-role = "quant"
-note = "Jump posts campus programs and competitions on its careers page; no dedicated page was found."
-
-[[event]]
-name = "Citadel / Citadel Securities datathons and trading invitationals"
-host = "Citadel"
-url = "https://www.citadel.com/careers/students/"
-tier = "S"
-role = "quant"
-note = "Link could not be checked automatically (site blocks scripts)."
-
-[[event]]
-name = "DRW campus programs"
-host = "DRW"
-url = "https://www.drw.com/work-at-drw/category/campus"
+name = "Cubist Hackathon"
+host = "Point72 / Cubist"
+url = "https://point72.com/blog/cubists-4th-annual-hackathon-challenges-students-to-build-ai-driven-chess-engines/"
 tier = "A"
 role = "quant"
+when = "Expected late April 2027, New York (applications around Feb – Mar)"
+note = "No class-year rule published; past editions were mostly undergraduates. The link is last year's recap, since there is no standing event page."
+fit = 7
 
 [[event]]
-name = "Squarepoint early careers"
-host = "Squarepoint Capital"
-url = "https://www.squarepoint-capital.com/early-careers"
+name = "Explaining Markets (AI systems competition)"
+host = "Optiver"
+url = "http://explainingmarkets.ai/"
 tier = "B"
-role = "quant"
+role = "ml"
+when = "Runs quarterly"
+note = "Open to anyone, teams allowed; prizes for US residents 18+. Funded by Optiver, no explicit recruiting link."
+fit = 7
 
 [[event]]
 name = "WorldQuant International Quant Championship"
@@ -97,31 +141,61 @@ host = "WorldQuant"
 url = "https://www.worldquant.com/brain/iqc/"
 tier = "C"
 role = "quant"
+when = "Expected to start March 2027"
+note = "Anyone 18+, teams of 1–4 from one university. Strong performers may be considered for research consultant or internship roles."
+fit = 7
 
 [[event]]
-name = "UChicago Trading Competition"
-host = "UChicago Financial Markets Program"
-url = "https://tradingcompetition.uchicago.edu/"
+name = "Cal Hacks (hackathon)"
+host = "Cal Hacks (UC Berkeley)"
+url = "https://www.calhacks.io"
 tier = "A"
-role = "quant"
-when = "Usually spring, Chicago"
-note = "Sponsored by many of the Chicago prop shops."
+role = "swe"
+when = "Expected Oct 2027 (2026 deadlines were mid-September)"
+note = "Undergraduates, graduate students and recent graduates. Sponsors include Anthropic, Jane Street, D. E. Shaw and Citadel."
+fit = 7
 
 [[event]]
-name = "Traders@MIT trading competition"
-host = "Traders@MIT"
-url = "https://traders.mit.edu/"
-tier = "A"
-role = "quant"
-when = "Usually fall"
-
-[[event]]
-name = "Kaggle competitions (quant firms sponsor forecasting challenges)"
-host = "Kaggle"
-url = "https://www.kaggle.com/competitions"
+name = "HackPrinceton"
+host = "HackPrinceton"
+url = "https://hackprinceton.com/"
 tier = "B"
-role = "ml"
-note = "Jane Street, Optiver, HRT and others have run market-prediction competitions here."
+role = "swe"
+when = "Fall edition was Nov 13–15, 2026; spring 2027 dates not found"
+note = "Open to undergraduate and graduate students. Details come from a search snippet; the site did not load for checking."
+fit = 6
+
+# ---- Eligibility unclear: check the form before spending time ----
+
+[[event]]
+name = "Citadel / Citadel Securities Datathons"
+host = "Citadel"
+url = "https://www.citadel.com/careers/students/datathons/"
+tier = "S"
+role = "quant"
+when = "Regional events in spring, summer invitational in July (past years)"
+note = "Sources conflict: one says undergraduates only, graduating Dec 2026 – June 2028; an older notice says all students. Winners get recruiting access. The page blocks automated checks."
+fit = 6
+
+[[event]]
+name = "Citadel Securities Terminal"
+host = "Citadel"
+url = "https://www.citadelsecurities.com/careers/students/terminal/"
+tier = "S"
+role = "quant"
+when = "Summer invitationals have run in August; nothing listed for 2027 yet"
+note = "Eligibility differs by year (some editions were first/second-years plus first-year master's only). Check the graduation window on the form."
+fit = 6
+
+[[event]]
+name = "Jump Trading Probability Cup"
+host = "Jump Trading"
+url = "https://www.jumptrading.com/careers/"
+tier = "S"
+role = "quant"
+when = "Ran June 11 – July 19, 2026; no 2027 edition announced"
+note = "Jump's only contest: a forecasting cup whose winner got a 10-week paid fellowship in Chicago. It was tied to the World Cup, so it may not repeat. Jump has no competition page."
+fit = 5
 
 [[event]]
 name = "OpenAI Residency"
@@ -129,12 +203,81 @@ host = "OpenAI"
 url = "https://openai.com/residency/"
 tier = "S"
 role = "ml"
-note = "Six-month paid research residency; applications open in cycles."
+when = "No 2027 cycle published"
+note = "Six-month full-time program, so most plausible after graduation."
+fit = 5
 
 [[event]]
-name = "a16z speedrun"
-host = "a16z"
-url = "https://speedrun.a16z.com/"
+name = "CME Group University Trading Challenge"
+host = "CME Group"
+url = "https://www.cmegroup.com/events/university-trading-challenge.html"
+tier = "C"
+role = "quant"
+when = "Expected Oct 2027 (2026: Oct 4–30)"
+note = "Futures paper-trading challenge; not a prop-shop recruiting event. Rules could not be read."
+fit = 5
+
+[[event]]
+name = "HackMIT"
+host = "HackMIT"
+url = "https://hackmit.org"
 tier = "A"
 role = "swe"
-note = "Startup accelerator; a16z job-board fellowships are picked up automatically."
+when = "Expected Sept 2027 (2026 deadline was around July 4)"
+note = "Probably undergraduates only; the 2027 page has no rules yet."
+fit = 4
+
+[[event]]
+name = "Kaggle competitions sponsored by trading firms"
+host = "Kaggle"
+url = "https://www.kaggle.com/competitions"
+tier = "B"
+role = "ml"
+when = "None running; the last was Jane Street's in 2025"
+note = "Worth a look now and then: Jane Street, Optiver and HRT have each run market-prediction competitions."
+fit = 4
+
+# ---- Closed to you ----
+
+[[event]]
+name = "Traders@MIT Intercollegiate Trading Competition 2027"
+host = "Traders@MIT"
+url = "https://traders.mit.edu/competition"
+tier = "A"
+role = "quant"
+when = "Mar 6–7, 2027"
+closed = "2027 applications closed Dec 6, 2026"
+
+[[event]]
+name = "Berkeley Trading Competition 2027"
+host = "Traders at Berkeley"
+url = "http://traders.studentorg.berkeley.edu/competition/"
+tier = "A"
+role = "quant"
+when = "Feb 27–28, 2027"
+closed = "2027 applications closed Dec 6, 2026"
+
+[[event]]
+name = "UChicago Trading Competition 2027"
+host = "UChicago Financial Markets Program"
+url = "https://tradingcompetition.uchicago.edu/"
+tier = "A"
+role = "quant"
+when = "Apr 9–10, 2027"
+closed = "restricted to freshmen and sophomores"
+
+[[event]]
+name = "Jane Street programs (FOCUS, FTTP, Bridge, AMP)"
+host = "Jane Street"
+url = "https://www.janestreet.com/join-jane-street/programs-and-events/"
+tier = "S"
+role = "quant"
+closed = "first- and second-year students only"
+
+[[event]]
+name = "Citadel Securities Trading Invitational"
+host = "Citadel"
+url = "https://www.citadelsecurities.com/careers/students/"
+tier = "S"
+role = "quant"
+closed = "first- and second-year undergraduates only"

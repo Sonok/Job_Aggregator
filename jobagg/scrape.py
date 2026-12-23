@@ -39,6 +39,9 @@ def connect():
     if "fit" not in have:  # personal fit 0-10 and a one-line reason, written by the rank-roles skill
         db.execute("ALTER TABLE jobs ADD COLUMN fit REAL")
         db.execute("ALTER TABLE jobs ADD COLUMN fit_note TEXT")
+    if "req" not in have:  # requirement lines read from the posting, and why it is closed to the user (if it is)
+        db.execute("ALTER TABLE jobs ADD COLUMN req TEXT")
+        db.execute("ALTER TABLE jobs ADD COLUMN elig TEXT")
     return db
 
 
@@ -169,16 +172,22 @@ def store(db, jobs, ok_sources, errors, cfg):
 
 
 def save_fits(db):
-    rows = db.execute("SELECT key, fit, fit_note FROM jobs WHERE fit IS NOT NULL ORDER BY key")
-    FIT_FILE.write_text(json.dumps({r["key"]: [r["fit"], r["fit_note"] or ""] for r in rows}, indent=0))
+    rows = db.execute("SELECT key, fit, fit_note, req, elig FROM jobs"
+                      " WHERE fit IS NOT NULL OR req IS NOT NULL ORDER BY key")
+    FIT_FILE.write_text(json.dumps(
+        {r["key"]: [r["fit"], r["fit_note"] or "", r["req"], r["elig"] or ""] for r in rows}, indent=0))
 
 
 def load_fits(db):
     """Apply saved fit scores to postings that have none (e.g. a new database)."""
     if not FIT_FILE.exists():
         return
-    for key, (fit, note) in json.loads(FIT_FILE.read_text()).items():
-        db.execute("UPDATE jobs SET fit=?, fit_note=? WHERE key=? AND fit IS NULL", (fit, note, key))
+    for key, vals in json.loads(FIT_FILE.read_text()).items():
+        fit, note, req, elig = (list(vals) + [None, ""])[:4]
+        if fit is not None:
+            db.execute("UPDATE jobs SET fit=?, fit_note=? WHERE key=? AND fit IS NULL", (fit, note, key))
+        if req is not None:
+            db.execute("UPDATE jobs SET req=?, elig=? WHERE key=? AND req IS NULL", (req, elig, key))
     db.commit()
 
 

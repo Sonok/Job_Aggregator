@@ -6,180 +6,190 @@
 <title>Role tier list</title>
 <style>
   :root {
-    --paper: #f3f4f6; --sheet: #ffffff; --ink: #16181d; --muted: #646b78; --line: #dfe2e8;
-    --s: #ff7f7f; --a: #ffbf7f; --b: #ffdf7f; --c: #c2f08a; --d: #8fd3f4; --rail-ink: #1a1a1a;
-    --pick: #1f4fd8; --pick-soft: #e6ecfc; --good: #17804a; --new: #b3261e;
+    --paper: #f4f5f7; --sheet: #ffffff; --ink: #15171c; --muted: #6a7180; --line: #e3e6eb; --soft: #f0f2f5;
+    --s: #ff7f7f; --a: #ffbf7f; --b: #ffdf7f; --c: #c2f08a; --d: #8fd3f4; --l: #d9c2f5; --rail-ink: #1a1a1a;
+    --pick: #1f4fd8; --pick-soft: #e8eefd; --good: #12794a; --good-soft: #e2f4ea; --warn: #9a5b00; --new: #c2281f;
     --display: "Avenir Next Condensed", "Helvetica Neue Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
     --text: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --paper: #15171b; --sheet: #1d2026; --ink: #e9ebef; --muted: #9aa1ad; --line: #30343c;
-            --pick: #8fb0ff; --pick-soft: #253152; --good: #6fd39c; --new: #ff8a80; }
+    :root { --paper: #14161a; --sheet: #1c1f25; --ink: #e9ebef; --muted: #9aa1ad; --line: #2e323a; --soft: #23272e;
+            --pick: #8fb0ff; --pick-soft: #232f4f; --good: #6fd39c; --good-soft: #1d3329; --warn: #e0b060; --new: #ff8a80; }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 var(--text); }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 var(--text); }
   button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
   :focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
-  header.top { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 18px 24px 6px; }
-  header.top h1 { font: 700 30px/1 var(--display); letter-spacing: .01em; margin: 0; }
-  #runinfo { color: var(--muted); flex: 1; min-width: 200px; }
-  #refresh { border: 1px solid var(--ink); background: var(--ink); color: var(--sheet); padding: 6px 14px; border-radius: 4px; cursor: pointer; }
+  header.top { padding: 22px 0 10px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  header.top h1 { font: 700 32px/1 var(--display); margin: 0; }
+  #runinfo { color: var(--muted); font-size: 13px; flex: 1; min-width: 180px; }
+  #refresh { border: 1px solid var(--line); background: var(--sheet); padding: 6px 12px; border-radius: 6px; font-size: 13px; }
   #refresh:disabled { opacity: .55; cursor: progress; }
 
-  .filters { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line);
-             padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
-  .group { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
-  .group > span { color: var(--muted); margin-right: 4px; }
-  .chip { border: 1px solid var(--line); background: var(--sheet); padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .bar { position: sticky; top: 0; z-index: 6; background: var(--paper); padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .row + .row { margin-top: 10px; }
+  .seg { display: inline-flex; background: var(--soft); border-radius: 8px; padding: 3px; }
+  .seg button { border: 0; background: transparent; padding: 7px 14px; border-radius: 6px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .seg button[aria-pressed="true"] { background: var(--sheet); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
+  .seg small { font-weight: 400; margin-left: 5px; color: var(--muted); }
+  #q { flex: 1; min-width: 180px; border: 1px solid var(--line); background: var(--sheet); border-radius: 8px; padding: 8px 12px; }
+  .chip { border: 1px solid var(--line); background: var(--sheet); padding: 4px 11px; border-radius: 999px; font-size: 13px; }
   .chip[aria-pressed="true"] { background: var(--pick-soft); border-color: var(--pick); color: var(--pick); font-weight: 600; }
-  .chip small { color: var(--muted); font-weight: 400; margin-left: 4px; }
-  select, input[type=search] { border: 1px solid var(--line); background: var(--sheet); border-radius: 4px; padding: 5px 8px; }
-  input[type=search] { width: 220px; }
+  .spacer { flex: 1; }
+  .bar select { border: 1px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 4px 8px; font-size: 13px; }
+  .views { margin-left: auto; }
+  .views button { font-size: 13px; padding: 5px 11px; }
 
-  main { padding: 16px 24px 60px; display: grid; gap: 14px; }
-  .tier { display: grid; grid-template-columns: 92px 1fr; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-  .rail { color: var(--rail-ink); display: flex; flex-direction: column; align-items: center; padding: 14px 4px; gap: 2px;
-          border: 0; cursor: pointer; text-align: center; }
-  .rail b { font: 800 64px/1 var(--display); }
-  .rail span { font-size: 12px; }
+  main { padding: 18px 0 40px; display: grid; gap: 18px; }
+  .tier { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 14px; }
+  .rail { align-self: start; position: sticky; top: 112px; border: 0; border-radius: 10px; color: var(--rail-ink);
+          padding: 10px 0 8px; text-align: center; width: 64px; }
+  .rail b { display: block; font: 800 44px/1 var(--display); }
+  .rail span { font-size: 11px; }
   .tier[data-t=S] .rail { background: var(--s); } .tier[data-t=A] .rail { background: var(--a); }
   .tier[data-t=B] .rail { background: var(--b); } .tier[data-t=C] .rail { background: var(--c); }
-  .tier[data-t=D] .rail { background: var(--d); }
-  .tier[data-t=L] .rail { background: #d9c2f5; }
+  .tier[data-t=D] .rail { background: var(--d); } .tier[data-t=L] .rail { background: var(--l); }
   .tier[data-t="?"] .rail { background: var(--line); color: var(--ink); }
-  .rows { min-width: 0; }
-  .empty { padding: 18px; color: var(--muted); }
-  .companies { padding: 10px 14px; color: var(--muted); border-bottom: 1px solid var(--line); font-size: 13px; }
-  .companies button { border: 0; background: none; padding: 0 2px; cursor: pointer; color: var(--ink); }
-  .companies button:hover { text-decoration: underline; }
-  .companies button.none { color: var(--muted); }
+  .body { display: grid; gap: 10px; min-width: 0; }
+  .tiernote { color: var(--muted); font-size: 13px; padding: 12px 2px; }
 
-  .job { display: grid; grid-template-columns: minmax(130px, 190px) minmax(0, 1fr) minmax(110px, 190px) 82px 58px 44px auto;
-         gap: 12px; align-items: center; padding: 7px 14px; border-bottom: 1px solid var(--line); }
-  .job:last-child { border-bottom: 0; }
-  .job:hover { background: color-mix(in srgb, var(--pick-soft) 45%, transparent); }
-  .co { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ti a { color: inherit; text-decoration: none; }
-  .ti a:hover { text-decoration: underline; color: var(--pick); }
-  .ti a:visited { color: var(--muted); }
-  .tags { color: var(--muted); font-size: 12px; }
-  .tags .new { color: var(--new); font-weight: 700; }
-  .loc { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
-  .loc.pref { color: var(--good); font-weight: 600; }
-  .when { color: var(--muted); font-size: 13px; text-align: right; }
-  .score { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-  .fit { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); white-space: nowrap; }
-  .fit.hi { color: var(--good); font-weight: 600; } .fit.lo { opacity: .6; }
-  .colhead { display: grid; grid-template-columns: minmax(130px, 190px) minmax(0, 1fr) minmax(110px, 190px) 82px 58px 44px 168px;
-             gap: 12px; padding: 4px 14px; color: var(--muted); font-size: 12px; border-bottom: 1px solid var(--line); }
-  .colhead span:nth-child(n+4) { text-align: right; }
-  .acts { min-width: 168px; }
-  .acts { display: flex; gap: 4px; }
-  .acts button { border: 1px solid var(--line); background: transparent; border-radius: 4px; padding: 2px 8px; cursor: pointer; font-size: 12px; }
+  .co { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .cohead { display: flex; align-items: baseline; gap: 10px; padding: 10px 14px 6px; }
+  .cohead h2 { font: 700 16px/1.2 var(--text); margin: 0; }
+  .cohead span { color: var(--muted); font-size: 12px; }
+  .job { border-top: 1px solid var(--line); }
+  .jobline { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 14px; }
+  .jobline:hover { background: var(--soft); }
+  .fit { font: 700 13px/1 var(--text); text-align: center; padding: 5px 0; border-radius: 6px; background: var(--soft); color: var(--muted);
+         font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .fit.hi { background: var(--good-soft); color: var(--good); }
+  .fit.none { font-weight: 400; background: transparent; border: 1px dashed var(--line); }
+  .title { font-weight: 600; text-decoration: none; }
+  .title:hover { text-decoration: underline; color: var(--pick); }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 1px; }
+  .meta .pref { color: var(--good); font-weight: 600; }
+  .meta .new { color: var(--new); font-weight: 700; }
+  .why { color: var(--muted); font-size: 13px; }
+  .acts { display: flex; gap: 6px; align-items: center; }
+  .acts button { border: 1px solid var(--line); background: var(--sheet); border-radius: 6px; padding: 4px 10px; font-size: 13px; white-space: nowrap; }
   .acts button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
-  .more { padding: 10px 14px; }
-  .more button { border: 1px solid var(--line); background: transparent; border-radius: 4px; padding: 4px 12px; cursor: pointer; }
-  .foot { padding: 0 24px 48px; color: var(--muted); max-width: 76ch; font-size: 13px; }
-  .foot a { color: var(--pick); }
-  #errors { margin: 0 24px; color: var(--muted); font-size: 13px; }
-  #errors summary { cursor: pointer; }
+  .acts .x { border-color: transparent; background: transparent; color: var(--muted); padding: 4px 6px; }
+  .acts .more { border-color: transparent; background: transparent; color: var(--muted); padding: 4px 6px; }
+  .detail { padding: 2px 14px 12px 68px; font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+  .detail ul { margin: 0; padding-left: 18px; } .detail li { margin: 2px 0; }
+  .detail b { color: var(--ink); font-weight: 600; }
+  .closed { color: var(--warn); }
+  .showmore { border: 0; border-top: 1px solid var(--line); background: transparent; width: 100%; text-align: left;
+              padding: 8px 14px 9px 68px; color: var(--pick); font-size: 13px; }
+  .empty { background: var(--sheet); border: 1px dashed var(--line); border-radius: 10px; padding: 28px; text-align: center; color: var(--muted); }
+  .empty b { color: var(--ink); display: block; margin-bottom: 4px; }
 
-  @media (max-width: 860px) {
-    .tier { grid-template-columns: 52px 1fr; } .rail b { font-size: 38px; } .rail span { display: none; }
-    .job { grid-template-columns: 1fr auto; gap: 2px 10px; }
-    .co { grid-column: 1; } .score { grid-column: 2; grid-row: 1; } .ti { grid-column: 1 / -1; }
-    .loc { grid-column: 1; } .when { grid-column: 2; } .fit { grid-column: 1; text-align: left; } .acts { grid-column: 1 / -1; }
-    .colhead { display: none; }
-    header.top, .filters, main { padding-left: 12px; padding-right: 12px; }
+  #toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--ink); color: var(--sheet);
+           padding: 9px 14px; border-radius: 8px; display: flex; gap: 14px; align-items: center; font-size: 14px; z-index: 20; }
+  #toast[hidden] { display: none; }
+  #toast button { border: 0; background: transparent; color: inherit; text-decoration: underline; padding: 0; }
+  .foot { color: var(--muted); font-size: 13px; max-width: 72ch; padding-bottom: 48px; }
+  .foot a { color: var(--pick); }
+  #errors { color: var(--muted); font-size: 13px; margin-top: 8px; }
+
+  @media (max-width: 700px) {
+    .tier { grid-template-columns: 1fr; }
+    .rail { position: static; width: auto; display: flex; gap: 8px; align-items: baseline; justify-content: flex-start; padding: 6px 12px; margin-bottom: 8px; }
+    .rail b { font-size: 26px; display: inline; }
+    .jobline { grid-template-columns: 40px minmax(0, 1fr); }
+    .acts { grid-column: 2; }
+    .detail, .showmore { padding-left: 14px; }
+    .views { margin-left: 0; }
   }
 </style>
 </head>
 <body>
-<header class="top">
-  <h1>Role tier list</h1>
-  <div id="runinfo">Loading…</div>
-  <button id="refresh">Refresh postings</button>
-</header>
-
-<div class="filters">
-  <div class="group" id="f-level"><span>Type</span></div>
-  <div class="group" id="f-role"><span>Field</span></div>
-  <div class="group"><span>Where</span>
-    <select id="f-where">
-      <option value="us">US (hide international)</option>
-      <option value="pref">NYC and Chicago only</option>
-      <option value="all">Everywhere</option>
-    </select>
-  </div>
-  <div class="group"><span>Show</span>
-    <select id="f-status">
-      <option value="open">Not yet handled</option>
-      <option value="saved">Saved</option>
-      <option value="applied">Applied</option>
-      <option value="hidden">Hidden</option>
-      <option value="any">Everything</option>
-    </select>
-  </div>
-  <div class="group"><span>Order</span>
-    <select id="f-sort">
-      <option value="score">Best first</option>
-      <option value="new">Newest first</option>
-      <option value="company">Company A–Z</option>
-    </select>
-  </div>
-  <button class="chip" id="f-new" aria-pressed="false">New this week</button>
-  <button class="chip" id="f-fit" aria-pressed="false" title="Hide postings the ranker scored below 4 for fit">Hide poor fit</button>
-  <input type="search" id="f-q" placeholder="Search company, title, city" aria-label="Search">
+<div class="wrap">
+  <header class="top">
+    <h1>Role tier list</h1>
+    <div id="runinfo">Loading…</div>
+    <div class="seg views" id="view" role="group" aria-label="Which list"></div>
+    <button id="refresh">Refresh postings</button>
+  </header>
 </div>
 
-<details id="errors" hidden><summary></summary><ul></ul></details>
-<main id="tiers"></main>
-<footer class="foot">
-  <p>Intern, new grad and program postings for a hand-picked set of quant, AI and tech companies, pulled from each
-  company's job board and from community lists. Tiers come from six company ratings, weighted
-  toward long-run earning power: prestige, growth and upside, pay and resume value carry most of the weight,
-  then transferability and work-life balance; location is only a tiebreaker toward
-  New York and Chicago. Hover a score to see the ratings behind it. “Your fit” is one person's fit for the role, not a
-  judgement of the role. Save, Applied and Hide marks stay in your browser.</p>
-  <p><a href="https://github.com/Sonok/Job_Aggregator">Source and ratings on GitHub</a></p>
-</footer>
+<div class="bar"><div class="wrap">
+  <div class="row">
+    <div class="seg" id="level" role="group" aria-label="Type of posting"></div>
+    <input type="search" id="q" placeholder="Search company, role or city" aria-label="Search">
+  </div>
+  <div class="row">
+    <span id="roles" class="row" style="gap:6px"></span>
+    <select id="where" aria-label="Location">
+      <option value="us">US only</option>
+      <option value="pref">NYC + Chicago</option>
+      <option value="all">Worldwide</option>
+    </select>
+    <select id="sort" aria-label="Order">
+      <option value="score">Best first</option>
+      <option value="new">Newest first</option>
+    </select>
+    <button class="chip" id="showall" aria-pressed="false" title="Also show postings you are not eligible for or that scored under 4 for fit">Show ruled-out</button>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <details id="errors" hidden><summary></summary><ul></ul></details>
+  <main id="tiers"></main>
+  <footer class="foot">
+    <p>Postings come from each company's job board and from community lists. Tiers lean toward long-run earning power:
+    prestige, growth and upside, pay and resume value carry most of the weight. The number beside a role is one
+    person's fit for it (0–10), not a judgement of the role. Saved, Applied and Hidden marks stay in your browser.</p>
+    <p><a href="https://github.com/Sonok/Job_Aggregator">Source and ratings on GitHub</a></p>
+  </footer>
+</div>
+<div id="toast" hidden><span></span><button>Undo</button></div>
 
 <script>
-const LEVELS = [["intern", "Intern"], ["new_grad", "New grad"], ["program", "Programs & competitions"]];
+const LEVELS = [["intern", "Internships"], ["new_grad", "New grad"], ["program", "Programs & competitions"]];
 const ROLES = [["quant", "Quant"], ["swe", "SWE"], ["ml", "ML / research"], ["hardware", "Hardware"], ["other", "Other"]];
+const VIEWS = [["open", "Browse"], ["saved", "Saved"], ["applied", "Applied"], ["hidden", "Hidden"]];
 const TIERS = ["S", "A", "B", "C", "D", "L", "?"];
-const isLong = (j) => /^long shot/i.test(j.fit_note || "");
-const sectionOf = (j) => (isLong(j) ? "L" : j.tier || "?");
-const WEEK = 7 * 86400, PAGE = 60;
-const saved = JSON.parse(localStorage.getItem("jobagg") || "{}");
-const state = Object.assign({ levels: ["intern", "new_grad", "program"], roles: ["quant", "swe", "ml"], where: "us",
-  status: "open", sort: "score", onlyNew: false, hidePoor: true, q: "", collapsed: [], company: "" }, saved);
-const shown = {};   // tier -> how many rows are rendered
-let data = { jobs: [], companies: {} };
+const TIER_NAME = { L: "long shots", "?": "unrated" };
+const WEEK = 7 * 86400, PER_CO = 4;
+
+const state = Object.assign(
+  { level: "intern", roles: ["quant", "swe", "ml"], where: "us", view: "open", sort: "score", showAll: false, q: "" },
+  JSON.parse(localStorage.getItem("jobagg2") || "{}"));
+const openCo = new Set(), openJob = new Set();
+let data = { jobs: [] }, isStatic = false;
+const marks = JSON.parse(localStorage.getItem("jobagg-marks") || "{}");
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const persist = () => localStorage.setItem("jobagg", JSON.stringify(state));
+const persist = () => localStorage.setItem("jobagg2", JSON.stringify(state));
+const age = (j) => j.posted_at || j.first_seen;
+const isNew = (j) => Date.now() / 1000 - age(j) < WEEK;
+const isLong = (j) => /^long shot/i.test(j.fit_note || "");
+const closedWhy = (j) => j.elig || (/^not eligible/i.test(j.fit_note || "") ? j.fit_note.replace(/^not eligible:?\s*/i, "") : "");
+const ruledOut = (j) => !!closedWhy(j) || (j.fit != null && j.fit < 4);
+const section = (j) => (isLong(j) ? "L" : j.tier || "?");
+const rank = (j) => (j.score ?? 40) + ((j.fit ?? 5) - 5) * 4;
 
 function ago(ts) {
   if (!ts) return "";
   const d = Math.floor((Date.now() / 1000 - ts) / 86400);
-  return d <= 0 ? "today" : d === 1 ? "1 day ago" : d < 60 ? d + " days ago" : Math.floor(d / 30) + " mo ago";
+  return d <= 0 ? "today" : d === 1 ? "yesterday" : d < 60 ? d + " days ago" : Math.floor(d / 30) + " months ago";
 }
-const age = (j) => j.posted_at || j.first_seen;
-const isNew = (j) => Date.now() / 1000 - age(j) < WEEK;
 
+// `skip` leaves one filter out, so the buttons can show how many each choice would give.
 function passes(j, skip) {
-  if (skip !== "level" && !state.levels.includes(j.level)) return false;
+  if (skip !== "view" && (j.status || "open") !== state.view) return false;
+  if (skip !== "level" && j.level !== state.level) return false;
   if (skip !== "role" && j.level !== "program" && !state.roles.includes(j.role)) return false;
   if (state.where === "us" && j.region === "intl") return false;
   if (state.where === "pref" && j.region !== "pref" && j.source !== "curated") return false;
-  const st = j.status || "open";
-  if (state.status !== "any" && st !== state.status) return false;
-  if (state.onlyNew && !isNew(j)) return false;
-  if (state.hidePoor && j.fit != null && j.fit < 4) return false;
-  if (state.company && j.company !== state.company) return false;
+  if (!state.showAll && state.view === "open" && ruledOut(j)) return false;
   if (state.q) {
     const hay = (j.company + " " + j.title + " " + j.location).toLowerCase();
     if (!state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
@@ -187,105 +197,126 @@ function passes(j, skip) {
   return true;
 }
 
-// Order inside a tier: company score nudged by personal fit (unranked counts as neutral 5).
-const rank = (j) => (j.score ?? 40) + ((j.fit ?? 5) - 5) * 4;
-const SORTS = {
-  score: (a, b) => rank(b) - rank(a) || age(b) - age(a),
-  new: (a, b) => age(b) - age(a),
-  company: (a, b) => a.company.localeCompare(b.company) || a.title.localeCompare(b.title),
-};
-
-function chips(el, defs, key, skip) {
-  el.querySelectorAll("button").forEach((b) => b.remove());
-  for (const [val, label] of defs) {
-    const n = data.jobs.filter((j) => j[skip] === val && passes(j, skip)).length;
-    const b = document.createElement("button");
-    b.className = "chip";
-    b.setAttribute("aria-pressed", state[key].includes(val));
-    b.innerHTML = `${esc(label)}<small>${n}</small>`;
-    b.onclick = () => {
-      state[key] = state[key].includes(val) ? state[key].filter((v) => v !== val) : [...state[key], val];
-      persist(); render();
-    };
-    el.append(b);
-  }
+function buttons(el, defs, current, count, onPick, cls) {
+  el.innerHTML = defs.map(([val, label]) => {
+    const on = Array.isArray(current) ? current.includes(val) : current === val;
+    const n = count ? count(val) : null;
+    return `<button class="${cls || ""}" data-val="${val}" aria-pressed="${on}">${esc(label)}${n == null ? "" : `<small> ${n}</small>`}</button>`;
+  }).join("");
+  el.onclick = (e) => { const b = e.target.closest("button"); if (b) { onPick(b.dataset.val); persist(); render(); } };
 }
 
-function row(j) {
-  const levelName = { intern: "Intern", new_grad: "New grad", program: "Program" }[j.level];
-  const roleName = Object.fromEntries(ROLES)[j.role] || j.role;
-  const tip = j.ratings
-    ? `Growth / upside ${j.ratings.e ?? "–"} · Prestige ${j.ratings.p} · Resume ${j.ratings.r} · Pay ${j.ratings.pay} · Transferability ${j.ratings.t} · WLB ${j.ratings.w}` +
-      (j.swe ? ` · swetierlist #${j.swe}` : "")
-    : "No ratings for this host";
-  const fit = j.fit == null ? "" : `<span title="${esc(j.fit_note || "")}">fit ${j.fit}</span>`;
+// "A; B; C; D; E" -> "A; B; C +2", keeping a preferred city in view when there is one.
+function shortLoc(loc, limit = 3) {
+  const parts = (loc || "").split(/;\s*/).filter(Boolean);
+  if (parts.length <= limit) return parts.join("; ");
+  const pref = parts.filter((p) => /new york|nyc|chicago/i.test(p));
+  const rest = parts.filter((p) => !pref.includes(p));
+  const shown = [...pref, ...rest].slice(0, limit);
+  return shown.join("; ") + ` +${parts.length - limit} more`;
+}
+
+function jobHtml(j) {
+  const fitCls = j.fit == null ? "none" : j.fit >= 7.5 ? "hi" : "";
+  const why = closedWhy(j);
+  const where = j.source === "curated" ? esc(j.location) : `<span class="${j.region === "pref" ? "pref" : ""}" title="${esc(j.location)}">${esc(shortLoc(j.location)) || "Location not listed"}</span>`;
+  const bits = [where, j.source === "curated" ? "" : ago(age(j)),
+    j.level === "program" ? "" : esc(Object.fromEntries(ROLES)[j.role] || j.role)].filter(Boolean);
   const st = j.status || "";
-  const act = (val, label) => `<button data-key="${esc(j.key)}" data-set="${val}" aria-pressed="${st === val}">${label}</button>`;
+  const open = openJob.has(j.key);
+  let detail = "";
+  if (open) {
+    const req = (j.req || "").split("\n").filter(Boolean);
+    const r = j.ratings;
+    detail = `<div class="detail">
+      ${why ? `<div class="closed"><b>Closed to you:</b> ${esc(why)}</div>` : ""}
+      ${j.fit_note && !why ? `<div><b>Fit ${j.fit}:</b> ${esc(j.fit_note)}</div>` : ""}
+      ${j.note ? `<div>${esc(j.note)}</div>` : ""}
+      ${req.length ? `<div><b>From the posting</b><ul>${req.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`
+                   : j.source === "curated" ? "" : `<div>Requirements have not been read from this posting yet.</div>`}
+      ${r ? `<div><b>${esc(j.company)}:</b> prestige ${r.p}, growth ${r.e ?? "–"}, pay ${r.pay}, resume ${r.r}, transferability ${r.t}, work-life ${r.w}${j.swe ? `; swetierlist #${j.swe}` : ""}</div>` : ""}
+    </div>`;
+  }
   return `<div class="job">
-    <div class="co" title="${esc(j.company)}">${esc(j.company)}${isLong(j) && j.tier ? ` <small style="font-weight:400;color:var(--muted)">${j.tier}</small>` : ""}</div>
-    <div class="ti"><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
-      <div class="tags">${isNew(j) ? '<span class="new">New</span> · ' : ""}${levelName}${j.level === "program" ? "" : " · " + esc(roleName)}${j.note ? " · " + esc(j.note) : ""}${j.fit_note ? " · " + esc(j.fit_note) : ""}</div></div>
-    <div class="loc ${j.region === "pref" ? "pref" : ""}" title="${esc(j.location)}">${esc(j.location) || "—"}</div>
-    <div class="when">${j.source === "curated" ? "" : ago(age(j))}</div>
-    <div class="fit ${j.fit >= 7.5 ? "hi" : j.fit != null && j.fit < 4 ? "lo" : ""}">${fit}</div>
-    <div class="score" title="${esc(tip)}">${j.score ?? "—"}</div>
-    <div class="acts">${act("saved", "Save")}${act("applied", "Applied")}${act("hidden", "Hide")}</div>
+    <div class="jobline">
+      <div class="fit ${fitCls}" title="${j.fit == null ? "Fit not scored yet" : "Your fit, 0–10"}">${j.fit == null ? "–" : j.fit}</div>
+      <div>
+        <a class="title" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>${isNew(j) && j.source !== "curated" ? ' <span class="meta"><span class="new">New</span></span>' : ""}
+        <div class="meta">${bits.join(" · ")}</div>
+        ${why ? `<div class="why closed">Closed to you: ${esc(why)}</div>` : j.fit_note && !open ? `<div class="why">${esc(j.fit_note)}</div>` : ""}
+      </div>
+      <div class="acts">
+        <button data-key="${esc(j.key)}" data-set="saved" aria-pressed="${st === "saved"}">${st === "saved" ? "Saved" : "Save"}</button>
+        <button data-key="${esc(j.key)}" data-set="applied" aria-pressed="${st === "applied"}">Applied</button>
+        <button class="x" data-key="${esc(j.key)}" data-set="hidden" aria-pressed="${st === "hidden"}" title="${st === "hidden" ? "Unhide" : "Hide this posting"}">${st === "hidden" ? "Unhide" : "Hide"}</button>
+        <button class="more" data-detail="${esc(j.key)}" aria-expanded="${open}" title="Requirements and why it scored this way">${open ? "Less" : "Details"}</button>
+      </div>
+    </div>${detail}
   </div>`;
 }
 
 function render() {
-  chips($("#f-level"), LEVELS, "levels", "level");
-  chips($("#f-role"), ROLES, "roles", "role");
-  $("#f-where").value = state.where; $("#f-status").value = state.status; $("#f-sort").value = state.sort;
-  $("#f-new").setAttribute("aria-pressed", state.onlyNew);
-  $("#f-fit").setAttribute("aria-pressed", state.hidePoor);
-  if ($("#f-q").value !== state.q && document.activeElement !== $("#f-q")) $("#f-q").value = state.q;
+  const count = (skip, key) => (val) => data.jobs.filter((j) => j[key] === val && passes(j, skip)).length;
+  buttons($("#level"), LEVELS, state.level, count("level", "level"), (v) => (state.level = v));
+  buttons($("#roles"), ROLES, state.roles, null,
+    (v) => (state.roles = state.roles.includes(v) ? state.roles.filter((x) => x !== v) : [...state.roles, v]), "chip");
+  $("#roles").style.visibility = state.level === "program" ? "hidden" : "visible";
+  buttons($("#view"), VIEWS, state.view, (val) => (val === "open" ? null : data.jobs.filter((j) => j.status === val).length),
+    (v) => (state.view = v));
+  $("#where").value = state.where; $("#sort").value = state.sort;
+  $("#showall").setAttribute("aria-pressed", state.showAll);
+  $("#showall").hidden = state.view !== "open";
 
-  const visible = data.jobs.filter((j) => passes(j)).sort(SORTS[state.sort]);
-  const noCompany = data.jobs.filter((j) => { const c = state.company; state.company = ""; const ok = passes(j); state.company = c; return ok; });
+  const visible = data.jobs.filter((j) => passes(j));
+  const byNew = (a, b) => age(b) - age(a);
+  const byRank = (a, b) => rank(b) - rank(a) || byNew(a, b);
   const html = [];
   for (const t of TIERS) {
-    const jobs = visible.filter((j) => sectionOf(j) === t);
-    const inTier = noCompany.filter((j) => sectionOf(j) === t);
-    if ((t === "?" || t === "L") && !inTier.length) continue;
-    const counts = {};
-    inTier.forEach((j) => (counts[j.company] = (counts[j.company] || 0) + 1));
-    if (t !== "L") Object.keys(data.tierOf || {}).forEach((c) => { if (data.tierOf[c] === t && !(c in counts)) counts[c] = 0; });
-    const names = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
-    const closed = state.collapsed.includes(t);
-    const limit = shown[t] || PAGE;
-    let body = "";
-    if (!closed) {
-      body += `<div class="companies">${names.map((c) =>
-        `<button class="${counts[c] ? "" : "none"}" data-company="${esc(c)}" ${state.company === c ? 'style="font-weight:700;text-decoration:underline"' : ""}>${esc(c)}${counts[c] ? " " + counts[c] : ""}</button>`).join(", ")}</div>`;
-      if (jobs.length) body += `<div class="colhead"><span>Company</span><span>Role</span><span>Location</span><span>Posted</span><span>Your fit</span><span>Score</span><span></span></div>`;
-      body += jobs.length ? jobs.slice(0, limit).map(row).join("") : `<div class="empty">No ${t === "L" ? "long-shot" : t + "-tier"} postings match these filters.</div>`;
-      if (jobs.length > limit) body += `<div class="more"><button data-more="${t}">Show ${Math.min(PAGE * 3, jobs.length - limit)} more of ${jobs.length}</button></div>`;
+    const jobs = visible.filter((j) => section(j) === t);
+    if (!jobs.length) continue;
+    const groups = new Map();
+    for (const j of jobs.sort(state.sort === "new" ? byNew : byRank)) {
+      if (!groups.has(j.company)) groups.set(j.company, []);
+      groups.get(j.company).push(j);
     }
+    const cos = [...groups.entries()].map(([name, list]) => {
+      const id = t + "|" + name, all = openCo.has(id) || state.q || list.length <= PER_CO + 1;
+      const shown = all ? list : list.slice(0, PER_CO);
+      return `<section class="co">
+        <div class="cohead"><h2>${esc(name)}</h2><span>${list.length} role${list.length === 1 ? "" : "s"}${t === "L" && list[0].tier ? " · " + list[0].tier + " tier" : ""}</span></div>
+        ${shown.map(jobHtml).join("")}
+        ${all ? "" : `<button class="showmore" data-co="${esc(id)}">Show ${list.length - PER_CO} more at ${esc(name)}</button>`}
+      </section>`;
+    });
     html.push(`<section class="tier" data-t="${t}">
-      <button class="rail" data-toggle="${t}" aria-expanded="${!closed}" title="Collapse or expand">
-        <b>${t === "?" ? "–" : t === "L" ? "∞" : t}</b><span>${t === "?" ? "unrated" : t === "L" ? "long shots" : "tier"}</span><span>${jobs.length} role${jobs.length === 1 ? "" : "s"}</span></button>
-      <div class="rows">${body}</div></section>`);
+      <div class="rail"><b>${t === "L" ? "∞" : t === "?" ? "–" : t}</b><span>${TIER_NAME[t] || "tier"}</span></div>
+      <div class="body">${cos.join("")}</div></section>`);
+  }
+  if (!html.length) {
+    const msg = {
+      open: ["Nothing matches.", "Try another type, turn on more fields, or clear the search."],
+      saved: ["Nothing saved yet.", "Press Save on a role in Browse to keep it here."],
+      applied: ["No applications tracked yet.", "Press Applied on a role once you have sent it."],
+      hidden: ["Nothing hidden.", "Roles you hide land here, in case you change your mind."],
+    }[state.view];
+    html.push(`<div class="empty"><b>${msg[0]}</b>${msg[1]}</div>`);
   }
   $("#tiers").innerHTML = html.join("");
 }
 
 function header() {
   const r = data.last_run;
-  if (!r) { $("#runinfo").textContent = "No postings yet. Press “Refresh postings” to fetch them (takes about a minute)."; return; }
+  if (!r) { $("#runinfo").textContent = "No postings yet. Press “Refresh postings” to fetch them (about a minute)."; return; }
+  const when = new Date(r.at * 1000);
+  $("#runinfo").textContent = `${data.jobs.length.toLocaleString()} open postings, updated ${when.toLocaleDateString([], { month: "short", day: "numeric" })} at ${when.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
   const fails = Object.entries(r.errors || {});
-  $("#runinfo").textContent = `${data.jobs.length} open postings. Last refreshed ${ago(r.at) === "today" ? "today at " + new Date(r.at * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : ago(r.at)}; ${r.new} new, ${r.closed} closed.`;
   const box = $("#errors");
   box.hidden = !fails.length;
   box.querySelector("summary").textContent = `${fails.length} source${fails.length === 1 ? "" : "s"} could not be fetched last time`;
   box.querySelector("ul").innerHTML = fails.map(([k, v]) => `<li>${esc(k)}: ${esc(v)}</li>`).join("");
 }
 
-// Runs two ways: against the local server (live refresh, marks saved in the
-// database) or as a static page reading jobs.json (marks saved in this browser).
-let isStatic = false;
-const marks = JSON.parse(localStorage.getItem("jobagg-marks") || "{}");
-
+// Runs against the local server (marks saved in its database) or as a static page (marks saved in this browser).
 async function load() {
   try {
     const res = await fetch("/api/jobs");
@@ -301,50 +332,62 @@ async function load() {
   if (data.refreshing) poll();
 }
 
+async function setStatus(job, next) {
+  if (isStatic) {
+    if (next) marks[job.key] = next; else delete marks[job.key];
+    localStorage.setItem("jobagg-marks", JSON.stringify(marks));
+  } else {
+    const res = await fetch("/api/status", { method: "POST", body: JSON.stringify({ key: job.key, status: next }) });
+    if (!res.ok) return false;
+  }
+  job.status = next;
+  return true;
+}
+
+let toastTimer;
+function toast(text, undo) {
+  const el = $("#toast");
+  el.querySelector("span").textContent = text;
+  el.querySelector("button").onclick = () => { el.hidden = true; undo(); };
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (el.hidden = true), 6000);
+}
+
 async function poll() {
   const btn = $("#refresh");
-  btn.disabled = true;
+  btn.disabled = true; btn.textContent = "Refreshing…";
   for (;;) {
     await new Promise((r) => setTimeout(r, 2000));
-    const s = await (await fetch("/api/refresh")).json();
-    btn.textContent = "Refreshing…";
-    if (!s.running) break;
+    if (!(await (await fetch("/api/refresh")).json()).running) break;
   }
   btn.disabled = false; btn.textContent = "Refresh postings";
   load();
 }
 
 $("#refresh").onclick = async () => { await fetch("/api/refresh", { method: "POST", body: "{}" }); poll(); };
-$("#f-where").onchange = (e) => { state.where = e.target.value; persist(); render(); };
-$("#f-status").onchange = (e) => { state.status = e.target.value; persist(); render(); };
-$("#f-sort").onchange = (e) => { state.sort = e.target.value; persist(); render(); };
-$("#f-new").onclick = () => { state.onlyNew = !state.onlyNew; persist(); render(); };
-$("#f-fit").onclick = () => { state.hidePoor = !state.hidePoor; persist(); render(); };
-$("#f-q").oninput = (e) => { state.q = e.target.value; persist(); render(); };
+$("#where").onchange = (e) => { state.where = e.target.value; persist(); render(); };
+$("#sort").onchange = (e) => { state.sort = e.target.value; persist(); render(); };
+$("#showall").onclick = () => { state.showAll = !state.showAll; persist(); render(); };
+$("#q").value = state.q;
+$("#q").oninput = (e) => { state.q = e.target.value; persist(); render(); };
 
 $("#tiers").onclick = async (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.dataset.toggle) {
-    const t = b.dataset.toggle;
-    state.collapsed = state.collapsed.includes(t) ? state.collapsed.filter((x) => x !== t) : [...state.collapsed, t];
-    persist(); render();
-  } else if (b.dataset.more) {
-    shown[b.dataset.more] = (shown[b.dataset.more] || PAGE) + PAGE * 3; render();
-  } else if (b.dataset.company) {
-    state.company = state.company === b.dataset.company ? "" : b.dataset.company; persist(); render();
-  } else if (b.dataset.key) {
-    const job = data.jobs.find((j) => j.key === b.dataset.key);
-    const next = job.status === b.dataset.set ? "" : b.dataset.set;
-    if (isStatic) {
-      if (next) marks[job.key] = next; else delete marks[job.key];
-      localStorage.setItem("jobagg-marks", JSON.stringify(marks));
-      job.status = next; render();
-      return;
-    }
-    const res = await fetch("/api/status", { method: "POST", body: JSON.stringify({ key: job.key, status: next }) });
-    if (res.ok) { job.status = next; render(); }
+  if (b.dataset.co) { openCo.add(b.dataset.co); render(); return; }
+  if (b.dataset.detail) {
+    openJob.has(b.dataset.detail) ? openJob.delete(b.dataset.detail) : openJob.add(b.dataset.detail);
+    render(); return;
   }
+  if (!b.dataset.key) return;
+  const job = data.jobs.find((j) => j.key === b.dataset.key);
+  const before = job.status || "";
+  const next = before === b.dataset.set ? "" : b.dataset.set;
+  if (!(await setStatus(job, next))) return;
+  render();
+  const label = { saved: "Saved", applied: "Marked as applied", hidden: "Hidden", "": "Moved back to Browse" }[next];
+  toast(`${label}: ${job.title.slice(0, 48)}${job.title.length > 48 ? "…" : ""}`, async () => { await setStatus(job, before); render(); });
 };
 
 load();

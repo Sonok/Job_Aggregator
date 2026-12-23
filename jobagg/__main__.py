@@ -4,13 +4,14 @@
   python3 -m jobagg tiers                  print the company tier list
   python3 -m jobagg unranked [N] [TIERS]   list up to N postings with no fit score, e.g. unranked 150 S,A
   python3 -m jobagg setfit FILE            save fit scores; one "id|fit 0-10|short reason" per line
+  python3 -m jobagg enrich [N]             read posting descriptions: requirement lines + who is ruled out
   python3 -m jobagg export                 write docs/jobs.json for the public site
   python3 -m jobagg describe ID [ID...]    print the eligibility / requirement lines of postings
   python3 -m jobagg programs               list open program postings with their ids
 """
 import sys
 
-from . import scrape, server
+from . import enrich, scrape, server
 from .config import Config
 
 
@@ -40,6 +41,13 @@ def unranked(limit=150, tiers_wanted=None):
     print("# id | tier | company | type | field | title | location")
     for _, _, r, tier in rows[:limit]:
         print(f"{r['rowid']} | {tier} | {r['company']} | {r['level']} | {r['role']} | {r['title']} | {r['location'][:60]}")
+        if r["elig"]:
+            print(f"      CLOSED TO USER: {r['elig'][:160]}")
+        for line in (r["req"] or "").split("\n")[:4]:
+            if line:
+                print(f"      > {line[:200]}")
+        if r["req"] is None:
+            print("      (description not read yet: run `python3 -m jobagg enrich` or `describe` on this id)")
 
 
 def setfit(path):
@@ -119,6 +127,8 @@ def main():
         describe([int(a) for a in sys.argv[2:] if a.isdigit()])
     elif cmd == "programs":
         programs()
+    elif cmd == "enrich":
+        enrich.run(int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else None)
     elif cmd == "export":
         server.export()
     elif cmd == "setfit" and len(sys.argv) > 2:

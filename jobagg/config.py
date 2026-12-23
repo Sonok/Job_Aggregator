@@ -44,6 +44,8 @@ class Config:
         data = tomllib.loads(COMPANIES_FILE.read_text())
         self.weights = data["weights"]
         self.loc = data["location"]
+        g = data.get("me", {}).get("graduation")
+        self.graduation = tuple(int(x) for x in g.split("-")) if g else None
         self.tiers = sorted(data["tiers"].items(), key=lambda kv: -kv[1])
         self._company_total = sum(self.weights[k] for k in RATING_KEYS)
         self.companies = data["companies"]

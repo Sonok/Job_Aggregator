@@ -30,6 +30,9 @@ transfer = 8
 wlb = 4
 location = 2       # least important: only a tiebreaker toward NYC / Chicago
 
+[me]
+graduation = "2027-12"   # used to rule out postings for other graduating classes
+
 [location]
 preferred = ["new york", "nyc", "manhattan", "brooklyn", "chicago"]
 preferred_score = 10
