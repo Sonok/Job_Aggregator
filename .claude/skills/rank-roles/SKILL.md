@@ -18,7 +18,18 @@ score because the company is prestigious.
 2. Read the resume PDF in the project root (the newest `*Resume*.pdf`) for
    details preferences.md does not cover. If there is none, rely on
    preferences.md and say so in your summary.
-3. List postings that have no fit score yet:
+3. Read the postings first. Never score from a title alone.
+
+   ```
+   python3 -m jobagg enrich
+   ```
+
+   This opens every posting that has not been read yet and stores the lines
+   about graduation dates, class standing, degree level, experience, work
+   authorization and deadlines. It also marks postings whose stated graduation
+   window or class year excludes the user (`CLOSED TO USER` in the listing
+   below); those need no fit score.
+4. List postings that have no fit score yet:
 
    ```
    python3 -m jobagg unranked 150 S,A
@@ -26,10 +37,13 @@ score because the company is prestigious.
 
    The number is the batch size and the tier list is optional (omit it for every
    tier). Rows come back best-company-first as
-   `id | tier | company | type | field | title | location`.
+   `id | tier | company | type | field | title | location`, each followed by
+   the requirement lines read from the posting (`>` lines). Base the score on
+   those lines. If a row says its description has not been read, run
+   `python3 -m jobagg describe <id>` and read it before scoring.
    If the user passed arguments, use them. Otherwise work down the tiers: S and A
    first, then B, then C and D.
-4. Score every row 0-10 using the scale in preferences.md. Judge from the title,
+5. Score every row 0-10 using the scale in preferences.md. Judge from the title,
    type, field and location. Things to read out of a title:
    - season or year ("Summer 2027", "Fall 2026", "2026 start"),
    - degree level ("PhD", "MBA", "MS/PhD", "undergraduate"),
@@ -39,7 +53,7 @@ score because the company is prestigious.
    open the posting URL to check requirements; look the URL up with
    `sqlite3 jobs.db "select url from jobs where rowid=<id>"`. Do not do this for
    every row.
-5. **Check eligibility before scoring programs.** Titles do not say who may
+6. **Check eligibility before scoring programs.** Titles do not say who may
    apply. For every posting of type `program` (list them with
    `python3 -m jobagg programs`), and for any posting whose title names a class
    year or cohort, read the real requirements:
@@ -57,7 +71,7 @@ score because the company is prestigious.
    `Eligible. Project due Jan 22 2027, event Feb 18-19 Chicago`. Competitions,
    datathons and trading challenges that are open to the user and lead to
    interviews are high value: score them 8-10.
-6. Write the scores to a file in the session scratchpad, one per line:
+7. Write the scores to a file in the session scratchpad, one per line:
 
    ```
    <id>|<fit>|<reason, 12 words or fewer>
@@ -77,9 +91,9 @@ score because the company is prestigious.
    python3 -m jobagg setfit <path to the file>
    ```
 
-7. Repeat steps 3-6 until the requested tiers have no unranked postings, or
+8. Repeat steps 4-7 until the requested tiers have no unranked postings, or
    the user's limit is reached. `setfit` prints how many remain.
-8. Finish with a short summary: how many were scored, the ten best fits (company,
+9. Finish with a short summary: how many were scored, the ten best fits (company,
    title, fit, reason), and anything surprising, such as a top-tier company with
    only PhD roles open. Remind the user that the dashboard picks the scores up on
    reload.

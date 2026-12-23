@@ -72,13 +72,18 @@ def check(lines, title, grad):
     """Return '' or the reason the posting is closed to someone graduating at `grad` (year, month)."""
     gy, gm = grad
     me = gy * 12 + gm
+    everything = " ".join(lines).lower()
     for s in [title, *lines]:
         low = s.lower()
+        if "$" in s or "/hour" in low or "per hour" in low:
+            continue                                   # pay bands by class year, not a restriction
+        if re.search(r"\b(junior|senior|master|graduate student|all (class )?years)", everything) and "graduat" not in low:
+            continue                                   # the posting welcomes later years too
         if re.search(r"class of\s+20(29|3\d)|\b(freshm[ae]n|sophomores?)\b(?!.*\b(junior|senior|master|graduate students))", low) \
                 and not re.search(r"junior|senior|all (class )?years|any year", low):
-            return "for first-years / sophomores or a later class: " + s[:110]
+            return "For first-years, sophomores or a later class. Posting says: " + s[:180]
         if "second year of study" in low or "second-year students" in low:
-            return "for second-year students: " + s[:110]
+            return "For second-year students. Posting says: " + s[:180]
         if not re.search(r"graduat", low):
             continue
         dates = _dates(s)
@@ -93,9 +98,9 @@ def check(lines, title, grad):
         hi = hi_y * 12 + (hi_m or 12)
         # A December graduate is routinely counted with the following spring's class.
         if lo > me + 6 or (lo_m and lo > me):
-            return "graduation window starts after yours: " + s[:120]
+            return "Wants a later graduating class than Dec 2027. Posting says: " + s[:200]
         if len(dates) >= 2 and hi < me:
-            return "graduation window ends before yours: " + s[:120]
+            return "Wants graduation earlier than Dec 2027. Posting says: " + s[:200]
     return ""
 
 
