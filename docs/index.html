@@ -137,8 +137,8 @@
 <main id="tiers"></main>
 <footer class="foot">
   <p>Intern, new grad and program postings for a hand-picked set of quant, AI and tech companies, pulled from each
-  company's job board and from community lists. Tiers come from five company ratings, weighted
-  prestige &gt; resume value &gt; pay &gt; transferability &gt; work-life balance; location is only a tiebreaker toward
+  company's job board and from community lists. Tiers come from six company ratings, weighted
+  future earning potential &gt; prestige &gt; resume value &gt; starting pay &gt; transferability &gt; work-life balance; location is only a tiebreaker toward
   New York and Chicago. Hover a score to see the ratings behind it. “Your fit” is one person's fit for the role, not a
   judgement of the role. Save, Applied and Hide marks stay in your browser.</p>
   <p><a href="https://github.com/Sonok/Job_Aggregator">Source and ratings on GitHub</a></p>
@@ -214,7 +214,7 @@ function row(j) {
   const levelName = { intern: "Intern", new_grad: "New grad", program: "Program" }[j.level];
   const roleName = Object.fromEntries(ROLES)[j.role] || j.role;
   const tip = j.ratings
-    ? `Prestige ${j.ratings.p} · Resume ${j.ratings.r} · Pay ${j.ratings.pay} · Transferability ${j.ratings.t} · WLB ${j.ratings.w}` +
+    ? `Earning trajectory ${j.ratings.e ?? "–"} · Prestige ${j.ratings.p} · Resume ${j.ratings.r} · Pay ${j.ratings.pay} · Transferability ${j.ratings.t} · WLB ${j.ratings.w}` +
       (j.swe ? ` · swetierlist #${j.swe}` : "")
     : "No ratings for this host";
   const fit = j.fit == null ? "" : `<span title="${esc(j.fit_note || "")}">fit ${j.fit}</span>`;

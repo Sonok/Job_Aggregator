@@ -9,7 +9,7 @@ EVENTS_FILE = ROOT / "events.toml"
 DB_FILE = ROOT / "jobs.db"
 FIT_FILE = ROOT / "fit.json"   # fit scores by posting key, so they survive a fresh database
 
-RATING_KEYS = {"prestige": "p", "resume": "r", "pay": "pay", "transfer": "t", "wlb": "w"}
+RATING_KEYS = {"earning": "e", "prestige": "p", "resume": "r", "pay": "pay", "transfer": "t", "wlb": "w"}
 
 # Places that mark a posting as outside the US (matched as whole words).
 INTL = re.compile(

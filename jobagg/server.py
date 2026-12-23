@@ -46,7 +46,7 @@ def payload():
         j["score"], j["tier"] = cfg.score(ratings, j["region"])
         j["sector"] = (company or {}).get("sector", "quant" if j["source"] == "curated" else "")
         j["swe"] = (company or {}).get("swe")
-        j["ratings"] = {k: ratings.get(k) for k in ("p", "r", "pay", "t", "w")} if ratings and "p" in ratings else None
+        j["ratings"] = {k: ratings.get(k) for k in ("e", "p", "r", "pay", "t", "w")} if ratings and "p" in ratings else None
         if j["source"] == "curated":
             j["note"] = event_notes.get(j["title"], "")
         jobs.append(j)

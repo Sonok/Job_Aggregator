@@ -1,11 +1,13 @@
 # Company list, ratings and job-board sources. Edit freely, then restart the server.
 #
 # Ratings are 1-10 and are opinions, tuned for intern / new grad:
-#   p   = prestige            r = resume value        pay = compensation
+#   e   = earning trajectory: odds of a ~$1M outcome within a few years, through
+#         comp growth (top trading firms, big-tech levels) or equity (AI labs, breakouts)
+#   p   = prestige            r = resume value        pay = starting compensation
 #   t   = transferability     w = work-life balance
-# A company's tier comes from those five ratings. Add  tier = "B"  to a line to
-# pin the tier yourself. Location is scored per posting (see [location]) and
-# only changes the order inside a tier: NYC / Chicago roles float to the top.
+# A company's tier comes from those six ratings. Add  tier = "B"  to a line to
+# pin the tier yourself. Location is scored per posting (see the location table)
+# and only changes the order inside a tier: NYC / Chicago roles float to the top.
 #
 # swe  = rank on swetierlist.com when it was read (2026-12-22), for reference only.
 # src  = where postings are fetched from. Forms:
@@ -16,13 +18,14 @@
 #        only through the community lists (matched by name and aliases).
 # To drop a company, delete its line.
 
-[weights]          # Prestige >> Resume >> Pay >> Transferability >> WLB >> Location
-prestige = 34
-resume = 26
-pay = 20
-transfer = 10
-wlb = 6
-location = 4       # least important: only a tiebreaker toward NYC / Chicago
+[weights]          # Earning trajectory >> Prestige >> Resume >> Pay >> Transferability >> WLB >> Location
+earning = 30
+prestige = 24
+resume = 18
+pay = 14
+transfer = 7
+wlb = 4
+location = 3       # least important: only a tiebreaker toward NYC / Chicago
 
 [location]
 preferred = ["new york", "nyc", "manhattan", "brooklyn", "chicago"]
@@ -38,155 +41,155 @@ D = 0              # safety applications
 
 [companies]
 # ---- Quant / trading ----
-"Optiver"                = { sector = "quant", src = "greenhouse:optiverus", p = 10, r = 9, pay = 10, t = 7, w = 6, swe = 7 }
-"XTX Markets"            = { sector = "quant", src = "greenhouse:xtxmarketstechnologies", p = 10, r = 8, pay = 10, t = 7, w = 7, swe = 17 }
-"Two Sigma"              = { sector = "quant", p = 10, r = 10, pay = 9, t = 9, w = 8, swe = 21 }
-"Point72 / Cubist"       = { sector = "quant", src = "greenhouse:point72", aliases = ["Point72", "Cubist", "Cubist Systematic Strategies"], p = 9, r = 9, pay = 9, t = 7, w = 6, swe = 22 }
-"SIG (Susquehanna)"      = { sector = "quant", aliases = ["SIG", "Susquehanna", "Susquehanna International Group", "Susquehanna International Group (SIG)"], p = 9, r = 9, pay = 9, t = 7, w = 7, swe = 24 }
-"Headlands Technology"   = { sector = "quant", aliases = ["Headlands", "Headlands Technologies", "Headlands Tech"], p = 9, r = 8, pay = 10, t = 7, w = 6, swe = 25 }
-"IMC Trading"            = { sector = "quant", src = "greenhouse:imc", aliases = ["IMC", "IMC Financial Markets"], p = 9, r = 9, pay = 10, t = 7, w = 7, swe = 27 }
-"Arrowstreet Capital"    = { sector = "quant", src = "workday:arrowstreetcapital/wd5/Arrowstreet", aliases = ["Arrowstreet"], p = 8, r = 7, pay = 10, t = 6, w = 8, swe = 30 }
-"AQR Capital"            = { sector = "quant", src = "greenhouse:aqr", aliases = ["AQR", "AQR Capital Management"], p = 8, r = 8, pay = 8, t = 7, w = 7, swe = 41 }
-"Bridgewater"            = { sector = "quant", src = "greenhouse:bridgewater89", aliases = ["Bridgewater Associates"], p = 8, r = 9, pay = 8, t = 7, w = 5, swe = 42 }
-"DRW"                    = { sector = "quant", src = "greenhouse:drweng", p = 8, r = 8, pay = 9, t = 7, w = 7, swe = 43 }
-"Virtu Financial"        = { sector = "quant", src = "greenhouse:virtu", aliases = ["Virtu"], p = 8, r = 8, pay = 8, t = 7, w = 5, swe = 61 }
-"G-Research"             = { sector = "quant", aliases = ["G Research", "GResearch"], p = 8, r = 8, pay = 9, t = 7, w = 7, swe = 68 }
-"Millennium Management"  = { sector = "quant", src = "workday:mlp/wd5/mlpcareers", aliases = ["Millennium"], p = 9, r = 9, pay = 9, t = 7, w = 5, swe = 70 }
-"Aquatic"                = { sector = "quant", src = "greenhouse:aquaticcapitalmanagement", aliases = ["Aquatic Capital", "Aquatic Capital Management"], p = 8, r = 7, pay = 10, t = 6, w = 6, swe = 74 }
-"Walleye Capital"        = { sector = "quant", src = "greenhouse:walleyecapital", aliases = ["Walleye"], p = 7, r = 7, pay = 9, t = 6, w = 5, swe = 76 }
-"Balyasny Asset Management" = { sector = "quant", aliases = ["Balyasny", "BAM"], p = 8, r = 8, pay = 9, t = 7, w = 5, swe = 78 }
-"Flow Traders"           = { sector = "quant", src = "greenhouse:flowtraders", p = 7, r = 7, pay = 8, t = 6, w = 6, swe = 81 }
-"Akuna Capital"          = { sector = "quant", src = "greenhouse:akunacapital", aliases = ["Akuna"], p = 7, r = 7, pay = 8, t = 6, w = 6, swe = 82 }
-"Voleon Group"           = { sector = "quant", src = "ashby:voleon", aliases = ["Voleon", "The Voleon Group"], p = 8, r = 7, pay = 9, t = 7, w = 7, swe = 84 }
-"Man AHL"                = { sector = "quant", src = "greenhouse:mangroup", aliases = ["Man Group"], p = 8, r = 8, pay = 8, t = 7, w = 7, swe = 90 }
-"Old Mission Capital"    = { sector = "quant", aliases = ["Old Mission"], p = 7, r = 6, pay = 9, t = 6, w = 6, swe = 92 }
-"Squarepoint Capital"    = { sector = "quant", src = "greenhouse:squarepointcapital", aliases = ["Squarepoint"], p = 7, r = 7, pay = 9, t = 6, w = 5, swe = 99 }
-"Wolverine Trading"      = { sector = "quant", aliases = ["Wolverine"], p = 7, r = 6, pay = 8, t = 6, w = 7, swe = 129 }
-"Belvedere Trading"      = { sector = "quant", src = "lever:belvederetrading", aliases = ["Belvedere"], p = 6, r = 6, pay = 7, t = 5, w = 6, swe = 132 }
-"Quantlab"               = { sector = "quant", aliases = ["Quantlab Financial"], p = 6, r = 6, pay = 8, t = 5, w = 7, swe = 143 }
-"HAP Capital"            = { sector = "quant", aliases = ["HAP", "HAP Capital Advisors"], p = 6, r = 5, pay = 8, t = 5, w = 6, swe = 153 }
-"WorldQuant"             = { sector = "quant", src = "greenhouse:worldquant", p = 6, r = 7, pay = 6, t = 6, w = 6, swe = 162 }
-"3Red Partners"          = { sector = "quant", src = "greenhouse:3redpartners", aliases = ["3Red"], p = 6, r = 5, pay = 8, t = 5, w = 6, swe = 200 }
-"XR Trading"             = { sector = "quant", p = 6, r = 5, pay = 8, t = 5, w = 6, swe = 211 }
-"Marshall Wace"          = { sector = "quant", src = "greenhouse:marshallwace", p = 8, r = 7, pay = 9, t = 6, w = 6, swe = 216 }
-"Maven"                  = { sector = "quant", aliases = ["Maven Securities"], p = 6, r = 6, pay = 8, t = 5, w = 6, swe = 246 }
-"Da Vinci Trading"       = { sector = "quant", src = "greenhouse:davinciderivatives", aliases = ["Da Vinci", "Da Vinci Derivatives"], p = 7, r = 6, pay = 9, t = 5, w = 6, swe = 266 }
-"Tibra"                  = { sector = "quant", aliases = ["Tibra Capital"], p = 5, r = 5, pay = 7, t = 5, w = 6, swe = 267 }
-"Verition Fund Management" = { sector = "quant", aliases = ["Verition"], p = 7, r = 6, pay = 8, t = 6, w = 5, swe = 283 }
-"Trexquant"              = { sector = "quant", aliases = ["Trexquant Investment"], p = 5, r = 5, pay = 6, t = 5, w = 6, swe = 293 }
-"GSR"                    = { sector = "quant", src = "greenhouse:gsrmarkets", aliases = ["GSR Markets"], p = 5, r = 5, pay = 7, t = 5, w = 5, swe = 310 }
-"DV Trading"             = { sector = "quant", src = "greenhouse:dvtrading", aliases = ["DV"], p = 6, r = 6, pay = 8, t = 5, w = 6, swe = 344 }
-"Amber Group"            = { sector = "quant", src = "lever:ambergroup", p = 4, r = 4, pay = 6, t = 4, w = 5, swe = 377 }
-"Transmarket Group"      = { sector = "quant", src = "greenhouse:transmarketgroup", aliases = ["TransMarket Group", "TMG"], p = 5, r = 5, pay = 7, t = 4, w = 6, swe = 400 }
-"Geneva Trading"         = { sector = "quant", src = "greenhouse:genevatrading", p = 5, r = 5, pay = 7, t = 5, w = 6, swe = 487 }
-"Chicago Trading Company" = { sector = "quant", src = "greenhouse:chicagotrading", aliases = ["CTC"], p = 7, r = 6, pay = 8, t = 6, w = 7, swe = 526 }
-"Qube Research"          = { sector = "quant", src = "greenhouse:quberesearchandtechnologies", aliases = ["Qube Research & Technologies", "QRT"], p = 8, r = 7, pay = 9, t = 6, w = 5, swe = 527 }
-"PEAK6"                  = { sector = "quant", aliases = ["PEAK6 Investments"], p = 6, r = 6, pay = 7, t = 6, w = 6, swe = 670 }
-"Goldman Sachs"          = { sector = "quant", p = 8, r = 9, pay = 6, t = 9, w = 3, swe = 887 }
-"Vatic Labs"             = { sector = "quant", src = "greenhouse:vaticlabs", aliases = ["Vatic", "Vatic Investments"], p = 7, r = 6, pay = 10, t = 5, w = 5 }
-"Ansatz Capital"         = { sector = "quant", src = "lever:ansatzcapital", aliases = ["Ansatz"], p = 6, r = 5, pay = 9, t = 5, w = 6 }
-"Graviton Research Capital" = { sector = "quant", src = "greenhouse:gravitonresearchcapital", aliases = ["Graviton"], p = 6, r = 5, pay = 8, t = 5, w = 4 }
-"Allston Trading"        = { sector = "quant", aliases = ["Allston"], p = 5, r = 4, pay = 7, t = 4, w = 6 }
-"Castleton Commodities"  = { sector = "quant", aliases = ["Castleton Commodities International", "CCI"], p = 5, r = 5, pay = 7, t = 5, w = 6 }
-"Clear Street"           = { sector = "quant", src = "greenhouse:clearstreet", p = 6, r = 6, pay = 7, t = 7, w = 6 }
-"Consolidated Trading"   = { sector = "quant", p = 4, r = 4, pay = 6, t = 4, w = 6 }
-"Eclipse Trading"        = { sector = "quant", src = "greenhouse:eclipsetrading", p = 5, r = 5, pay = 7, t = 5, w = 6 }
-"Epoch Capital"          = { sector = "quant", src = "greenhouse:epochcapital", p = 5, r = 4, pay = 8, t = 4, w = 6 }
-"Gelber Group"           = { sector = "quant", src = "greenhouse:gelbergroup", aliases = ["Gelber"], p = 5, r = 5, pay = 7, t = 5, w = 7 }
-"Kershner Trading Group" = { sector = "quant", aliases = ["Kershner Trading"], p = 3, r = 3, pay = 5, t = 3, w = 6 }
-"Kronos Research"        = { sector = "quant", p = 4, r = 4, pay = 7, t = 4, w = 5 }
-"Mako Trading"           = { sector = "quant", src = "greenhouse:mako", aliases = ["Mako"], p = 6, r = 5, pay = 7, t = 5, w = 6 }
-"Quadeye"                = { sector = "quant", p = 5, r = 4, pay = 8, t = 4, w = 4 }
-"VivCourt Trading"       = { sector = "quant", src = "greenhouse:vivcourt", aliases = ["VivCourt"], p = 5, r = 4, pay = 7, t = 4, w = 6 }
-"Voloridge Investment Management" = { sector = "quant", src = "greenhouse:voloridgeinvestmentmanagement", aliases = ["Voloridge"], p = 6, r = 5, pay = 8, t = 5, w = 6 }
-"WH Trading"             = { sector = "quant", p = 4, r = 4, pay = 7, t = 4, w = 6 }
-"Xantium"                = { sector = "quant", src = "greenhouse:xantium", p = 5, r = 4, pay = 8, t = 4, w = 6 }
-"Ellipsis Labs"          = { sector = "quant", src = "ashby:ellipsislabs", p = 6, r = 5, pay = 8, t = 5, w = 5, swe = 276 }
-"Polymarket"             = { sector = "fintech", src = "ashby:polymarket", p = 8, r = 7, pay = 8, t = 6, w = 4, swe = 35 }
-"Kalshi"                 = { sector = "fintech", src = "ashby:kalshi", p = 8, r = 8, pay = 8, t = 7, w = 4, swe = 50 }
+"Optiver"                = { sector = "quant", src = "greenhouse:optiverus", e = 9, p = 10, r = 9, pay = 10, t = 7, w = 6, swe = 7 }
+"XTX Markets"            = { sector = "quant", src = "greenhouse:xtxmarketstechnologies", e = 10, p = 10, r = 8, pay = 10, t = 7, w = 7, swe = 17 }
+"Two Sigma"              = { sector = "quant", e = 8, p = 10, r = 10, pay = 9, t = 9, w = 8, swe = 21 }
+"Point72 / Cubist"       = { sector = "quant", src = "greenhouse:point72", aliases = ["Point72", "Cubist", "Cubist Systematic Strategies"], e = 8, p = 9, r = 9, pay = 9, t = 7, w = 6, swe = 22 }
+"SIG (Susquehanna)"      = { sector = "quant", aliases = ["SIG", "Susquehanna", "Susquehanna International Group", "Susquehanna International Group (SIG)"], e = 8, p = 9, r = 9, pay = 9, t = 7, w = 7, swe = 24 }
+"Headlands Technology"   = { sector = "quant", aliases = ["Headlands", "Headlands Technologies", "Headlands Tech"], e = 10, p = 9, r = 8, pay = 10, t = 7, w = 6, swe = 25 }
+"IMC Trading"            = { sector = "quant", src = "greenhouse:imc", aliases = ["IMC", "IMC Financial Markets"], e = 9, p = 9, r = 9, pay = 10, t = 7, w = 7, swe = 27 }
+"Arrowstreet Capital"    = { sector = "quant", src = "workday:arrowstreetcapital/wd5/Arrowstreet", aliases = ["Arrowstreet"], e = 8, p = 8, r = 7, pay = 10, t = 6, w = 8, swe = 30 }
+"AQR Capital"            = { sector = "quant", src = "greenhouse:aqr", aliases = ["AQR", "AQR Capital Management"], e = 6, p = 8, r = 8, pay = 8, t = 7, w = 7, swe = 41 }
+"Bridgewater"            = { sector = "quant", src = "greenhouse:bridgewater89", aliases = ["Bridgewater Associates"], e = 6, p = 8, r = 9, pay = 8, t = 7, w = 5, swe = 42 }
+"DRW"                    = { sector = "quant", src = "greenhouse:drweng", e = 8, p = 8, r = 8, pay = 9, t = 7, w = 7, swe = 43 }
+"Virtu Financial"        = { sector = "quant", src = "greenhouse:virtu", aliases = ["Virtu"], e = 6, p = 8, r = 8, pay = 8, t = 7, w = 5, swe = 61 }
+"G-Research"             = { sector = "quant", aliases = ["G Research", "GResearch"], e = 8, p = 8, r = 8, pay = 9, t = 7, w = 7, swe = 68 }
+"Millennium Management"  = { sector = "quant", src = "workday:mlp/wd5/mlpcareers", aliases = ["Millennium"], e = 8, p = 9, r = 9, pay = 9, t = 7, w = 5, swe = 70 }
+"Aquatic"                = { sector = "quant", src = "greenhouse:aquaticcapitalmanagement", aliases = ["Aquatic Capital", "Aquatic Capital Management"], e = 9, p = 8, r = 7, pay = 10, t = 6, w = 6, swe = 74 }
+"Walleye Capital"        = { sector = "quant", src = "greenhouse:walleyecapital", aliases = ["Walleye"], e = 7, p = 7, r = 7, pay = 9, t = 6, w = 5, swe = 76 }
+"Balyasny Asset Management" = { sector = "quant", aliases = ["Balyasny", "BAM"], e = 8, p = 8, r = 8, pay = 9, t = 7, w = 5, swe = 78 }
+"Flow Traders"           = { sector = "quant", src = "greenhouse:flowtraders", e = 6, p = 7, r = 7, pay = 8, t = 6, w = 6, swe = 81 }
+"Akuna Capital"          = { sector = "quant", src = "greenhouse:akunacapital", aliases = ["Akuna"], e = 6, p = 7, r = 7, pay = 8, t = 6, w = 6, swe = 82 }
+"Voleon Group"           = { sector = "quant", src = "ashby:voleon", aliases = ["Voleon", "The Voleon Group"], e = 7, p = 8, r = 7, pay = 9, t = 7, w = 7, swe = 84 }
+"Man AHL"                = { sector = "quant", src = "greenhouse:mangroup", aliases = ["Man Group"], e = 6, p = 8, r = 8, pay = 8, t = 7, w = 7, swe = 90 }
+"Old Mission Capital"    = { sector = "quant", aliases = ["Old Mission"], e = 7, p = 7, r = 6, pay = 9, t = 6, w = 6, swe = 92 }
+"Squarepoint Capital"    = { sector = "quant", src = "greenhouse:squarepointcapital", aliases = ["Squarepoint"], e = 7, p = 7, r = 7, pay = 9, t = 6, w = 5, swe = 99 }
+"Wolverine Trading"      = { sector = "quant", aliases = ["Wolverine"], e = 6, p = 7, r = 6, pay = 8, t = 6, w = 7, swe = 129 }
+"Belvedere Trading"      = { sector = "quant", src = "lever:belvederetrading", aliases = ["Belvedere"], e = 5, p = 6, r = 6, pay = 7, t = 5, w = 6, swe = 132 }
+"Quantlab"               = { sector = "quant", aliases = ["Quantlab Financial"], e = 6, p = 6, r = 6, pay = 8, t = 5, w = 7, swe = 143 }
+"HAP Capital"            = { sector = "quant", aliases = ["HAP", "HAP Capital Advisors"], e = 6, p = 6, r = 5, pay = 8, t = 5, w = 6, swe = 153 }
+"WorldQuant"             = { sector = "quant", src = "greenhouse:worldquant", e = 4, p = 6, r = 7, pay = 6, t = 6, w = 6, swe = 162 }
+"3Red Partners"          = { sector = "quant", src = "greenhouse:3redpartners", aliases = ["3Red"], e = 6, p = 6, r = 5, pay = 8, t = 5, w = 6, swe = 200 }
+"XR Trading"             = { sector = "quant", e = 6, p = 6, r = 5, pay = 8, t = 5, w = 6, swe = 211 }
+"Marshall Wace"          = { sector = "quant", src = "greenhouse:marshallwace", e = 7, p = 8, r = 7, pay = 9, t = 6, w = 6, swe = 216 }
+"Maven"                  = { sector = "quant", aliases = ["Maven Securities"], e = 6, p = 6, r = 6, pay = 8, t = 5, w = 6, swe = 246 }
+"Da Vinci Trading"       = { sector = "quant", src = "greenhouse:davinciderivatives", aliases = ["Da Vinci", "Da Vinci Derivatives"], e = 7, p = 7, r = 6, pay = 9, t = 5, w = 6, swe = 266 }
+"Tibra"                  = { sector = "quant", aliases = ["Tibra Capital"], e = 5, p = 5, r = 5, pay = 7, t = 5, w = 6, swe = 267 }
+"Verition Fund Management" = { sector = "quant", aliases = ["Verition"], e = 7, p = 7, r = 6, pay = 8, t = 6, w = 5, swe = 283 }
+"Trexquant"              = { sector = "quant", aliases = ["Trexquant Investment"], e = 4, p = 5, r = 5, pay = 6, t = 5, w = 6, swe = 293 }
+"GSR"                    = { sector = "quant", src = "greenhouse:gsrmarkets", aliases = ["GSR Markets"], e = 5, p = 5, r = 5, pay = 7, t = 5, w = 5, swe = 310 }
+"DV Trading"             = { sector = "quant", src = "greenhouse:dvtrading", aliases = ["DV"], e = 7, p = 6, r = 6, pay = 8, t = 5, w = 6, swe = 344 }
+"Amber Group"            = { sector = "quant", src = "lever:ambergroup", e = 4, p = 4, r = 4, pay = 6, t = 4, w = 5, swe = 377 }
+"Transmarket Group"      = { sector = "quant", src = "greenhouse:transmarketgroup", aliases = ["TransMarket Group", "TMG"], e = 5, p = 5, r = 5, pay = 7, t = 4, w = 6, swe = 400 }
+"Geneva Trading"         = { sector = "quant", src = "greenhouse:genevatrading", e = 5, p = 5, r = 5, pay = 7, t = 5, w = 6, swe = 487 }
+"Chicago Trading Company" = { sector = "quant", src = "greenhouse:chicagotrading", aliases = ["CTC"], e = 7, p = 7, r = 6, pay = 8, t = 6, w = 7, swe = 526 }
+"Qube Research"          = { sector = "quant", src = "greenhouse:quberesearchandtechnologies", aliases = ["Qube Research & Technologies", "QRT"], e = 8, p = 8, r = 7, pay = 9, t = 6, w = 5, swe = 527 }
+"PEAK6"                  = { sector = "quant", aliases = ["PEAK6 Investments"], e = 5, p = 6, r = 6, pay = 7, t = 6, w = 6, swe = 670 }
+"Goldman Sachs"          = { sector = "quant", e = 5, p = 8, r = 9, pay = 6, t = 9, w = 3, swe = 887 }
+"Vatic Labs"             = { sector = "quant", src = "greenhouse:vaticlabs", aliases = ["Vatic", "Vatic Investments"], e = 9, p = 7, r = 6, pay = 10, t = 5, w = 5 }
+"Ansatz Capital"         = { sector = "quant", src = "lever:ansatzcapital", aliases = ["Ansatz"], e = 7, p = 6, r = 5, pay = 9, t = 5, w = 6 }
+"Graviton Research Capital" = { sector = "quant", src = "greenhouse:gravitonresearchcapital", aliases = ["Graviton"], e = 6, p = 6, r = 5, pay = 8, t = 5, w = 4 }
+"Allston Trading"        = { sector = "quant", aliases = ["Allston"], e = 4, p = 5, r = 4, pay = 7, t = 4, w = 6 }
+"Castleton Commodities"  = { sector = "quant", aliases = ["Castleton Commodities International", "CCI"], e = 5, p = 5, r = 5, pay = 7, t = 5, w = 6 }
+"Clear Street"           = { sector = "quant", src = "greenhouse:clearstreet", e = 5, p = 6, r = 6, pay = 7, t = 7, w = 6 }
+"Consolidated Trading"   = { sector = "quant", e = 4, p = 4, r = 4, pay = 6, t = 4, w = 6 }
+"Eclipse Trading"        = { sector = "quant", src = "greenhouse:eclipsetrading", e = 5, p = 5, r = 5, pay = 7, t = 5, w = 6 }
+"Epoch Capital"          = { sector = "quant", src = "greenhouse:epochcapital", e = 5, p = 5, r = 4, pay = 8, t = 4, w = 6 }
+"Gelber Group"           = { sector = "quant", src = "greenhouse:gelbergroup", aliases = ["Gelber"], e = 5, p = 5, r = 5, pay = 7, t = 5, w = 7 }
+"Kershner Trading Group" = { sector = "quant", aliases = ["Kershner Trading"], e = 3, p = 3, r = 3, pay = 5, t = 3, w = 6 }
+"Kronos Research"        = { sector = "quant", e = 5, p = 4, r = 4, pay = 7, t = 4, w = 5 }
+"Mako Trading"           = { sector = "quant", src = "greenhouse:mako", aliases = ["Mako"], e = 5, p = 6, r = 5, pay = 7, t = 5, w = 6 }
+"Quadeye"                = { sector = "quant", e = 6, p = 5, r = 4, pay = 8, t = 4, w = 4 }
+"VivCourt Trading"       = { sector = "quant", src = "greenhouse:vivcourt", aliases = ["VivCourt"], e = 5, p = 5, r = 4, pay = 7, t = 4, w = 6 }
+"Voloridge Investment Management" = { sector = "quant", src = "greenhouse:voloridgeinvestmentmanagement", aliases = ["Voloridge"], e = 6, p = 6, r = 5, pay = 8, t = 5, w = 6 }
+"WH Trading"             = { sector = "quant", e = 4, p = 4, r = 4, pay = 7, t = 4, w = 6 }
+"Xantium"                = { sector = "quant", src = "greenhouse:xantium", e = 5, p = 5, r = 4, pay = 8, t = 4, w = 6 }
+"Ellipsis Labs"          = { sector = "quant", src = "ashby:ellipsislabs", e = 6, p = 6, r = 5, pay = 8, t = 5, w = 5, swe = 276 }
+"Polymarket"             = { sector = "fintech", src = "ashby:polymarket", e = 7, p = 8, r = 7, pay = 8, t = 6, w = 4, swe = 35 }
+"Kalshi"                 = { sector = "fintech", src = "ashby:kalshi", e = 7, p = 8, r = 8, pay = 8, t = 7, w = 4, swe = 50 }
 
 # ---- AI labs / AI companies ----
-"Anthropic"              = { sector = "ai", src = "greenhouse:anthropic", p = 10, r = 10, pay = 10, t = 9, w = 6, swe = 1 }
-"OpenAI"                 = { sector = "ai", src = "ashby:openai", p = 10, r = 10, pay = 10, t = 9, w = 4, swe = 2 }
-"a16z"                   = { sector = "vc", src = "greenhouse:a16z", aliases = ["Andreessen Horowitz", "a16z crypto"], tier = "A", p = 8, r = 8, pay = 7, t = 8, w = 5 }
-"Thinking Machines Lab"  = { sector = "ai", src = "ashby:thinkingmachines", aliases = ["Thinking Machines"], p = 10, r = 9, pay = 10, t = 8, w = 4, swe = 8 }
-"Etched"                 = { sector = "ai", src = "ashby:etched", aliases = ["Etched.ai"], p = 8, r = 7, pay = 8, t = 6, w = 3, swe = 13 }
-"Modal"                  = { sector = "ai", src = "ashby:modal", aliases = ["Modal Labs"], p = 9, r = 8, pay = 9, t = 8, w = 5, swe = 14 }
-"Cognition (Devin)"      = { sector = "ai", src = "ashby:cognition", aliases = ["Cognition", "Cognition AI", "Cognition Labs"], p = 9, r = 9, pay = 10, t = 8, w = 2, swe = 15 }
-"Physical Intelligence (PI)" = { sector = "ai", src = "ashby:physicalintelligence", aliases = ["Physical Intelligence"], p = 9, r = 9, pay = 9, t = 7, w = 4, swe = 20 }
-"Together AI"            = { sector = "ai", src = "greenhouse:togetherai", aliases = ["Together"], p = 7, r = 7, pay = 8, t = 8, w = 5, swe = 79 }
-"Harvey"                 = { sector = "ai", src = "ashby:harvey", aliases = ["Harvey AI"], p = 8, r = 8, pay = 9, t = 7, w = 4, swe = 87 }
-"Decagon"                = { sector = "ai", src = "ashby:decagon", p = 8, r = 7, pay = 9, t = 7, w = 3, swe = 91 }
-"ElevenLabs"             = { sector = "ai", src = "ashby:elevenlabs", p = 8, r = 8, pay = 8, t = 8, w = 5, swe = 93 }
-"Sierra"                 = { sector = "ai", src = "ashby:sierra", aliases = ["Sierra AI"], p = 8, r = 8, pay = 9, t = 7, w = 4, swe = 95 }
-"Perplexity AI"          = { sector = "ai", src = "ashby:perplexity", aliases = ["Perplexity"], p = 8, r = 8, pay = 9, t = 8, w = 4, swe = 111 }
-"Scale AI"               = { sector = "ai", src = "greenhouse:scaleai", aliases = ["Scale"], p = 7, r = 8, pay = 8, t = 8, w = 3, swe = 112 }
-"Midjourney"             = { sector = "ai", src = "ashby:midjourney", p = 8, r = 7, pay = 9, t = 7, w = 6, swe = 125 }
-"Groq"                   = { sector = "ai", p = 7, r = 7, pay = 7, t = 7, w = 5, swe = 134 }
-"Cerebras"               = { sector = "ai", src = "ashby:cerebras", aliases = ["Cerebras Systems"], p = 7, r = 7, pay = 7, t = 7, w = 5, swe = 139 }
-"Runway"                 = { sector = "ai", src = "ashby:runway", aliases = ["Runway ML", "RunwayML"], p = 7, r = 7, pay = 8, t = 7, w = 6, swe = 145 }
-"Microsoft Research"     = { sector = "ai", aliases = ["Microsoft"], p = 9, r = 10, pay = 7, t = 9, w = 9, swe = 149 }
-"Reflection AI"          = { sector = "ai", src = "ashby:reflectionai", aliases = ["Reflection"], p = 8, r = 7, pay = 9, t = 7, w = 4, swe = 155 }
-"Liquid AI"              = { sector = "ai", src = "ashby:liquid-ai", p = 6, r = 6, pay = 7, t = 6, w = 5, swe = 161 }
-"Mistral AI"             = { sector = "ai", aliases = ["Mistral"], p = 8, r = 8, pay = 6, t = 8, w = 5, swe = 166 }
-"Anyscale"               = { sector = "ai", src = "ashby:anyscale", p = 7, r = 7, pay = 8, t = 8, w = 6, swe = 281 }
-"Character.ai"           = { sector = "ai", src = "ashby:character", aliases = ["Character AI", "Character.AI", "Character"], p = 6, r = 6, pay = 8, t = 7, w = 5, swe = 343 }
-"Glean"                  = { sector = "ai", src = "greenhouse:gleanwork", p = 7, r = 7, pay = 8, t = 8, w = 6, swe = 352 }
-"Hugging Face"           = { sector = "ai", src = "workable:huggingface", aliases = ["HuggingFace"], p = 8, r = 8, pay = 6, t = 8, w = 8, swe = 384 }
-"Cohere"                 = { sector = "ai", src = "ashby:cohere", p = 7, r = 7, pay = 7, t = 8, w = 6, swe = 440 }
-"Poolside"               = { sector = "ai", src = "ashby:poolside", aliases = ["Poolside AI"], p = 6, r = 5, pay = 7, t = 6, w = 5, swe = 482 }
-"Lambda Labs"            = { sector = "ai", src = "ashby:lambda", aliases = ["Lambda"], p = 6, r = 6, pay = 7, t = 7, w = 6, swe = 1228 }
-"Cursor"                 = { sector = "ai", aliases = ["Anysphere", "Cursor (Anysphere)"], p = 10, r = 9, pay = 9, t = 9, w = 3 }
-"xAI"                    = { sector = "ai", p = 9, r = 9, pay = 9, t = 8, w = 1 }
-"Weights & Biases"       = { sector = "ai", aliases = ["Weights and Biases", "W&B"], p = 6, r = 7, pay = 7, t = 8, w = 7 }
+"Anthropic"              = { sector = "ai", src = "greenhouse:anthropic", e = 10, p = 10, r = 10, pay = 10, t = 9, w = 6, swe = 1 }
+"OpenAI"                 = { sector = "ai", src = "ashby:openai", e = 10, p = 10, r = 10, pay = 10, t = 9, w = 4, swe = 2 }
+"a16z"                   = { sector = "vc", src = "greenhouse:a16z", aliases = ["Andreessen Horowitz", "a16z crypto"], tier = "A", e = 6, p = 8, r = 8, pay = 7, t = 8, w = 5 }
+"Thinking Machines Lab"  = { sector = "ai", src = "ashby:thinkingmachines", aliases = ["Thinking Machines"], e = 9, p = 10, r = 9, pay = 10, t = 8, w = 4, swe = 8 }
+"Etched"                 = { sector = "ai", src = "ashby:etched", aliases = ["Etched.ai"], e = 7, p = 8, r = 7, pay = 8, t = 6, w = 3, swe = 13 }
+"Modal"                  = { sector = "ai", src = "ashby:modal", aliases = ["Modal Labs"], e = 8, p = 9, r = 8, pay = 9, t = 8, w = 5, swe = 14 }
+"Cognition (Devin)"      = { sector = "ai", src = "ashby:cognition", aliases = ["Cognition", "Cognition AI", "Cognition Labs"], e = 9, p = 9, r = 9, pay = 10, t = 8, w = 2, swe = 15 }
+"Physical Intelligence (PI)" = { sector = "ai", src = "ashby:physicalintelligence", aliases = ["Physical Intelligence"], e = 8, p = 9, r = 9, pay = 9, t = 7, w = 4, swe = 20 }
+"Together AI"            = { sector = "ai", src = "greenhouse:togetherai", aliases = ["Together"], e = 7, p = 7, r = 7, pay = 8, t = 8, w = 5, swe = 79 }
+"Harvey"                 = { sector = "ai", src = "ashby:harvey", aliases = ["Harvey AI"], e = 8, p = 8, r = 8, pay = 9, t = 7, w = 4, swe = 87 }
+"Decagon"                = { sector = "ai", src = "ashby:decagon", e = 8, p = 8, r = 7, pay = 9, t = 7, w = 3, swe = 91 }
+"ElevenLabs"             = { sector = "ai", src = "ashby:elevenlabs", e = 8, p = 8, r = 8, pay = 8, t = 8, w = 5, swe = 93 }
+"Sierra"                 = { sector = "ai", src = "ashby:sierra", aliases = ["Sierra AI"], e = 8, p = 8, r = 8, pay = 9, t = 7, w = 4, swe = 95 }
+"Perplexity AI"          = { sector = "ai", src = "ashby:perplexity", aliases = ["Perplexity"], e = 8, p = 8, r = 8, pay = 9, t = 8, w = 4, swe = 111 }
+"Scale AI"               = { sector = "ai", src = "greenhouse:scaleai", aliases = ["Scale"], e = 6, p = 7, r = 8, pay = 8, t = 8, w = 3, swe = 112 }
+"Midjourney"             = { sector = "ai", src = "ashby:midjourney", e = 7, p = 8, r = 7, pay = 9, t = 7, w = 6, swe = 125 }
+"Groq"                   = { sector = "ai", e = 6, p = 7, r = 7, pay = 7, t = 7, w = 5, swe = 134 }
+"Cerebras"               = { sector = "ai", src = "ashby:cerebras", aliases = ["Cerebras Systems"], e = 7, p = 7, r = 7, pay = 7, t = 7, w = 5, swe = 139 }
+"Runway"                 = { sector = "ai", src = "ashby:runway", aliases = ["Runway ML", "RunwayML"], e = 6, p = 7, r = 7, pay = 8, t = 7, w = 6, swe = 145 }
+"Microsoft Research"     = { sector = "ai", aliases = ["Microsoft"], e = 6, p = 9, r = 10, pay = 7, t = 9, w = 9, swe = 149 }
+"Reflection AI"          = { sector = "ai", src = "ashby:reflectionai", aliases = ["Reflection"], e = 8, p = 8, r = 7, pay = 9, t = 7, w = 4, swe = 155 }
+"Liquid AI"              = { sector = "ai", src = "ashby:liquid-ai", e = 5, p = 6, r = 6, pay = 7, t = 6, w = 5, swe = 161 }
+"Mistral AI"             = { sector = "ai", aliases = ["Mistral"], e = 7, p = 8, r = 8, pay = 6, t = 8, w = 5, swe = 166 }
+"Anyscale"               = { sector = "ai", src = "ashby:anyscale", e = 6, p = 7, r = 7, pay = 8, t = 8, w = 6, swe = 281 }
+"Character.ai"           = { sector = "ai", src = "ashby:character", aliases = ["Character AI", "Character.AI", "Character"], e = 5, p = 6, r = 6, pay = 8, t = 7, w = 5, swe = 343 }
+"Glean"                  = { sector = "ai", src = "greenhouse:gleanwork", e = 7, p = 7, r = 7, pay = 8, t = 8, w = 6, swe = 352 }
+"Hugging Face"           = { sector = "ai", src = "workable:huggingface", aliases = ["HuggingFace"], e = 6, p = 8, r = 8, pay = 6, t = 8, w = 8, swe = 384 }
+"Cohere"                 = { sector = "ai", src = "ashby:cohere", e = 6, p = 7, r = 7, pay = 7, t = 8, w = 6, swe = 440 }
+"Poolside"               = { sector = "ai", src = "ashby:poolside", aliases = ["Poolside AI"], e = 5, p = 6, r = 5, pay = 7, t = 6, w = 5, swe = 482 }
+"Lambda Labs"            = { sector = "ai", src = "ashby:lambda", aliases = ["Lambda"], e = 6, p = 6, r = 6, pay = 7, t = 7, w = 6, swe = 1228 }
+"Cursor"                 = { sector = "ai", aliases = ["Anysphere", "Cursor (Anysphere)"], e = 10, p = 10, r = 9, pay = 9, t = 9, w = 3 }
+"xAI"                    = { sector = "ai", e = 9, p = 9, r = 9, pay = 9, t = 8, w = 1 }
+"Weights & Biases"       = { sector = "ai", aliases = ["Weights and Biases", "W&B"], e = 5, p = 6, r = 7, pay = 7, t = 8, w = 7 }
 
 # ---- Robotics / autonomy / hard tech ----
-"SpaceX"                 = { sector = "hardtech", src = "greenhouse:spacex", p = 9, r = 9, pay = 6, t = 8, w = 1, swe = 32 }
-"Applied Intuition"      = { sector = "hardtech", src = "ashby:applied", p = 8, r = 8, pay = 9, t = 8, w = 3, swe = 38 }
-"Waymo"                  = { sector = "hardtech", src = "greenhouse:waymo", p = 9, r = 9, pay = 9, t = 8, w = 7, swe = 45 }
-"Anduril"                = { sector = "hardtech", src = "greenhouse:andurilindustries", aliases = ["Anduril Industries"], p = 8, r = 8, pay = 8, t = 7, w = 3, swe = 56 }
-"Zoox"                   = { sector = "hardtech", src = "lever:zoox", p = 7, r = 7, pay = 8, t = 7, w = 6, swe = 107 }
-"Nuro"                   = { sector = "hardtech", src = "greenhouse:nuro", p = 7, r = 7, pay = 8, t = 7, w = 6, swe = 115 }
-"Neuralink"              = { sector = "hardtech", src = "greenhouse:neuralink", p = 8, r = 8, pay = 6, t = 6, w = 1, swe = 119 }
-"Figure AI"              = { sector = "hardtech", src = "greenhouse:figureai", aliases = ["Figure"], p = 7, r = 7, pay = 7, t = 6, w = 2, swe = 159 }
-"Tesla Autopilot"        = { sector = "hardtech", aliases = ["Tesla"], p = 8, r = 9, pay = 6, t = 8, w = 2, swe = 212 }
-"Boston Dynamics"        = { sector = "hardtech", src = "workday:bostondynamics/wd1/Boston_Dynamics", p = 8, r = 8, pay = 6, t = 6, w = 7, swe = 270 }
-"Shield AI"              = { sector = "hardtech", src = "lever:shieldai", p = 6, r = 6, pay = 7, t = 6, w = 4, swe = 311 }
+"SpaceX"                 = { sector = "hardtech", src = "greenhouse:spacex", e = 7, p = 9, r = 9, pay = 6, t = 8, w = 1, swe = 32 }
+"Applied Intuition"      = { sector = "hardtech", src = "ashby:applied", e = 8, p = 8, r = 8, pay = 9, t = 8, w = 3, swe = 38 }
+"Waymo"                  = { sector = "hardtech", src = "greenhouse:waymo", e = 7, p = 9, r = 9, pay = 9, t = 8, w = 7, swe = 45 }
+"Anduril"                = { sector = "hardtech", src = "greenhouse:andurilindustries", aliases = ["Anduril Industries"], e = 8, p = 8, r = 8, pay = 8, t = 7, w = 3, swe = 56 }
+"Zoox"                   = { sector = "hardtech", src = "lever:zoox", e = 5, p = 7, r = 7, pay = 8, t = 7, w = 6, swe = 107 }
+"Nuro"                   = { sector = "hardtech", src = "greenhouse:nuro", e = 5, p = 7, r = 7, pay = 8, t = 7, w = 6, swe = 115 }
+"Neuralink"              = { sector = "hardtech", src = "greenhouse:neuralink", e = 6, p = 8, r = 8, pay = 6, t = 6, w = 1, swe = 119 }
+"Figure AI"              = { sector = "hardtech", src = "greenhouse:figureai", aliases = ["Figure"], e = 6, p = 7, r = 7, pay = 7, t = 6, w = 2, swe = 159 }
+"Tesla Autopilot"        = { sector = "hardtech", aliases = ["Tesla"], e = 6, p = 8, r = 9, pay = 6, t = 8, w = 2, swe = 212 }
+"Boston Dynamics"        = { sector = "hardtech", src = "workday:bostondynamics/wd1/Boston_Dynamics", e = 4, p = 8, r = 8, pay = 6, t = 6, w = 7, swe = 270 }
+"Shield AI"              = { sector = "hardtech", src = "lever:shieldai", e = 5, p = 6, r = 6, pay = 7, t = 6, w = 4, swe = 311 }
 
 # ---- Tech / fintech ----
-"Amazon / AWS"           = { sector = "tech", src = "amazon:", aliases = ["Amazon", "AWS", "Amazon Web Services", "Amazon Web Services (AWS)"], tier = "B", p = 7, r = 8, pay = 8, t = 9, w = 4 }
-"Shopify"                = { sector = "tech", tier = "B", p = 7, r = 7, pay = 7, t = 8, w = 7 }
-"Databricks"             = { sector = "tech", src = "greenhouse:databricks", p = 9, r = 9, pay = 10, t = 9, w = 5, swe = 36 }
-"Ramp"                   = { sector = "fintech", src = "ashby:ramp", p = 9, r = 9, pay = 9, t = 8, w = 3, swe = 37 }
-"Snowflake"              = { sector = "tech", src = "ashby:snowflake", p = 8, r = 8, pay = 9, t = 9, w = 5, swe = 40 }
-"Vercel"                 = { sector = "tech", src = "greenhouse:vercel", p = 8, r = 8, pay = 8, t = 8, w = 6, swe = 46 }
-"Palantir"               = { sector = "tech", src = "lever:palantir", aliases = ["Palantir Technologies"], p = 9, r = 9, pay = 8, t = 8, w = 4, swe = 51 }
-"Stripe"                 = { sector = "fintech", src = "greenhouse:stripe", p = 9, r = 10, pay = 9, t = 9, w = 5, swe = 59 }
-"Meta"                   = { sector = "tech", p = 9, r = 10, pay = 10, t = 10, w = 5, swe = 60 }
-"Google"                 = { sector = "tech", p = 9, r = 10, pay = 9, t = 10, w = 9, swe = 62 }
-"Nvidia"                 = { sector = "tech", src = "workday:nvidia/wd5/NVIDIAExternalCareerSite", p = 10, r = 10, pay = 9, t = 9, w = 5, swe = 63 }
-"Datadog"                = { sector = "tech", src = "greenhouse:datadog", p = 8, r = 8, pay = 8, t = 9, w = 7, swe = 64 }
-"Netflix"                = { sector = "tech", src = "eightfold:explore.jobs.netflix.net|netflix.com", p = 9, r = 10, pay = 10, t = 9, w = 6, swe = 67 }
-"Roblox"                 = { sector = "tech", src = "greenhouse:roblox", p = 7, r = 8, pay = 10, t = 8, w = 7, swe = 85 }
-"Airbnb"                 = { sector = "tech", src = "greenhouse:airbnb", p = 8, r = 9, pay = 9, t = 9, w = 8, swe = 96 }
-"Notion"                 = { sector = "tech", src = "ashby:notion", p = 8, r = 8, pay = 9, t = 9, w = 7, swe = 98 }
-"Snap"                   = { sector = "tech", src = "workday:snapchat/wd1/snap", aliases = ["Snap Inc.", "Snap Inc", "Snapchat"], p = 7, r = 8, pay = 9, t = 8, w = 7, swe = 104 }
-"Coinbase"               = { sector = "fintech", src = "greenhouse:coinbase", p = 7, r = 7, pay = 9, t = 7, w = 5, swe = 105 }
-"Figma"                  = { sector = "tech", src = "greenhouse:figma", p = 8, r = 9, pay = 9, t = 9, w = 7, swe = 109 }
-"Linear"                 = { sector = "tech", src = "ashby:linear", p = 8, r = 7, pay = 8, t = 8, w = 7, swe = 110 }
-"Robinhood"              = { sector = "fintech", src = "greenhouse:robinhood", p = 7, r = 8, pay = 9, t = 8, w = 6, swe = 113 }
-"LinkedIn"               = { sector = "tech", p = 7, r = 8, pay = 9, t = 9, w = 9, swe = 114 }
-"Replit"                 = { sector = "tech", src = "ashby:replit", p = 7, r = 7, pay = 8, t = 8, w = 5, swe = 116 }
-"Plaid"                  = { sector = "fintech", src = "ashby:plaid", p = 7, r = 8, pay = 9, t = 8, w = 7, swe = 122 }
-"Block (Square)"         = { sector = "fintech", src = "greenhouse:block", aliases = ["Block", "Square", "Cash App"], p = 6, r = 7, pay = 7, t = 8, w = 7, swe = 184 }
-"Bloomberg"              = { sector = "tech", p = 7, r = 8, pay = 8, t = 8, w = 8, swe = 195 }
-"Rippling"               = { sector = "tech", src = "rippling:rippling", p = 7, r = 8, pay = 8, t = 8, w = 2, swe = 201 }
-"Sigma Computing"        = { sector = "tech", src = "greenhouse:sigmacomputing", aliases = ["Sigma"], p = 5, r = 6, pay = 8, t = 7, w = 7, swe = 234 }
-"ByteDance / TikTok"     = { sector = "tech", aliases = ["ByteDance", "TikTok"], p = 7, r = 8, pay = 9, t = 8, w = 2, swe = 272 }
-"Revolut"                = { sector = "fintech", p = 5, r = 6, pay = 5, t = 7, w = 2, swe = 351 }
-"AppLovin"               = { sector = "tech", src = "greenhouse:applovin", p = 6, r = 6, pay = 9, t = 7, w = 3, swe = 388 }
-"Pinterest"              = { sector = "tech", src = "greenhouse:pinterest", p = 6, r = 7, pay = 9, t = 8, w = 9, swe = 418 }
-"Brex"                   = { sector = "fintech", src = "greenhouse:brex", p = 6, r = 7, pay = 8, t = 8, w = 5, swe = 512 }
-"Nubank"                 = { sector = "fintech", src = "ashby:nubank", p = 6, r = 6, pay = 6, t = 7, w = 7, swe = 592 }
-"Chime"                  = { sector = "fintech", src = "greenhouse:chime", p = 5, r = 6, pay = 8, t = 7, w = 7, swe = 692 }
-"Gemini"                 = { sector = "fintech", src = "greenhouse:gemini", p = 4, r = 5, pay = 7, t = 6, w = 5, swe = 983 }
+"Amazon / AWS"           = { sector = "tech", src = "amazon:", aliases = ["Amazon", "AWS", "Amazon Web Services", "Amazon Web Services (AWS)"], tier = "B", e = 6, p = 7, r = 8, pay = 8, t = 9, w = 4 }
+"Shopify"                = { sector = "tech", tier = "B", e = 5, p = 7, r = 7, pay = 7, t = 8, w = 7 }
+"Databricks"             = { sector = "tech", src = "greenhouse:databricks", e = 9, p = 9, r = 9, pay = 10, t = 9, w = 5, swe = 36 }
+"Ramp"                   = { sector = "fintech", src = "ashby:ramp", e = 8, p = 9, r = 9, pay = 9, t = 8, w = 3, swe = 37 }
+"Snowflake"              = { sector = "tech", src = "ashby:snowflake", e = 7, p = 8, r = 8, pay = 9, t = 9, w = 5, swe = 40 }
+"Vercel"                 = { sector = "tech", src = "greenhouse:vercel", e = 7, p = 8, r = 8, pay = 8, t = 8, w = 6, swe = 46 }
+"Palantir"               = { sector = "tech", src = "lever:palantir", aliases = ["Palantir Technologies"], e = 8, p = 9, r = 9, pay = 8, t = 8, w = 4, swe = 51 }
+"Stripe"                 = { sector = "fintech", src = "greenhouse:stripe", e = 8, p = 9, r = 10, pay = 9, t = 9, w = 5, swe = 59 }
+"Meta"                   = { sector = "tech", e = 9, p = 9, r = 10, pay = 10, t = 10, w = 5, swe = 60 }
+"Google"                 = { sector = "tech", e = 8, p = 9, r = 10, pay = 9, t = 10, w = 9, swe = 62 }
+"Nvidia"                 = { sector = "tech", src = "workday:nvidia/wd5/NVIDIAExternalCareerSite", e = 9, p = 10, r = 10, pay = 9, t = 9, w = 5, swe = 63 }
+"Datadog"                = { sector = "tech", src = "greenhouse:datadog", e = 7, p = 8, r = 8, pay = 8, t = 9, w = 7, swe = 64 }
+"Netflix"                = { sector = "tech", src = "eightfold:explore.jobs.netflix.net|netflix.com", e = 9, p = 9, r = 10, pay = 10, t = 9, w = 6, swe = 67 }
+"Roblox"                 = { sector = "tech", src = "greenhouse:roblox", e = 7, p = 7, r = 8, pay = 10, t = 8, w = 7, swe = 85 }
+"Airbnb"                 = { sector = "tech", src = "greenhouse:airbnb", e = 7, p = 8, r = 9, pay = 9, t = 9, w = 8, swe = 96 }
+"Notion"                 = { sector = "tech", src = "ashby:notion", e = 7, p = 8, r = 8, pay = 9, t = 9, w = 7, swe = 98 }
+"Snap"                   = { sector = "tech", src = "workday:snapchat/wd1/snap", aliases = ["Snap Inc.", "Snap Inc", "Snapchat"], e = 6, p = 7, r = 8, pay = 9, t = 8, w = 7, swe = 104 }
+"Coinbase"               = { sector = "fintech", src = "greenhouse:coinbase", e = 7, p = 7, r = 7, pay = 9, t = 7, w = 5, swe = 105 }
+"Figma"                  = { sector = "tech", src = "greenhouse:figma", e = 7, p = 8, r = 9, pay = 9, t = 9, w = 7, swe = 109 }
+"Linear"                 = { sector = "tech", src = "ashby:linear", e = 7, p = 8, r = 7, pay = 8, t = 8, w = 7, swe = 110 }
+"Robinhood"              = { sector = "fintech", src = "greenhouse:robinhood", e = 7, p = 7, r = 8, pay = 9, t = 8, w = 6, swe = 113 }
+"LinkedIn"               = { sector = "tech", e = 6, p = 7, r = 8, pay = 9, t = 9, w = 9, swe = 114 }
+"Replit"                 = { sector = "tech", src = "ashby:replit", e = 7, p = 7, r = 7, pay = 8, t = 8, w = 5, swe = 116 }
+"Plaid"                  = { sector = "fintech", src = "ashby:plaid", e = 6, p = 7, r = 8, pay = 9, t = 8, w = 7, swe = 122 }
+"Block (Square)"         = { sector = "fintech", src = "greenhouse:block", aliases = ["Block", "Square", "Cash App"], e = 5, p = 6, r = 7, pay = 7, t = 8, w = 7, swe = 184 }
+"Bloomberg"              = { sector = "tech", e = 5, p = 7, r = 8, pay = 8, t = 8, w = 8, swe = 195 }
+"Rippling"               = { sector = "tech", src = "rippling:rippling", e = 7, p = 7, r = 8, pay = 8, t = 8, w = 2, swe = 201 }
+"Sigma Computing"        = { sector = "tech", src = "greenhouse:sigmacomputing", aliases = ["Sigma"], e = 5, p = 5, r = 6, pay = 8, t = 7, w = 7, swe = 234 }
+"ByteDance / TikTok"     = { sector = "tech", aliases = ["ByteDance", "TikTok"], e = 7, p = 7, r = 8, pay = 9, t = 8, w = 2, swe = 272 }
+"Revolut"                = { sector = "fintech", e = 5, p = 5, r = 6, pay = 5, t = 7, w = 2, swe = 351 }
+"AppLovin"               = { sector = "tech", src = "greenhouse:applovin", e = 8, p = 6, r = 6, pay = 9, t = 7, w = 3, swe = 388 }
+"Pinterest"              = { sector = "tech", src = "greenhouse:pinterest", e = 6, p = 6, r = 7, pay = 9, t = 8, w = 9, swe = 418 }
+"Brex"                   = { sector = "fintech", src = "greenhouse:brex", e = 6, p = 6, r = 7, pay = 8, t = 8, w = 5, swe = 512 }
+"Nubank"                 = { sector = "fintech", src = "ashby:nubank", e = 5, p = 6, r = 6, pay = 6, t = 7, w = 7, swe = 592 }
+"Chime"                  = { sector = "fintech", src = "greenhouse:chime", e = 5, p = 5, r = 6, pay = 8, t = 7, w = 7, swe = 692 }
+"Gemini"                 = { sector = "fintech", src = "greenhouse:gemini", e = 4, p = 4, r = 5, pay = 7, t = 6, w = 5, swe = 983 }
