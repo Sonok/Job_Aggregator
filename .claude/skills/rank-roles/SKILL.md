@@ -39,7 +39,25 @@ score because the company is prestigious.
    open the posting URL to check requirements; look the URL up with
    `sqlite3 jobs.db "select url from jobs where rowid=<id>"`. Do not do this for
    every row.
-5. Write the scores to a file in the session scratchpad, one per line:
+5. **Check eligibility before scoring programs.** Titles do not say who may
+   apply. For every posting of type `program` (list them with
+   `python3 -m jobagg programs`), and for any posting whose title names a class
+   year or cohort, read the real requirements:
+
+   ```
+   python3 -m jobagg describe <id> [<id> ...]
+   ```
+
+   It prints the lines of the posting that mention graduation dates, class
+   standing, degree level, work authorization and deadlines. Compare them with
+   the "Eligibility facts" in preferences.md. If the user cannot apply, give fit
+   `0` and start the reason with `Not eligible:` followed by the rule, for
+   example `Not eligible: requires graduation Dec 2028 to June 2029`. If they
+   can, say so and put any deadline in the reason, for example
+   `Eligible. Project due Jan 22 2027, event Feb 18-19 Chicago`. Competitions,
+   datathons and trading challenges that are open to the user and lead to
+   interviews are high value: score them 8-10.
+6. Write the scores to a file in the session scratchpad, one per line:
 
    ```
    <id>|<fit>|<reason, 12 words or fewer>
@@ -59,9 +77,9 @@ score because the company is prestigious.
    python3 -m jobagg setfit <path to the file>
    ```
 
-6. Repeat steps 3-5 until the requested tiers have no unranked postings, or
+7. Repeat steps 3-6 until the requested tiers have no unranked postings, or
    the user's limit is reached. `setfit` prints how many remain.
-7. Finish with a short summary: how many were scored, the ten best fits (company,
+8. Finish with a short summary: how many were scored, the ten best fits (company,
    title, fit, reason), and anything surprising, such as a top-tier company with
    only PhD roles open. Remind the user that the dashboard picks the scores up on
    reload.

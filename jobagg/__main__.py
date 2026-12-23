@@ -5,6 +5,8 @@
   python3 -m jobagg unranked [N] [TIERS]   list up to N postings with no fit score, e.g. unranked 150 S,A
   python3 -m jobagg setfit FILE            save fit scores; one "id|fit 0-10|short reason" per line
   python3 -m jobagg export                 write docs/jobs.json for the public site
+  python3 -m jobagg describe ID [ID...]    print the eligibility / requirement lines of postings
+  python3 -m jobagg programs               list open program postings with their ids
 """
 import sys
 
@@ -62,6 +64,44 @@ def setfit(path):
     print(f"Saved {saved} fit scores, skipped {skipped}. {left} open postings still have no fit score.")
 
 
+ELIG = None
+
+
+def describe(ids):
+    """Print the sentences of each posting that talk about who can apply."""
+    import re
+    from . import sources
+    rx = re.compile(
+        r"graduat|class of|freshm|sophomore|first[- ]year|second[- ]year|\bjunior\b|\bsenior\b|penultimate|final[- ]year"
+        r"|20(26|27|28|29|30)|ph\.?d|master|undergrad|bachelor|eligib|enrolled|pursuing|degree|high school"
+        r"|authoriz|sponsor|deadline|apply by|applications (close|open)", re.I)
+    db = scrape.connect()
+    for i in ids:
+        r = db.execute("SELECT rowid, * FROM jobs WHERE rowid=?", (i,)).fetchone()
+        if not r:
+            print(f"## {i}: no such posting"); continue
+        print(f"## {r['rowid']} | {r['company']} | {r['title']} | {r['location'][:50]}")
+        try:
+            text = sources.describe(r["source"], r["url"])
+        except Exception as e:
+            print(f"   (could not fetch description: {type(e).__name__}: {e})"); continue
+        seen, shown = set(), 0
+        for s in re.split(r"(?<=[.!?])\s+|\n+", text):
+            s = s.strip()
+            if 20 < len(s) < 400 and rx.search(s) and s not in seen:
+                seen.add(s); shown += 1
+                print("   -", s[:300])
+                if shown >= 9: break
+        if not shown:
+            print("   (no eligibility wording found; description length", len(text), ")")
+
+
+def programs():
+    db = scrape.connect()
+    for r in db.execute("SELECT rowid, * FROM jobs WHERE active=1 AND level='program' AND source!='curated' ORDER BY company"):
+        print(f"{r['rowid']} | {r['company']} | {r['title']} | {r['location'][:40]} | fit={r['fit']}")
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "serve"
     if cmd == "scrape":
@@ -75,6 +115,10 @@ def main():
         limit = int(args[0]) if args and args[0].isdigit() else 150
         wanted = next((a.upper().split(",") for a in args if not a.isdigit()), None)
         unranked(limit, wanted)
+    elif cmd == "describe":
+        describe([int(a) for a in sys.argv[2:] if a.isdigit()])
+    elif cmd == "programs":
+        programs()
     elif cmd == "export":
         server.export()
     elif cmd == "setfit" and len(sys.argv) > 2:

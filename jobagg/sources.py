@@ -263,6 +263,38 @@ def fetch(src):
     return FETCHERS[kind](arg)
 
 
+def _strip_html(html):
+    import html as _html
+    text = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", html)
+    text = re.sub(r"(?i)<(br|/p|/li|/div|/h\d)[^>]*>", "\n", text)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"[ \t]+", " ", _html.unescape(text))
+
+
+def describe(src, url):
+    """Full text of one posting, for reading requirements and eligibility."""
+    import html as _html
+    kind, _, arg = src.partition(":")
+    if kind == "greenhouse":
+        m = re.search(r"(?:gh_jid=|/jobs/)(\d+)", url)
+        if m:
+            data = _request(f"https://boards-api.greenhouse.io/v1/boards/{arg}/jobs/{m.group(1)}")
+            return _strip_html(_html.unescape(data.get("content") or ""))
+    if kind == "ashby":
+        for j in _request(f"https://api.ashbyhq.com/posting-api/job-board/{arg}").get("jobs", []):
+            if j.get("jobUrl") == url:
+                return j.get("descriptionPlain") or _strip_html(j.get("descriptionHtml") or "")
+    if kind == "lever":
+        data = _request(f"https://api.lever.co/v0/postings/{arg}/{url.rstrip('/').rsplit('/', 1)[-1]}?mode=json")
+        parts = [data.get("descriptionPlain") or ""] + [
+            x.get("text", "") + "\n" + _strip_html(x.get("content", "")) for x in data.get("lists") or []
+        ] + [data.get("additionalPlain") or ""]
+        return "\n".join(parts)
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+        return _strip_html(resp.read().decode("utf-8", "replace"))
+
+
 # Community-maintained lists; they link to each company's own careers page.
 COMMUNITY_LISTS = {
     "intern": "https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json",

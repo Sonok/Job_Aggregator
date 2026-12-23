@@ -1,4 +1,32 @@
 {
+"amazon.jobs/en/jobs/10503558/class-of-2028-2029-internship-software-development-engineer-amazon-international-stores": [
+0.0,
+"Not eligible: for a later graduating class"
+],
+"amazon.jobs/en/jobs/10503563/2028-graduates-non-tech-supply-chain-manager-intern": [
+0.0,
+"Not eligible: for a later graduating class"
+],
+"amazon.jobs/en/jobs/10504617/class-of-2029-internship-applied-scientists-amazon-international-stores-amazon-japan-store-tech": [
+0.0,
+"Not eligible: for a later graduating class"
+],
+"amazon.jobs/en/jobs/10592018/class-of-2028-2029-internship-program-manager-intern": [
+0.0,
+"Not eligible: for a later graduating class"
+],
+"amazon.jobs/en/jobs/10616206/class-of-2029-internship-business-developer-intern-aws-data-center": [
+0.0,
+"Not eligible: for a later graduating class"
+],
+"amazon.jobs/en/jobs/10616274/2029-financial-analyst-intern": [
+0.0,
+"Not eligible: for a later graduating class"
+],
+"amazon.jobs/en/jobs/10618656/class-of-2029-internship-operations-engineer-intern": [
+0.0,
+"Not eligible: for a later graduating class"
+],
 "apply.careers.microsoft.com/careers/job/1970393556932425": [
 9.0,
 "New grad SWE, right level"
@@ -316,12 +344,12 @@
 "Non-technical or not applicable"
 ],
 "boards.greenhouse.io/point72/jobs/8876354002?gh_jid=8876354002": [
-2.0,
-"Not an engineering or quant role"
+0.0,
+"Not eligible: 2028 cohort"
 ],
 "boards.greenhouse.io/point72/jobs/8883820002?gh_jid=8883820002": [
-4.0,
-"Data / analytics role"
+0.0,
+"Not eligible: degree must be conferred in 2025 or 2026"
 ],
 "boards.greenhouse.io/point72/jobs/8885299002": [
 5.0,
@@ -346,6 +374,10 @@
 "boards.greenhouse.io/point72/jobs/8885733002?gh_jid=8885733002": [
 10.0,
 "SWE / quant dev intern at a hedge fund, NYC"
+],
+"boards.greenhouse.io/point72/jobs/8974521002?gh_jid=8974521002": [
+0.0,
+"Not eligible: class of 2029, EMEA"
 ],
 "careers-sig.icims.com/jobs/10365/job?mobile=true&needsRedirect=false": [
 3.0,
@@ -879,17 +911,25 @@
 1.0,
 "Interest form, not a real opening"
 ],
+"job-boards.eu.greenhouse.io/imc/jobs/4981180101": [
+0.0,
+"Not eligible: interest form, Europe"
+],
 "job-boards.eu.greenhouse.io/imc/jobs/5036172101": [
-5.0,
-"Long shot: PhD-targeted role"
+0.0,
+"Not eligible: for current PhD students"
+],
+"job-boards.eu.greenhouse.io/imc/jobs/5036428101": [
+0.0,
+"Not eligible: interest form, Australia"
 ],
 "job-boards.eu.greenhouse.io/imc/jobs/5039502101": [
-5.0,
-"Early-insight program aimed at younger students"
+0.0,
+"Not eligible: second-year students, graduating Sep 2028 to Jul 2029"
 ],
 "job-boards.eu.greenhouse.io/imc/jobs/5040483101": [
-5.0,
-"Early-insight program aimed at younger students"
+0.0,
+"Not eligible: second-year students, graduating Sep 2028 to Jul 2029"
 ],
 "job-boards.eu.greenhouse.io/mangroup/jobs/4978867101": [
 1.0,
@@ -908,12 +948,12 @@
 "Based in Sofia, Bulgaria"
 ],
 "job-boards.greenhouse.io/anthropic/jobs/5183044008": [
-8.0,
-"Anthropic fellowship, security / ML systems track"
+7.0,
+"Eligible (bachelor's minimum, US work authorization); full-time fellowship"
 ],
 "job-boards.greenhouse.io/anthropic/jobs/5183051008": [
 8.0,
-"Anthropic fellowship, security / ML systems track"
+"Eligible (bachelor's minimum, US work authorization); ML systems track fits best"
 ],
 "job-boards.greenhouse.io/anthropic/jobs/5183053008": [
 3.0,
@@ -921,7 +961,7 @@
 ],
 "job-boards.greenhouse.io/anthropic/jobs/5446014008": [
 6.0,
-"Agent product role, less engineering"
+"Eligible (bachelor's minimum). Apply by Jan 3 2027"
 ],
 "job-boards.greenhouse.io/aquaticcapitalmanagement/jobs/8489150002": [
 8.0,
@@ -932,12 +972,12 @@
 "Non-technical or not applicable"
 ],
 "job-boards.greenhouse.io/bridgewater89/jobs/8937917002": [
-4.0,
-"2028 cohort investment program"
+0.0,
+"Not eligible: 2028 intern cohort"
 ],
 "job-boards.greenhouse.io/claudecorps/jobs/4402649009": [
-4.0,
-"Data / analytics role"
+3.0,
+"Starts Aug 2027 as a first full-time role, before Dec 2027 graduation"
 ],
 "job-boards.greenhouse.io/drweng/jobs/7818540": [
 8.0,
@@ -952,24 +992,44 @@
 "Non-technical or not applicable"
 ],
 "job-boards.greenhouse.io/drweng/jobs/8470757": [
-6.0,
-"Early-insight program, aimed at younger students"
+0.0,
+"Not eligible: requires graduation Dec 2028 to June 2029"
 ],
 "job-boards.greenhouse.io/drweng/jobs/8470759": [
-6.0,
-"Early-insight program, aimed at younger students"
+0.0,
+"Not eligible: requires graduation Dec 2028 to June 2029"
+],
+"job-boards.greenhouse.io/drweng/jobs/8474234": [
+0.0,
+"Not eligible: Singapore event for a later graduating class"
+],
+"job-boards.greenhouse.io/drweng/jobs/8485009": [
+0.0,
+"Not eligible: London event for a later graduating class"
 ],
 "job-boards.greenhouse.io/figma/jobs/5976930004?gh_jid=5976930004": [
 4.0,
 "Data / analytics role"
+],
+"job-boards.greenhouse.io/scaleai/jobs/4744402005": [
+0.0,
+"Not eligible: PhD track, and deadline passed Dec 6 2026"
+],
+"job-boards.greenhouse.io/voloridgeinvestmentmanagement/jobs/4224950009": [
+0.0,
+"Not eligible: requires a completed PhD"
+],
+"job-boards.greenhouse.io/xantium/jobs/4388398009": [
+4.0,
+"For early-career professionals starting summer 2027; student eligibility unclear"
 ],
 "jobs.ashbyhq.com/Perplexity/9ffca709-f4e1-40e7-81bf-270ff73c7a50": [
 0.0,
 "Non-technical or not applicable"
 ],
 "jobs.ashbyhq.com/Perplexity/ab076e26-adf1-414f-a006-7b1bdc9247c8": [
-6.0,
-"Long shot: research internship at a robotics lab"
+2.0,
+"Students need an approved 1-year leave of absence"
 ],
 "jobs.ashbyhq.com/Sierra/149f368c-52d5-408f-ba26-ad888f318a00": [
 9.0,
@@ -2643,17 +2703,37 @@
 5.0,
 "Long shot: PhD-targeted role"
 ],
+"optiver.com/join-us/jobs/8745619002?gh_jid=8745619002": [
+0.0,
+"Not eligible: later graduating class, Amsterdam"
+],
 "optiver.com/join-us/jobs/8843445002?gh_jid=8843445002": [
-5.0,
-"Early-insight program aimed at younger students"
+0.0,
+"Not eligible: requires graduation Dec 2028 to June 2030"
 ],
 "optiver.com/join-us/jobs/8843460002?gh_jid=8843460002": [
-5.0,
-"Early-insight program aimed at younger students"
+0.0,
+"Not eligible: requires graduation Dec 2028 to June 2029"
+],
+"optiver.com/join-us/jobs/8852093002?gh_jid=8852093002": [
+1.0,
+"Amsterdam early-career program"
+],
+"optiver.com/join-us/jobs/8852155002?gh_jid=8852155002": [
+1.0,
+"Amsterdam early-career program"
+],
+"optiver.com/join-us/jobs/8901902002?gh_jid=8901902002": [
+0.0,
+"Not eligible: for a later graduating class"
+],
+"optiver.com/join-us/jobs/8901997002?gh_jid=8901997002": [
+0.0,
+"Not eligible: for a later graduating class"
 ],
 "optiver.com/join-us/jobs/8948242002?gh_jid=8948242002": [
-6.0,
-"Performance research program, 2027 cohort"
+9.0,
+"Eligible. Project due Jan 22 2027, event Feb 18-19 Chicago, can lead to offer"
 ],
 "stripe.com/jobs/search?gh_jid=7737124": [
 2.0,
