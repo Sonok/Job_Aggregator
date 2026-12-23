@@ -64,6 +64,17 @@ def payload():
     }
 
 
+def export():
+    """Write the public snapshot the static site reads (no personal marks)."""
+    data = payload()
+    for j in data["jobs"]:
+        j["status"] = ""
+    data["refreshing"] = False
+    out = ROOT / "docs" / "jobs.json"
+    out.write_text(json.dumps(data, separators=(",", ":")))
+    print(f"Wrote {out} ({len(data['jobs'])} postings)")
+
+
 def _run_refresh():
     try:
         _refresh["log"] = []
@@ -86,7 +97,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/":
-            body = (ROOT / "web" / "index.html").read_bytes()
+            body = (ROOT / "docs" / "index.html").read_bytes()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))

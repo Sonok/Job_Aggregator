@@ -5,7 +5,8 @@ _I = re.IGNORECASE
 
 # Discovery days, insight weeks, competitions, fellowships and the like.
 PROGRAM = re.compile(
-    r"discovery (day|week|program|fellowship|event|series)|insight (day|week|program|series|event|experience)|early insight|fellowship|datathon|hackathon|competition|trading (challenge|game|day|competition)"
+    r"discovery (day|week|program|fellowship|event|series)|insight (day|week|program|series|event|experience)|early insight|fellowship|\\bfellows?\\b|\\bresiden(cy|t)\\b|datathon|hackathon"
+    r"|(trading|coding|programming|prediction|forecasting|quant|estimation|poker|math) (competition|challenge|game|day|tournament)"
     r"|\bchallenge\b|\bcup\b|academy|launchpad|externship|early[- ]id|preview (day|program)|open house"
     r"|boot ?camp|\bcamp\b|symposium|scholarship|spring week|estimathon|puzzle|winter (school|workshop)"
     r"|summit|women in|\bwomxn\b|first[- ]year|freshm[ae]n|sophomore|explore program|immersion"

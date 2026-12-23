@@ -7,7 +7,7 @@ import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 from . import classify, sources
-from .config import DB_FILE, Config
+from .config import DB_FILE, FIT_FILE, Config
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS jobs (
@@ -168,12 +168,27 @@ def store(db, jobs, ok_sources, errors, cfg):
     return new, closed
 
 
+def save_fits(db):
+    rows = db.execute("SELECT key, fit, fit_note FROM jobs WHERE fit IS NOT NULL ORDER BY key")
+    FIT_FILE.write_text(json.dumps({r["key"]: [r["fit"], r["fit_note"] or ""] for r in rows}, indent=0))
+
+
+def load_fits(db):
+    """Apply saved fit scores to postings that have none (e.g. a new database)."""
+    if not FIT_FILE.exists():
+        return
+    for key, (fit, note) in json.loads(FIT_FILE.read_text()).items():
+        db.execute("UPDATE jobs SET fit=?, fit_note=? WHERE key=? AND fit IS NULL", (fit, note, key))
+    db.commit()
+
+
 def run(log=print):
     cfg = Config()
     log(f"Fetching {sum(1 for c in cfg.companies.values() if c.get('src'))} company boards + community lists…")
     jobs, ok, errors = collect(cfg, log)
     db = connect()
     new, closed = store(db, jobs, ok, errors, cfg)
+    load_fits(db)
     db.close()
     log(f"\n{len(jobs)} early-career postings found: {new} new, {closed} closed since last run.")
     for src, err in errors.items():

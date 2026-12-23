@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 COMPANIES_FILE = ROOT / "companies.toml"
 EVENTS_FILE = ROOT / "events.toml"
 DB_FILE = ROOT / "jobs.db"
+FIT_FILE = ROOT / "fit.json"   # fit scores by posting key, so they survive a fresh database
 
 RATING_KEYS = {"prestige": "p", "resume": "r", "pay": "pay", "transfer": "t", "wlb": "w"}
 

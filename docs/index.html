@@ -79,6 +79,8 @@
   .acts button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
   .more { padding: 10px 14px; }
   .more button { border: 1px solid var(--line); background: transparent; border-radius: 4px; padding: 4px 12px; cursor: pointer; }
+  .foot { padding: 0 24px 48px; color: var(--muted); max-width: 76ch; font-size: 13px; }
+  .foot a { color: var(--pick); }
   #errors { margin: 0 24px; color: var(--muted); font-size: 13px; }
   #errors summary { cursor: pointer; }
 
@@ -132,6 +134,14 @@
 
 <details id="errors" hidden><summary></summary><ul></ul></details>
 <main id="tiers"></main>
+<footer class="foot">
+  <p>Intern, new grad and program postings for a hand-picked set of quant, AI and tech companies, pulled from each
+  company's job board and from community lists. Tiers come from five company ratings, weighted
+  prestige &gt; resume value &gt; pay &gt; transferability &gt; work-life balance; location is only a tiebreaker toward
+  New York and Chicago. Hover a score to see the ratings behind it. “Your fit” is one person's fit for the role, not a
+  judgement of the role. Save, Applied and Hide marks stay in your browser.</p>
+  <p><a href="https://github.com/Sonok/Job_Aggregator">Source and ratings on GitHub</a></p>
+</footer>
 
 <script>
 const LEVELS = [["intern", "Intern"], ["new_grad", "New grad"], ["program", "Programs & competitions"]];
@@ -267,8 +277,22 @@ function header() {
   box.querySelector("ul").innerHTML = fails.map(([k, v]) => `<li>${esc(k)}: ${esc(v)}</li>`).join("");
 }
 
+// Runs two ways: against the local server (live refresh, marks saved in the
+// database) or as a static page reading jobs.json (marks saved in this browser).
+let isStatic = false;
+const marks = JSON.parse(localStorage.getItem("jobagg-marks") || "{}");
+
 async function load() {
-  data = await (await fetch("/api/jobs")).json();
+  try {
+    const res = await fetch("/api/jobs");
+    if (!res.ok) throw new Error("no api");
+    data = await res.json();
+  } catch {
+    isStatic = true;
+    data = await (await fetch("jobs.json", { cache: "no-cache" })).json();
+    data.jobs.forEach((j) => (j.status = marks[j.key] || ""));
+    $("#refresh").hidden = true;
+  }
   header(); render();
   if (data.refreshing) poll();
 }
@@ -308,6 +332,12 @@ $("#tiers").onclick = async (e) => {
   } else if (b.dataset.key) {
     const job = data.jobs.find((j) => j.key === b.dataset.key);
     const next = job.status === b.dataset.set ? "" : b.dataset.set;
+    if (isStatic) {
+      if (next) marks[job.key] = next; else delete marks[job.key];
+      localStorage.setItem("jobagg-marks", JSON.stringify(marks));
+      job.status = next; render();
+      return;
+    }
     const res = await fetch("/api/status", { method: "POST", body: JSON.stringify({ key: job.key, status: next }) });
     if (res.ok) { job.status = next; render(); }
   }

@@ -4,6 +4,7 @@
   python3 -m jobagg tiers                  print the company tier list
   python3 -m jobagg unranked [N] [TIERS]   list up to N postings with no fit score, e.g. unranked 150 S,A
   python3 -m jobagg setfit FILE            save fit scores; one "id|fit 0-10|short reason" per line
+  python3 -m jobagg export                 write docs/jobs.json for the public site
 """
 import sys
 
@@ -56,6 +57,7 @@ def setfit(path):
         saved += cur.rowcount
         skipped += 1 - cur.rowcount
     db.commit()
+    scrape.save_fits(db)
     left = db.execute("SELECT COUNT(*) FROM jobs WHERE active=1 AND fit IS NULL AND source!='curated'").fetchone()[0]
     print(f"Saved {saved} fit scores, skipped {skipped}. {left} open postings still have no fit score.")
 
@@ -73,6 +75,8 @@ def main():
         limit = int(args[0]) if args and args[0].isdigit() else 150
         wanted = next((a.upper().split(",") for a in args if not a.isdigit()), None)
         unranked(limit, wanted)
+    elif cmd == "export":
+        server.export()
     elif cmd == "setfit" and len(sys.argv) > 2:
         setfit(sys.argv[2])
     else:
