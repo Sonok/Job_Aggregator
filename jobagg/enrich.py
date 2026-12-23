@@ -3,7 +3,8 @@
 Stores, per posting:
   req   the lines of the description about graduation dates, class standing,
         degree level, work authorization and deadlines
-  elig  '' if nothing rules the user out, otherwise the reason they cannot apply
+  elig  '' if nothing rules the user out; the reason they cannot apply; or, when
+        it is a judgement call, a note starting with "Check:" (shown, never hidden)
 """
 import re
 import urllib.parse
@@ -100,7 +101,8 @@ def check(lines, title, grad):
         if lo > me + 6 or (lo_m and lo > me):
             return "Wants a later graduating class than Dec 2027. Posting says: " + s[:200]
         if len(dates) >= 2 and hi < me:
-            return "Wants graduation earlier than Dec 2027. Posting says: " + s[:200]
+            # A judgement call (a December graduate is sometimes accepted): flag it, do not hide it.
+            return "Check: graduation window may end before yours. Posting says: " + s[:200]
     return ""
 
 

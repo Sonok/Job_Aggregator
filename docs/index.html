@@ -134,7 +134,7 @@
       <option value="score">Best first</option>
       <option value="new">Newest first</option>
     </select>
-    <button class="chip" id="showall" aria-pressed="false" title="Also show postings you are not eligible for or that scored under 4 for fit">Show ruled-out</button>
+    <button class="chip" id="showall" aria-pressed="false" title="Also show postings that are clearly closed to you or not applicable">Show ruled-out</button>
   </div>
 </div></div>
 
@@ -171,8 +171,10 @@ const persist = () => localStorage.setItem("jobagg2", JSON.stringify(state));
 const age = (j) => j.posted_at || j.first_seen;
 const isNew = (j) => Date.now() / 1000 - age(j) < WEEK;
 const isLong = (j) => /^long shot/i.test(j.fit_note || "");
-const closedWhy = (j) => j.elig || (/^not eligible/i.test(j.fit_note || "") ? j.fit_note.replace(/^not eligible:?\s*/i, "") : "");
-const ruledOut = (j) => !!closedWhy(j) || (j.fit != null && j.fit < 4);
+// Only clear cases are hidden. Anything uncertain ("Check: …") stays visible with its note.
+const checkWhy = (j) => (/^check:/i.test(j.elig || "") ? j.elig.replace(/^check:\s*/i, "") : "");
+const closedWhy = (j) => (j.elig && !checkWhy(j) ? j.elig : /^not eligible/i.test(j.fit_note || "") ? j.fit_note.replace(/^not eligible:?\s*/i, "") : "");
+const ruledOut = (j) => !!closedWhy(j) || (j.fit != null && j.fit < 2);
 const section = (j) => (isLong(j) ? "L" : j.tier || "?");
 const rank = (j) => (j.score ?? 40) + ((j.fit ?? 5) - 5) * 4;
 
@@ -244,6 +246,7 @@ function jobHtml(j) {
         <a class="title" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>${isNew(j) && j.source !== "curated" ? ' <span class="meta"><span class="new">New</span></span>' : ""}
         <div class="meta">${bits.join(" · ")}</div>
         ${why ? `<div class="why closed">Closed to you: ${esc(why)}</div>` : j.fit_note && !open ? `<div class="why">${esc(j.fit_note)}</div>` : ""}
+        ${checkWhy(j) ? `<div class="why closed">Check eligibility: ${esc(checkWhy(j))}</div>` : ""}
       </div>
       <div class="acts">
         <button data-key="${esc(j.key)}" data-set="saved" aria-pressed="${st === "saved"}">${st === "saved" ? "Saved" : "Save"}</button>

@@ -108,6 +108,12 @@ date. Offer a full re-rank afterwards.
 
 ## Rules
 
+- Hide only what is clearly closed. If eligibility is uncertain (conflicting
+  sources, a graduation window that nearly fits, rules that could not be read),
+  keep the posting visible: give it a normal fit score and say what to check in
+  the reason. Use `Not eligible:` and scores of 0-1 only when the posting's own
+  text plainly excludes the user. The user makes the call on unclear ones.
+
 - Never change a posting's `status`; saved / applied / hidden belong to the user.
 - Never edit `companies.toml` ratings as part of ranking. If a company's tier
   looks wrong to you, say so in the summary and let the user decide.
