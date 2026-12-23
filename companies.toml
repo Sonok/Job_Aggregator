@@ -1,8 +1,8 @@
 # Company list, ratings and job-board sources. Edit freely, then restart the server.
 #
 # Ratings are 1-10 and are opinions, tuned for intern / new grad:
-#   e   = earning trajectory: odds of a ~$1M outcome within a few years, through
-#         comp growth (top trading firms, big-tech levels) or equity (AI labs, breakouts)
+#   e   = growth / upside: how fast comp climbs there and how much equity or
+#         bonus upside there is (top trading firms, AI labs, breakout companies)
 #   p   = prestige            r = resume value        pay = starting compensation
 #   t   = transferability     w = work-life balance
 # A company's tier comes from those six ratings. Add  tier = "B"  to a line to
@@ -18,14 +18,17 @@
 #        only through the community lists (matched by name and aliases).
 # To drop a company, delete its line.
 
-[weights]          # Earning trajectory >> Prestige >> Resume >> Pay >> Transferability >> WLB >> Location
-earning = 30
-prestige = 24
+# The goal is long-run earning power (about $1M a few years out). That is a mix,
+# not one number: prestige and resume value open doors elsewhere, growth is the
+# upside at the company itself, pay is what you bank now.
+[weights]
+prestige = 26
+earning = 22       # growth / upside at the company (the `e` rating)
+pay = 20
 resume = 18
-pay = 14
-transfer = 7
+transfer = 8
 wlb = 4
-location = 3       # least important: only a tiebreaker toward NYC / Chicago
+location = 2       # least important: only a tiebreaker toward NYC / Chicago
 
 [location]
 preferred = ["new york", "nyc", "manhattan", "brooklyn", "chicago"]

@@ -7,7 +7,7 @@ hand-picked set of quant, AI and tech companies.
   Workday, Workable, Rippling, Eightfold, amazon.jobs) and from the community
   intern / new grad lists for companies with custom career sites.
 - Sorts companies into S/A/B/C/D tiers from ratings in `companies.toml`
-  (earning trajectory, prestige, resume value, pay, transferability, work-life balance).
+  (prestige, growth / upside, resume value, pay, transferability, work-life balance).
 - A `/rank-roles` Claude Code skill scores each posting for personal fit using
   your resume and `preferences.md`.
 

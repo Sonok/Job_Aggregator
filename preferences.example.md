@@ -10,7 +10,7 @@ Copy this file to `preferences.md` (kept out of git) and fill it in.
 Quant, software engineering, ML research, ...
 
 ## What matters, in order
-Future earning potential >> prestige >> resume value >> pay >> transferability >> work-life balance >> location.
+Prestige, growth / upside, pay and resume value (long-run earning power) >> pay >> transferability >> work-life balance >> location.
 
 ## Background that decides fit
 - Past internships, strongest technical areas, awards, research.
