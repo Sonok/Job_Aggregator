@@ -15,6 +15,10 @@ Prestige >> resume value >> pay >> transferability >> work-life balance >> locat
 ## Background that decides fit
 - Past internships, strongest technical areas, awards, research.
 
+## Role profile
+Which kinds of role you want most, which you are strongest at, employer type
+preference, and how to treat long shots.
+
 ## Fit scale (0-10)
 - **9-10** right level, right timing, core field, plays to your strengths.
 - **7-8** right level and timing, adjacent field.

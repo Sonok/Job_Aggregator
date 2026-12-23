@@ -45,6 +45,12 @@ score because the company is prestigious.
    <id>|<fit>|<reason, 12 words or fewer>
    ```
 
+   **Long shots.** When a role is aimed at a different profile than the user's
+   (PhD-targeted research, hardware / FPGA, anything preferences.md lists as a
+   long shot), start the reason with `Long shot:`. The dashboard shows those in
+   their own section. Score them by how attractive the role would be if it
+   worked out, not by the odds.
+
    The reason says what drove the score in plain words, for example
    `Summer 2027 C++ low-latency intern, matches systems background` or
    `PhD-only research role`. Then save them:
@@ -59,6 +65,14 @@ score because the company is prestigious.
    title, fit, reason), and anything surprising, such as a top-tier company with
    only PhD roles open. Remind the user that the dashboard picks the scores up on
    reload.
+
+## Updating the profile
+
+If the user asks to be quizzed, or their answers to "what should I apply to"
+show the profile is stale, ask a few multiple-choice questions about which role
+types they want most, what work they enjoy, employer type, and long shots, then
+rewrite the "Role profile" section of preferences.md with the answers and the
+date. Offer a full re-rank afterwards.
 
 ## Rules
 

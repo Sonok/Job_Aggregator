@@ -46,6 +46,7 @@
   .tier[data-t=S] .rail { background: var(--s); } .tier[data-t=A] .rail { background: var(--a); }
   .tier[data-t=B] .rail { background: var(--b); } .tier[data-t=C] .rail { background: var(--c); }
   .tier[data-t=D] .rail { background: var(--d); }
+  .tier[data-t=L] .rail { background: #d9c2f5; }
   .tier[data-t="?"] .rail { background: var(--line); color: var(--ink); }
   .rows { min-width: 0; }
   .empty { padding: 18px; color: var(--muted); }
@@ -146,7 +147,9 @@
 <script>
 const LEVELS = [["intern", "Intern"], ["new_grad", "New grad"], ["program", "Programs & competitions"]];
 const ROLES = [["quant", "Quant"], ["swe", "SWE"], ["ml", "ML / research"], ["hardware", "Hardware"], ["other", "Other"]];
-const TIERS = ["S", "A", "B", "C", "D", "?"];
+const TIERS = ["S", "A", "B", "C", "D", "L", "?"];
+const isLong = (j) => /^long shot/i.test(j.fit_note || "");
+const sectionOf = (j) => (isLong(j) ? "L" : j.tier || "?");
 const WEEK = 7 * 86400, PAGE = 60;
 const saved = JSON.parse(localStorage.getItem("jobagg") || "{}");
 const state = Object.assign({ levels: ["intern", "new_grad", "program"], roles: ["quant", "swe", "ml"], where: "us",
@@ -218,7 +221,7 @@ function row(j) {
   const st = j.status || "";
   const act = (val, label) => `<button data-key="${esc(j.key)}" data-set="${val}" aria-pressed="${st === val}">${label}</button>`;
   return `<div class="job">
-    <div class="co" title="${esc(j.company)}">${esc(j.company)}</div>
+    <div class="co" title="${esc(j.company)}">${esc(j.company)}${isLong(j) && j.tier ? ` <small style="font-weight:400;color:var(--muted)">${j.tier}</small>` : ""}</div>
     <div class="ti"><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
       <div class="tags">${isNew(j) ? '<span class="new">New</span> · ' : ""}${levelName}${j.level === "program" ? "" : " · " + esc(roleName)}${j.note ? " · " + esc(j.note) : ""}${j.fit_note ? " · " + esc(j.fit_note) : ""}</div></div>
     <div class="loc ${j.region === "pref" ? "pref" : ""}" title="${esc(j.location)}">${esc(j.location) || "—"}</div>
@@ -241,12 +244,12 @@ function render() {
   const noCompany = data.jobs.filter((j) => { const c = state.company; state.company = ""; const ok = passes(j); state.company = c; return ok; });
   const html = [];
   for (const t of TIERS) {
-    const jobs = visible.filter((j) => (j.tier || "?") === t);
-    const inTier = noCompany.filter((j) => (j.tier || "?") === t);
-    if (t === "?" && !inTier.length) continue;
+    const jobs = visible.filter((j) => sectionOf(j) === t);
+    const inTier = noCompany.filter((j) => sectionOf(j) === t);
+    if ((t === "?" || t === "L") && !inTier.length) continue;
     const counts = {};
     inTier.forEach((j) => (counts[j.company] = (counts[j.company] || 0) + 1));
-    Object.keys(data.tierOf || {}).forEach((c) => { if (data.tierOf[c] === t && !(c in counts)) counts[c] = 0; });
+    if (t !== "L") Object.keys(data.tierOf || {}).forEach((c) => { if (data.tierOf[c] === t && !(c in counts)) counts[c] = 0; });
     const names = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
     const closed = state.collapsed.includes(t);
     const limit = shown[t] || PAGE;
@@ -255,12 +258,12 @@ function render() {
       body += `<div class="companies">${names.map((c) =>
         `<button class="${counts[c] ? "" : "none"}" data-company="${esc(c)}" ${state.company === c ? 'style="font-weight:700;text-decoration:underline"' : ""}>${esc(c)}${counts[c] ? " " + counts[c] : ""}</button>`).join(", ")}</div>`;
       if (jobs.length) body += `<div class="colhead"><span>Company</span><span>Role</span><span>Location</span><span>Posted</span><span>Your fit</span><span>Score</span><span></span></div>`;
-      body += jobs.length ? jobs.slice(0, limit).map(row).join("") : `<div class="empty">No ${t}-tier postings match these filters.</div>`;
+      body += jobs.length ? jobs.slice(0, limit).map(row).join("") : `<div class="empty">No ${t === "L" ? "long-shot" : t + "-tier"} postings match these filters.</div>`;
       if (jobs.length > limit) body += `<div class="more"><button data-more="${t}">Show ${Math.min(PAGE * 3, jobs.length - limit)} more of ${jobs.length}</button></div>`;
     }
     html.push(`<section class="tier" data-t="${t}">
       <button class="rail" data-toggle="${t}" aria-expanded="${!closed}" title="Collapse or expand">
-        <b>${t === "?" ? "–" : t}</b><span>${t === "?" ? "unrated" : "tier"}</span><span>${jobs.length} role${jobs.length === 1 ? "" : "s"}</span></button>
+        <b>${t === "?" ? "–" : t === "L" ? "∞" : t}</b><span>${t === "?" ? "unrated" : t === "L" ? "long shots" : "tier"}</span><span>${jobs.length} role${jobs.length === 1 ? "" : "s"}</span></button>
       <div class="rows">${body}</div></section>`);
   }
   $("#tiers").innerHTML = html.join("");
