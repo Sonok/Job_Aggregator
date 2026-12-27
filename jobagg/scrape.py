@@ -7,7 +7,9 @@ import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 from . import classify, sources
-from .config import DB_FILE, FIT_FILE, Config
+from .config import DB_FILE, FIT_FILE, ROOT, Config
+
+SNAPSHOT = ROOT / "docs" / "jobs.json"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS jobs (
@@ -133,25 +135,53 @@ def collect(cfg, log=print):
     return jobs, ok, errors
 
 
+def _snapshot():
+    """The last published snapshot: (dates by posting key, when tracking began).
+
+    The database is not kept in git, so the daily refresh starts from an empty one. Without this,
+    every posting would look first seen today on every run.
+    """
+    try:
+        data = json.loads(SNAPSHOT.read_text())
+    except (OSError, ValueError):
+        return {}, None
+    dates = {j["key"]: (j.get("first_seen"), j.get("posted_at")) for j in data.get("jobs", [])
+             if j.get("source") != "curated"}
+    return dates, data.get("since")
+
+
+def _earliest(*times):
+    """Boards that report 'last updated' or '30+ days ago' drift forward; the earliest date seen is kept."""
+    times = [t for t in times if t]
+    return min(times) if times else None
+
+
 def store(db, jobs, ok_sources, errors, cfg):
     now = int(time.time())
-    known = {row["key"] for row in db.execute("SELECT key FROM jobs")}
+    known = {row["key"]: row["posted_at"] for row in db.execute("SELECT key, posted_at FROM jobs")}
+    before, since = _snapshot()
+    if not db.execute("SELECT 1 FROM meta WHERE k='since'").fetchone():
+        # Postings first seen on the day tracking began were not new that day; they were just all there.
+        firsts = [r[0] for r in db.execute("SELECT first_seen FROM jobs WHERE source!='curated'")]
+        firsts += [f for f, _ in before.values() if f]
+        db.execute("INSERT INTO meta VALUES ('since', ?)", (str(since or min(firsts, default=now)),))
     new = 0
     for j in jobs.values():
         if j["key"] in known:
             db.execute(
                 "UPDATE jobs SET company=?, title=?, url=?, location=?, level=?, role=?, source=?,"
-                " posted_at=COALESCE(?, posted_at), last_seen=?, active=1 WHERE key=?",
+                " posted_at=?, last_seen=?, active=1 WHERE key=?",
                 (j["company"], j["title"], j["url"], j["location"], j["level"], j["role"], j["source"],
-                 j["posted_at"], now, j["key"]),
+                 _earliest(j["posted_at"], known[j["key"]]), now, j["key"]),
             )
         else:
-            new += 1
+            first, posted = before.get(j["key"], (None, None))
+            new += not first
             db.execute(
                 "INSERT INTO jobs (key, company, title, url, location, level, role, source, posted_at,"
                 " first_seen, last_seen) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                 (j["key"], j["company"], j["title"], j["url"], j["location"], j["level"], j["role"],
-                 j["source"], j["posted_at"], now, now),
+                 j["source"], _earliest(j["posted_at"], posted), first or now, now),
             )
     # A posting has closed if its source answered this run but no longer lists it.
     closed = 0

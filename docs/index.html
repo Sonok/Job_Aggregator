@@ -135,6 +135,16 @@
       <option value="pref">NYC + Chicago</option>
       <option value="all">Worldwide</option>
     </select>
+    <select id="days" aria-label="Posted within">
+      <option value="0">Posted any time</option>
+      <option value="1">Last 24 hours</option>
+      <option value="2">Last 2 days</option>
+      <option value="3">Last 3 days</option>
+      <option value="4">Last 4 days</option>
+      <option value="5">Last 5 days</option>
+      <option value="6">Last 6 days</option>
+      <option value="7">Last 7 days</option>
+    </select>
     <select id="sort" aria-label="Order">
       <option value="score">Best first</option>
       <option value="new">Newest first</option>
@@ -161,10 +171,10 @@ const ROLES = [["quant", "Quant"], ["swe", "SWE"], ["ml", "ML / research"], ["ha
 const VIEWS = [["open", "Browse"], ["saved", "Saved"], ["applied", "Applied"], ["hidden", "Hidden"], ["cos", "Companies"]];
 const TIERS = ["S", "A", "B", "C", "D", "L", "?"];
 const TIER_NAME = { L: "long shots", "?": "unrated" };
-const WEEK = 7 * 86400, PER_CO = 4;
+const PER_CO = 4;
 
 const state = Object.assign(
-  { level: "intern", roles: ["quant", "swe", "ml"], where: "us", view: "open", sort: "score", showAll: false, q: "" },
+  { level: "intern", roles: ["quant", "swe", "ml"], where: "us", view: "open", sort: "score", days: 0, showAll: false, q: "" },
   JSON.parse(localStorage.getItem("jobagg2") || "{}"));
 const openCo = new Set(), openJob = new Set();
 let data = { jobs: [] }, isStatic = false;
@@ -173,8 +183,10 @@ const marks = JSON.parse(localStorage.getItem("jobagg-marks") || "{}");
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const persist = () => localStorage.setItem("jobagg2", JSON.stringify(state));
-const age = (j) => j.posted_at || j.first_seen;
-const isNew = (j) => Date.now() / 1000 - age(j) < WEEK;
+// When the posting went up; null when nobody knows (no date on the board, and it predates tracking).
+const age = (j) => j.dated ?? null;
+const within = (j, days) => age(j) != null && Date.now() / 1000 - age(j) < days * 86400;
+const isNew = (j) => within(j, 7);
 const isLong = (j) => /^long shot/i.test(j.fit_note || "");
 // Only clear cases are hidden. Anything uncertain ("Check: …") stays visible with its note.
 const checkWhy = (j) => (/^check:/i.test(j.elig || "") ? j.elig.replace(/^check:\s*/i, "") : "");
@@ -197,6 +209,7 @@ function passes(j, skip) {
   if (state.where === "us" && j.region === "intl") return false;
   if (state.where === "pref" && j.region !== "pref" && j.source !== "curated") return false;
   if (!state.showAll && state.view === "open" && ruledOut(j)) return false;
+  if (skip !== "days" && state.days && state.view === "open" && !within(j, state.days)) return false;
   if (state.q) {
     const hay = (j.company + " " + j.title + " " + j.location).toLowerCase();
     if (!state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
@@ -272,14 +285,19 @@ function render() {
   buttons($("#view"), VIEWS, state.view,
     (val) => (val === "open" ? null : val === "cos" ? (data.companyList || []).length : data.jobs.filter((j) => j.status === val).length),
     (v) => (state.view = v));
-  $("#where").value = state.where; $("#sort").value = state.sort;
+  $("#where").value = state.where; $("#sort").value = state.sort; $("#days").value = state.days;
+  $("#days").hidden = state.view !== "open";
+  for (const o of $("#days").options) {
+    const d = +o.value, label = o.textContent.replace(/ \(.*/, "");
+    o.textContent = d ? `${label} (${data.jobs.filter((j) => passes(j, "days") && within(j, d)).length})` : label;
+  }
   $("#showall").setAttribute("aria-pressed", state.showAll);
   $("#showall").hidden = state.view !== "open";
   for (const id of ["#level", "#roles", "#where", "#sort"]) $(id).hidden = state.view === "cos";
   if (state.view === "cos") { $("#tiers").innerHTML = companiesHtml(); return; }
 
   const visible = data.jobs.filter((j) => passes(j));
-  const byNew = (a, b) => age(b) - age(a);
+  const byNew = (a, b) => (age(b) ?? 0) - (age(a) ?? 0);
   const byRank = (a, b) => rank(b) - rank(a) || byNew(a, b);
   const html = [];
   for (const t of TIERS) {
@@ -305,7 +323,8 @@ function render() {
   }
   if (!html.length) {
     const msg = {
-      open: ["Nothing matches.", "Try another type, turn on more fields, or clear the search."],
+      open: state.days ? ["Nothing posted in that time frame.", "Pick a longer time frame, or try another type or more fields."]
+        : ["Nothing matches.", "Try another type, turn on more fields, or clear the search."],
       saved: ["Nothing saved yet.", "Press Save on a role in Browse to keep it here."],
       applied: ["No applications tracked yet.", "Press Applied on a role once you have sent it."],
       hidden: ["Nothing hidden.", "Roles you hide land here, in case you change your mind."],
@@ -410,6 +429,7 @@ async function poll() {
 $("#refresh").onclick = async () => { await fetch("/api/refresh", { method: "POST", body: "{}" }); poll(); };
 $("#where").onchange = (e) => { state.where = e.target.value; persist(); render(); };
 $("#sort").onchange = (e) => { state.sort = e.target.value; persist(); render(); };
+$("#days").onchange = (e) => { state.days = +e.target.value; persist(); render(); };
 $("#showall").onclick = () => { state.showAll = !state.showAll; persist(); render(); };
 $("#q").value = state.q;
 $("#q").oninput = (e) => { state.q = e.target.value; persist(); render(); };

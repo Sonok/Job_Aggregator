@@ -40,9 +40,20 @@ def payload():
     _sync_events(db, cfg)
     event_ratings = {e["host"]: e for e in cfg.events}
     event_notes = {e["name"]: e.get("note", "") for e in cfg.events}
+    since = db.execute("SELECT v FROM meta WHERE k='since'").fetchone()
+    since = int(since["v"]) if since else None
     jobs = []
     for row in db.execute("SELECT * FROM jobs WHERE active=1"):
         j = dict(row)
+        # When the posting went up, as well as it is known. A board's own date wins unless the posting was
+        # seen before it (the board bumped the date). With no date from the board, the day it first appeared
+        # counts, except for postings already there when tracking began: their age is unknown (None).
+        if j["source"] == "curated":
+            j["dated"] = None
+        elif j["posted_at"]:
+            j["dated"] = min(j["posted_at"], j["first_seen"])
+        else:
+            j["dated"] = j["first_seen"] if since and j["first_seen"] > since + 86400 else None
         company = cfg.companies.get(j["company"])
         ratings = company or event_ratings.get(j["company"])
         j["region"] = cfg.region(j["location"]) if j["source"] != "curated" else "us"
@@ -66,6 +77,7 @@ def payload():
     return {
         "jobs": jobs,
         "last_run": json.loads(last["v"]) if last else None,
+        "since": since,
         "weights": cfg.weights,
         "companies": covered,
         "companyList": company_list,
