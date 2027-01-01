@@ -113,12 +113,6 @@ null,
 "",
 ""
 ],
-"amat.wd1.myworkdayjobs.com/External/job/GloucesterMA/XMLNAME-2027-Spring-System-Data-Scientist--Analyst-Co-op--MS-or-Phd---Gloucester--MA_R2632175": [
-null,
-"",
-"",
-""
-],
 "amat.wd1.myworkdayjobs.com/External/job/Santa-ClaraCA/Software-Engineer-New-College-Grad---BS-MS-Degree--Santa-Clara--CA-_R2635328-1": [
 null,
 "",
@@ -201,12 +195,6 @@ null,
 0.0,
 "Not eligible: for a later graduating class",
 null,
-""
-],
-"amazon.jobs/en/jobs/10513110/software-development-engineer-amazon-leo-early-career-2026": [
-null,
-"",
-"",
 ""
 ],
 "amazon.jobs/en/jobs/10517567/software-development-engineer-intern-annapurna-labs-2027": [
@@ -965,12 +953,6 @@ null,
 "",
 ""
 ],
-"apply.careers.microsoft.com/careers/job/1970393556982928": [
-5.0,
-"Data science, not a target field",
-"Data Science: PhD Internship Opportunities - Redmond | Microsoft Careers",
-""
-],
 "apply.careers.microsoft.com/careers/job/1970393556986140": [
 5.0,
 "Long shot: PhD-targeted role",
@@ -986,6 +968,12 @@ null,
 "apply.careers.microsoft.com/careers/job/1970393557021663": [
 5.0,
 "Long shot: MSR research intern, usually PhD-targeted",
+"",
+""
+],
+"apply.careers.microsoft.com/careers/job/1970393557022480": [
+null,
+"",
 "",
 ""
 ],
@@ -1055,6 +1043,12 @@ null,
 "",
 ""
 ],
+"apply.careers.microsoft.com/careers/job/1970393557042145": [
+null,
+"",
+"",
+""
+],
 "apply.careers.microsoft.com/careers/job/1970393557042156": [
 5.0,
 "Long shot: MSR research intern, usually PhD-targeted",
@@ -1076,6 +1070,12 @@ null,
 "apply.careers.microsoft.com/careers/job/1970393557045445": [
 5.0,
 "Long shot: MSR research intern, usually PhD-targeted",
+"",
+""
+],
+"apply.careers.microsoft.com/careers/job/1970393557045963": [
+null,
+"",
 "",
 ""
 ],
@@ -1133,6 +1133,12 @@ null,
 "",
 ""
 ],
+"apply.careers.microsoft.com/careers/job/1970393557056017": [
+null,
+"",
+"",
+""
+],
 "apply.careers.microsoft.com/careers/job/1970393557070079": [
 5.0,
 "Long shot: MSR research intern, usually PhD-targeted",
@@ -1151,6 +1157,12 @@ null,
 "",
 ""
 ],
+"apply.careers.microsoft.com/careers/job/1970393557074642": [
+null,
+"",
+"Security Research: PhD Internship Opportunities | Microsoft Careers",
+""
+],
 "apply.careers.microsoft.com/careers/job/1970393557075074": [
 5.0,
 "Long shot: MSR research intern, usually PhD-targeted",
@@ -1166,6 +1178,12 @@ null,
 "apply.careers.microsoft.com/careers/job/1970393557075140": [
 6.0,
 "Long shot: MSR systems research, PhD-leaning but background is relevant",
+"",
+""
+],
+"apply.careers.microsoft.com/careers/job/1970393557075457": [
+null,
+"",
 "",
 ""
 ],
@@ -1187,9 +1205,21 @@ null,
 "",
 ""
 ],
+"apply.careers.microsoft.com/careers/job/1970393557076142": [
+null,
+"",
+"",
+""
+],
 "apply.careers.microsoft.com/careers/job/1970393557076159": [
 5.0,
 "Long shot: MSR research intern, usually PhD-targeted",
+"",
+""
+],
+"apply.careers.microsoft.com/careers/job/1970393557076215": [
+null,
+"",
 "",
 ""
 ],
@@ -1223,6 +1253,12 @@ null,
 "",
 ""
 ],
+"apply.careers.microsoft.com/careers/job/1970393557097217": [
+null,
+"",
+"",
+""
+],
 "apply.careers.microsoft.com/careers/job/1970393557109739": [
 5.0,
 "Long shot: MSR research intern, usually PhD-targeted",
@@ -1241,21 +1277,27 @@ null,
 "",
 ""
 ],
+"apply.careers.microsoft.com/careers/job/1970393557114581": [
+null,
+"",
+"",
+""
+],
 "apply.careers.microsoft.com/careers/job/1970393557114605": [
 4.0,
 "Long shot: hardware design, outside background",
 "",
 ""
 ],
-"apply.careers.microsoft.com/careers/job/1970393557114913": [
-10.0,
-"Summer 2027 SWE intern, direct match",
+"apply.careers.microsoft.com/careers/job/1970393557115280": [
+null,
+"",
 "",
 ""
 ],
-"apply.careers.microsoft.com/careers/job/1970393557114914": [
-9.0,
-"New grad SWE, right level",
+"apply.careers.microsoft.com/careers/job/1970393557132052": [
+null,
+"",
 "",
 ""
 ],
@@ -1307,7 +1349,19 @@ null,
 "",
 ""
 ],
+"apply.careers.microsoft.com/careers/job/1970393557141753": [
+null,
+"",
+"",
+""
+],
 "apply.careers.microsoft.com/careers/job/1970393557167996": [
+null,
+"",
+"",
+""
+],
+"apply.careers.microsoft.com/careers/job/1970393557168499": [
 null,
 "",
 "",
@@ -2039,36 +2093,6 @@ null,
 "Currently enrolled in a full-time MBA program",
 ""
 ],
-"boards.greenhouse.io/robinhood/jobs/8207970?gh_jid=8207970&t=gh_src%3D": [
-null,
-"",
-"Currently pursuing a Bachelor\u2019s or Master\u2019s degree in Computer Science, Cybersecurity, or Business Information Systems (rising junior/senior preferred) with a graduation date of Winter 2027 or Spring 2028",
-""
-],
-"boards.greenhouse.io/robinhood/jobs/8383312?gh_jid=8383312&t=gh_src%3D": [
-null,
-"",
-"The team governs what AI applications, autonomous agents, and workforce platforms are permitted to do, establishing the safety baselines and risk boundaries that allow high-velocity prototyping in experimental sandboxes to safely graduate into durable enterprise services.\nCurrently pursuing a graduate degree in Computer Science, Information Security, or a related technical field, with an expected graduation date in Spring 2027 or later",
-""
-],
-"boards.greenhouse.io/robinhood/jobs/8383411?gh_jid=8383411&t=gh_src%3D": [
-null,
-"",
-"Currently pursuing a graduate degree in Computer Science, Information Security, or a related technical field, with an expected graduation date in Spring 2028 or later",
-"Wants a later graduating class than Dec 2027. Posting says: Currently pursuing a graduate degree in Computer Science, Information Security, or a related technical field, with an expected graduation date in Spring 2028 or later"
-],
-"boards.greenhouse.io/robinhood/jobs/8417735": [
-null,
-"",
-"Currently enrolled in a full-time, degree-seeking program with an expected graduation date of Winter 2027 or Spring 2028",
-""
-],
-"boards.greenhouse.io/robinhood/jobs/8417735?gh_jid=8417735&t=gh_src%3D": [
-null,
-"",
-"Currently enrolled in a full-time, degree-seeking program with an expected graduation date of Winter 2027 or Spring 2028",
-""
-],
 "boards.greenhouse.io/spacex/jobs/8567634002": [
 null,
 "",
@@ -2379,6 +2403,12 @@ null,
 null,
 "",
 "Location: Waltham, MA (Public transportation accessible from Boston/Alewife) Start Date: June 2027\nAre you a rising junior, rising senior, or graduate student in Robotics, Computer Science, or a related field, motivated and excited to create industry-transforming robotic systems for warehouse logistics?\nIn this role you will be paired with a senior developer who will mentor you as you collaborate on different projects.",
+""
+],
+"bostondynamics.wd1.myworkdayjobs.com/Boston_Dynamics/job/Waltham-Office-POST/Systems-Test-Engineer-Co-Op_R3565": [
+null,
+"",
+"",
 ""
 ],
 "broadcom.wd1.myworkdayjobs.com/external_career/job/USA-CA-San-Jose-Innovation-Drive/Test-Engineer--ATE-_R027581": [
@@ -2814,6 +2844,12 @@ null,
 ""
 ],
 "careers.ibm.com/en_US/careers/JobDetail?jobId=146407": [
+null,
+"",
+"",
+""
+],
+"careers.ibm.com/en_US/careers/JobDetail?jobId=149488": [
 null,
 "",
 "",
@@ -4229,6 +4265,12 @@ null,
 "2027 | Americas | New York City Area | Engineering | New Analyst | Goldman Sachs\nOur New Analyst Program is a full-time program for final year undergraduate and graduate students.",
 ""
 ],
+"higher.gs.com/roles/189893?type=students": [
+null,
+"",
+"2028 | Americas | New York | Asset & Wealth Management, Quantitative Investing & Solutions | Summer Analyst | Goldman Sachs\nOur Summer Analyst Program is a nine to ten week summer internship for students pursuing a bachelors / graduate degree.\nWe emphasize an apprenticeship culture, enabling junior team members to learn directly from seasoned professionals.",
+""
+],
 "hudsonrivertrading.com/careers/job?gh_jid=7900186": [
 null,
 "",
@@ -5405,10 +5447,22 @@ null,
 "Currently pursuing MS or PhD in Computer Science.\nThis position is open to candidates who are legally authorized to work in the United States .",
 ""
 ],
+"job-boards.greenhouse.io/samsungresearchamericainternship/jobs/8993715002": [
+null,
+"",
+"Currently pursuing a Ph.D.\nThis position is open to candidates who are legally authorized to work in the United States.",
+""
+],
 "job-boards.greenhouse.io/samsungresearchamericainternship/jobs/8994178002": [
 null,
 "",
 "We're looking for a curious, hands-on graduate student passionate about AI agents and browser automation to join our team as a Research Intern.\nThis position is open to candidates who are legally authorized to work in the United States.",
+""
+],
+"job-boards.greenhouse.io/samsungresearchamericainternship/jobs/9001225002": [
+null,
+"",
+"Position Summary: We are seeking a PhD-level researcher to join our Standards & Mobility Innovation team to develop next-generation wireless communication solutions using deep learning.\nCurrently pursuing a Ph.D.\nThis position is open to candidates who are legally authorized to work in the United States.",
 ""
 ],
 "job-boards.greenhouse.io/samsungsemiconductor/jobs/8197305003": [
@@ -5883,36 +5937,6 @@ null,
 4.0,
 "For early-career professionals starting summer 2027; student eligibility unclear",
 "We seek top early-career professionals to join our inaugural Xantium Academy Fellowship commencing the summer of 2027.\nSupported by active executive sponsorship \u2013 including direct engagement with Xantium Co-Founders \u2013 Fellows will make immediate contributions through real-world projects.",
-""
-],
-"jobs.apple.com/en-us/details/200656987": [
-null,
-"",
-"Copyright \u00a9 2026 Apple Inc.",
-""
-],
-"jobs.apple.com/en-us/details/200657229": [
-null,
-"",
-"Copyright \u00a9 2026 Apple Inc.",
-""
-],
-"jobs.apple.com/en-us/details/200657230": [
-null,
-"",
-"Copyright \u00a9 2026 Apple Inc.",
-""
-],
-"jobs.apple.com/en-us/details/200657280": [
-null,
-"",
-"Copyright \u00a9 2026 Apple Inc.",
-""
-],
-"jobs.apple.com/en-us/details/200658819": [
-null,
-"",
-"Copyright \u00a9 2026 Apple Inc.",
 ""
 ],
 "jobs.apple.com/en-us/details/200663968": [
@@ -12491,6 +12515,12 @@ null,
 "As a graduate, you will get opportunities to pursue bold ideas, tackle complex challenges, and unlock limitless growth.\nPlease state your availability and graduation date clearly in your resume.\nIndividuals who are completing or have recently completed a PhD degree in Computer Science, Statistics, Cryptography, Machine Learning, or a related discipline.\nBase pay is one part of the Total Package that is provided to compensate and recognize employees for their work, and this role may be eligible for additional discretionary bonuses/incentives, and restricted stock units.",
 ""
 ],
+"lifeattiktok.com/search/7725198652123138309": [
+null,
+"",
+"Base pay is one part of the Total Package that is provided to compensate and recognize employees for their work, and this role may be eligible for additional discretionary bonuses/incentives, and restricted stock units.",
+""
+],
 "metacareers.com/jobs/1019098644606906": [
 2.0,
 "Outside target fields",
@@ -14051,12 +14081,6 @@ null,
 "Our interns and new graduates work on real projects that affect how our business runs, giving them the opportunity to make a tangible impact on the future of our company.\nYou are currently enrolled in a PhD program and in good academic standing, with at least two years of research experience and a record of publishing at respected conferences or journals in areas such as data visualization, human-computer interaction, databases, or machine learning.",
 ""
 ],
-"salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/AI-Builder--Emerging-Talent_JR370378-1": [
-null,
-"",
-"Our interns and new graduates work on real projects that affect how our business runs, giving them the opportunity to make a tangible impact on the future of our company.\nYou'll be paired with a dedicated onboarding buddy and have the opportunity to partner with senior developers.",
-""
-],
 "salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/AI-Labs-Rotational-Fellowship--Emerging-Talent_JR367643-1": [
 null,
 "",
@@ -14127,12 +14151,6 @@ null,
 null,
 "",
 "Our interns and new graduates work on real projects that affect how our business runs, giving them the opportunity to make a tangible impact on the future of our company.\nEnrolled and currently pursuing a BS/MS in Computer Science or related technical field\nReturning to school after Summer 2027 to complete your degree\nEnrolled in a college or university in North America",
-""
-],
-"salesforce.wd12.myworkdayjobs.com/Futureforce_NewGradRoles/job/California---San-Francisco/AI-Builder--Emerging-Talent_JR370378": [
-null,
-"",
-"Our interns and new graduates work on real projects that affect how our business runs, giving them the opportunity to make a tangible impact on the future of our company.\nYou'll be paired with a dedicated onboarding buddy and have the opportunity to partner with senior developers.",
 ""
 ],
 "salesforce.wd12.myworkdayjobs.com/Futureforce_NewGradRoles/job/California---San-Francisco/AI-Labs-Rotational-Fellowship--Emerging-Talent_JR367643": [
@@ -14325,6 +14343,12 @@ null,
 0.0,
 "Non-technical role",
 null,
+""
+],
+"synopsys.avature.net/careers/JobDetail/20046": [
+null,
+"",
+"Summer 2027: Applied AI Engineering Internship\nCurrently pursuing a Master\u2019s degree in Computer Science, Electrical Engineering, Data Science, or Artificial Intelligence/Machine Learning (or a closely related technical field).\nProgram Length: 3 months (Summer 2027)",
 ""
 ],
 "synopsys.avature.net/careers/JobDetail/20153": [
